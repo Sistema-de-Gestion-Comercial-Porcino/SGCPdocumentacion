@@ -4,7 +4,7 @@ Implementación local en los tres repositorios. No se hicieron commits ni push; 
 
 ## Implementado
 
-- SGCPapi: CU01–CU07, JWT y sesiones revocables, permisos, registro público comprador, recuperación local/SMTP configurable, usuarios, clientes, clasificación de cortes/derivados, productos, costos/precios versionados, cotizaciones, pedidos y Builder. MySQL como proveedor de la aplicación.
+- SGCPapi: CU01, CU03, CU05–CU09, JWT y sesiones revocables, permisos, registro público comprador, recuperación local/SMTP configurable, usuarios, clientes, clasificación de cortes/derivados, productos, costos/precios versionados, cotizaciones, pedidos y Builder. MySQL como proveedor de la aplicación.
 - SGCPuiweb: MVC, ViewModels separados, clientes HTTP, cookies, antiforgery, formularios y listados de los módulos del sprint, portal comprador con permisos, cotizaciones y pedidos; presentación responsiva.
 - SGCPuimovil: Kotlin, Retrofit/OkHttp, acceso online, token cifrado con Android Keystore, renovación y cierre, pantalla vacía de entregas. APK compilado en `SGCPuimovil/app/build/outputs/apk/debug/app-debug.apk`.
 

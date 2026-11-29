@@ -12,7 +12,7 @@ Fecha: 5 de noviembre de 2026. Revisión documental y del entorno; todavía no h
 
 ## Alcance confirmado
 
-CU01–CU07: acceso y registro público de comprador; usuarios y permisos; clientes; costos/precios; cotizaciones; confirmación, consulta y cancelación de pedidos; clasificaciones y productos sin stock inicial. RF01/02/03/10/12/13 y parametrización de RF04; RNF02/04 requieren evidencia de desempeño y uso.
+CU01, CU03, CU05–CU09: acceso y registro público de comprador; usuarios y permisos; clientes; costos/precios; cotizaciones; confirmación, consulta y cancelación de pedidos; clasificaciones y productos sin stock inicial. RF01/02/03/10/12/13 y parametrización de RF04; RNF02/04 requieren evidencia de desempeño y uso.
 
 API ASP.NET Core 10 con controladores y EF Core; web ASP.NET Core MVC que consume únicamente la API; base Android Kotlin con acceso online y estado vacío de entregas. La base Android propuesta es una concreción técnica de la guía: el Excel no enumera esas pantallas individualmente. SQLite es la decisión provisional de desarrollo de Claude, no una elección confirmada del docente.
 
@@ -22,7 +22,7 @@ Builder corresponde a este sprint. Producción, existencias, reservas, cobros, r
 
 1. **Restos de la guía anterior.** La línea 20 todavía excluye cotizaciones y pedidos; la línea 284 dice diez entidades. Deben prevalecer la sección 4 y las catorce entidades listadas. El criterio de catorce tablas tampoco es exacto: hay tablas de unión de roles/permisos y de usuarios/roles, además de la tabla técnica de migraciones.
 
-2. **Precio aceptado frente a precio vigente.** La línea 553 afirma que precio y costo salen de la vigencia al confirmar. Eso contradice CU06 y el Excel. El precio del pedido se copia de `DetalleCotizacion.PrecioUnitario`; el costo de referencia se obtiene de la vigencia efectiva al confirmar, como concreta CU06. Ambos quedan conservados en el detalle del pedido. Probar cambio de catálogo tanto antes como después de confirmar: no sustituir el precio que el cliente aceptó.
+2. **Precio aceptado frente a precio vigente.** La línea 553 afirma que precio y costo salen de la vigencia al confirmar. Eso contradice CU09 y el Excel. El precio del pedido se copia de `DetalleCotizacion.PrecioUnitario`; el costo de referencia se obtiene de la vigencia efectiva al confirmar, como concreta CU09. Ambos quedan conservados en el detalle del pedido. Probar cambio de catálogo tanto antes como después de confirmar: no sustituir el precio que el cliente aceptó.
 
 3. **Desactivación de clientes.** La línea 886 revisa únicamente cuentas vinculadas y aplaza pedidos. Ya existen pedidos en S1: deben revisarse dependencias comerciales pendientes, coherentemente con RF10 y el criterio 13. No inventar deuda en este sprint; preparar su comprobación para cuando exista cobranza. Conservar operaciones históricas y explicar qué dependencia impide desactivar.
 

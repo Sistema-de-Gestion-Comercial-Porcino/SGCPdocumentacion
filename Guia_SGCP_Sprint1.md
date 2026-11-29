@@ -149,15 +149,15 @@ El alcance **no se decide en esta guía**. Está fijado en `Formato Proyecto - S
 | CU | Nombre | RF | Sprint 1 |
 |---|---|---|---|
 | CU01 | Gestionar acceso | RF-12 | **Completo** |
-| CU02 | Administrar usuarios | RF-13 | **Completo** |
-| CU03 | Gestionar clientes | RF-10 | **Completo** |
-| CU07 | Gestionar productos | RF-04 parametrización | **Completo**, sin existencia |
-| CU04 | Gestión de costos | RF-02, RF-03 | **Completo** |
-| CU05 | Gestión de cotizaciones | RF-01 | **Completo** |
-| CU06 | Gestionar pedidos | RF-01, RF-03 | **Confirmar, consultar y cancelar.** Preparación, reservas, incidencias y despacho son de sprints siguientes |
-| CU08, CU09 | Producción e inventario | RF-04, RF-17, RF-18, RF-20 | No · Sprint 2 |
-| CU10, CU11 | Pagos, cobranza, transporte y entregas | RF-05 a RF-08, RF-19 | No · Sprint 3 |
-| CU12 | Reportes, exportación y portal | RF-11, RF-14, RF-15 | No · Sprint 4 |
+| CU03 | Administrar usuarios | RF-13 | **Completo** |
+| CU05 | Gestionar clientes | RF-10 | **Completo** |
+| CU06 | Gestionar productos | RF-04 parametrización | **Completo**, sin existencia |
+| CU07 | Gestión de costos | RF-02, RF-03 | **Completo** |
+| CU08 | Gestión de cotizaciones | RF-01 | **Completo** |
+| CU09 | Gestionar pedidos | RF-01, RF-03 | **Confirmar, consultar y cancelar.** Preparación, reservas, incidencias y despacho son de sprints siguientes |
+| CU10, CU11 | Producción e inventario | RF-04, RF-17, RF-18, RF-20 | No · Sprint 2 |
+| CU12, CU13 | Pagos, cobranza, transporte y entregas | RF-05 a RF-08, RF-19 | No · Sprint 3 |
+| CU14 | Reportes, exportación y portal | RF-11, RF-14, RF-15 | No · Sprint 4 |
 
 Tres consecuencias de esta tabla que conviene tener presentes mientras se escribe el código:
 
@@ -177,21 +177,21 @@ Las claves corresponden a los mockups de Balsamiq ya entregados. El diseño debe
 | pforgot | Recuperar acceso | CU01 |
 | preset | Establecer nueva contraseña | CU01 |
 | w02 | Resumen del negocio | — |
-| w04 | Usuarios y permisos | CU02 |
-| wuser | Crear usuario del personal | CU02 |
-| wuseroff | Desactivar usuario | CU02 |
-| w03 | Clientes y ficha comercial | CU03 |
-| wclient | Nuevo cliente | CU03 |
-| wclientblock | Revisar desactivación del cliente | CU03 |
-| wcat | Productos: cortes, derivados e insumos | CU07 |
-| wprod | Ficha de producto | CU07 |
-| wprodoff | Producto desactivado | CU07 |
-| wclass | Clasificaciones de productos | CU07 |
-| w05 | Gestión de costos y precios | CU04 |
-| w06 | Cotización COT-028 · presentada | CU05 |
-| w07 | Cotización COT-028 · aceptada | CU05 |
-| w08 | Respuesta del cliente · sin pedido | CU05 |
-| w09 | Pedido PED-042 | CU06 |
+| w04 | Usuarios y permisos | CU03 |
+| wuser | Crear usuario del personal | CU03 |
+| wuseroff | Desactivar usuario | CU03 |
+| w03 | Clientes y ficha comercial | CU05 |
+| wclient | Nuevo cliente | CU05 |
+| wclientblock | Revisar desactivación del cliente | CU05 |
+| wcat | Productos: cortes, derivados e insumos | CU06 |
+| wprod | Ficha de producto | CU06 |
+| wprodoff | Producto desactivado | CU06 |
+| wclass | Clasificaciones de productos | CU06 |
+| w05 | Gestión de costos y precios | CU07 |
+| w06 | Cotización COT-028 · presentada | CU08 |
+| w07 | Cotización COT-028 · aceptada | CU08 |
+| w08 | Respuesta del cliente · sin pedido | CU08 |
+| w09 | Pedido PED-042 | CU09 |
 | a01 | Acceder al reparto | CU01, Android |
 | a10 | Renovar acceso | CU01, Android |
 
@@ -850,7 +850,7 @@ Reglas: credenciales inválidas suman `IntentosFallidos` y devuelven `401` con e
 
 En `recuperar`, la respuesta es siempre `202` aunque el correo no exista, para no revelar qué cuentas hay. En desarrollo el token se devuelve en el cuerpo; en producción se enviaría por correo, que no está en el alcance.
 
-#### CU02 · Usuarios
+#### CU03 · Usuarios
 
 | Método | Ruta | Permiso |
 |---|---|---|
@@ -864,7 +864,7 @@ En `recuperar`, la respuesta es siempre `202` aunque el correo no exista, para n
 
 Reglas: login único; no se permite asignar permisos que el solicitante no tiene; **no se puede desactivar al último usuario ACTIVO con rol ADMINISTRACION** (devolver `409` con código `ULTIMO_ADMINISTRADOR`); desactivar revoca sus sesiones; nunca se devuelve `HashClave`.
 
-#### CU03 · Clientes
+#### CU05 · Clientes
 
 | Método | Ruta | Permiso |
 |---|---|---|
@@ -877,7 +877,7 @@ Reglas: login único; no se permite asignar permisos que el solicitante no tiene
 
 Reglas: `IdentificacionFiscal` no se repite entre clientes activos; la búsqueda cubre nombre, teléfono e identificación fiscal; `desactivar` en el Sprint 1 solo comprueba que no haya cuentas de portal activas vinculadas, y a partir del Sprint 2 comprobará además pedidos y deuda. Dejar el punto de extensión marcado en `ServicioClientes` con un método `VerificarDependenciasAsync`.
 
-#### CU07 · Clasificaciones y productos
+#### CU06 · Clasificaciones y productos
 
 | Método | Ruta | Permiso |
 |---|---|---|
@@ -904,7 +904,7 @@ Respuesta de producto:
 }
 ```
 
-#### CU04 · Costos y precios
+#### CU07 · Costos y precios
 
 | Método | Ruta | Permiso |
 |---|---|---|
@@ -922,7 +922,7 @@ Reglas, y son las más importantes del sprint:
 5. El margen estimado se calcula, **no se almacena**: `margen = precioVenta - costoReferencia`.
 6. Corregir una vigencia solo cambia importes y fechas de esa fila. **Nunca toca cotizaciones ni pedidos**, que conservan su propio costo y precio acordados. Esta es la regla que se demuestra en el criterio 23 de la sección 10: cambiar el precio después de confirmar un pedido y ver que el margen de ese pedido no se mueve.
 
-#### CU05 · Cotizaciones
+#### CU08 · Cotizaciones
 
 | Método | Ruta | Permiso |
 |---|---|---|
@@ -959,7 +959,7 @@ Reglas, en este orden:
 7. `Subtotal` se calcula en el servidor. Si el cliente envía uno, se ignora.
 8. Un usuario con rol `COMPRADOR` solo ve y responde **sus propias** cotizaciones, filtradas por el `Cliente` vinculado a su `Usuario`. Si pide una ajena recibe `403`, nunca `404` con datos.
 
-#### CU06 · Pedidos
+#### CU09 · Pedidos
 
 | Método | Ruta | Permiso |
 |---|---|---|
@@ -1072,7 +1072,7 @@ public class PedidoBuilder
 }
 ```
 
-`ServicioConfirmarPedido` es quien lo usa, y quien aplica las reglas de CU06: comprueba la cotización aceptada y vigente, busca la vigencia de costo de cada producto, llena el builder y guarda todo en una transacción.
+`ServicioConfirmarPedido` es quien lo usa, y quien aplica las reglas de CU09: comprueba la cotización aceptada y vigente, busca la vigencia de costo de cada producto, llena el builder y guarda todo en una transacción.
 
 ```csharp
 public class ServicioConfirmarPedido
@@ -1338,8 +1338,8 @@ El Excel ya asigna roles de equipo, y el reparto los respeta: Sofia es Product O
 
 | | Integrante | Rol en el equipo | Repositorio | Entrega del Sprint 1 |
 |---|---|---|---|---|
-| 1 | **Dario Haziel Tambo Parra** | Desarrollador | SGCPapi | Solución y estructura, EF Core, las 14 entidades, las configuraciones Fluent, migración inicial, datos iniciales, JWT, permisos y políticas, filtro de excepciones, paginación, auditoría, **CU01**, **CU02** y **CU03** |
-| 2 | **Angel Sebastian Eguez Mur** | Desarrollador | SGCPapi | **CU07** clasificaciones y productos, **CU04** vigencias de costo y precio con su transacción, **CU05** cotizaciones con versionado y vencimiento, **CU06** pedidos con `PedidoBuilder` y `ServicioConfirmarPedido`, generador de códigos `COT-###` y `PED-###` |
+| 1 | **Dario Haziel Tambo Parra** | Desarrollador | SGCPapi | Solución y estructura, EF Core, las 14 entidades, las configuraciones Fluent, migración inicial, datos iniciales, JWT, permisos y políticas, filtro de excepciones, paginación, auditoría, **CU01**, **CU03** y **CU05** |
+| 2 | **Angel Sebastian Eguez Mur** | Desarrollador | SGCPapi | **CU06** clasificaciones y productos, **CU07** vigencias de costo y precio con su transacción, **CU08** cotizaciones con versionado y vencimiento, **CU09** pedidos con `PedidoBuilder` y `ServicioConfirmarPedido`, generador de códigos `COT-###` y `PED-###` |
 | 3 | **Sofia Cuellar Roca** | Product Owner | SGCPuiweb | Proyecto MVC, `_Layout` con la barra lateral del mockup, `ManejadorTokenJwt`, autenticación por cookie, pantallas w01, preg, pregdone, pforgot, preset, w02, módulo Usuarios (w04, wuser, wuseroff) y módulo Clientes (w03, wclient, wclientblock). Además verifica, uno por uno, los criterios de la sección 10 antes de la presentación |
 | 4 | **Victor Manuel Manrique Arancivia** | Scrum Master | SGCPuiweb y SGCPuimovil | Módulo Catálogo (wcat, wprod, wprodoff, wclass), módulo Costos (w05), módulos Cotizaciones (w06, w07, w08) y Pedidos (w09), la paginación compartida con su lista desplegable de tamaño, y la base técnica de Android de la sección 8 |
 
@@ -1502,7 +1502,7 @@ Los tres repositorios necesitan un `README.md` con: nombre y descripción, los c
 
 Lo mínimo que hay que respetar, en una página:
 
-- **El alcance sale del Excel**, no de esta guía: RF-01, RF-02, RF-03, RF-10, RF-12 y RF-13, más la parametrización de RF-04, más RNF-02 y RNF-04. Es decir CU01, CU02, CU03, CU04, CU05, CU06 y CU07.
+- **El alcance sale del Excel**, no de esta guía: RF-01, RF-02, RF-03, RF-10, RF-12 y RF-13, más la parametrización de RF-04, más RNF-02 y RNF-04. Es decir CU01, CU03, CU05, CU07, CU08, CU09 y CU06.
 - **Dos aplicaciones .NET 10**: `SGCPapi` Web API con controladores y EF Core; `SGCPuiweb` MVC sin acceso a datos, que solo consume la API con `HttpClient` tipado. Más la base técnica de Android en Kotlin.
 - **Catorce entidades**, con los nombres exactos del diccionario y `Guid` como identificador: Permiso, Rol, Usuario, Sesion, RecuperacionAcceso, RegistroAuditoria, Cliente, ClasificacionProducto, Producto, PrecioProducto, Cotizacion, DetalleCotizacion, Pedido, DetallePedido.
 - **Ocho enumeraciones**, guardadas como texto: EstadoUsuario, FormaPago, TipoProducto, CanalSolicitud, EstadoCotizacion, EstadoComercial, EstadoPreparacion, EstadoDetalle.
