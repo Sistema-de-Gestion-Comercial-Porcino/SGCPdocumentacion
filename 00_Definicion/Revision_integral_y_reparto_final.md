@@ -113,7 +113,7 @@ Cada fila es un formulario real enviado a la web. La columna «Comprobación» d
 | No se ven ni se resuelven las incidencias | RF-18: «queda incidencia» | **D-2** |
 | No se puede reservar ni liberar | RF-04: «previsiones no se reservan» y «disponible = físico apto − reservas» | **D-1** |
 | No hay historial de movimientos de stock | RNF-06: trazabilidad | **D-3** |
-| No se puede rechazar un lote sin pasar por frío; no se puede recibir un lote comprado a terceros | RF-04 y CU09 «Recibir productos» | **S-2** |
+| No se puede rechazar un lote sin pasar por frío; no se puede recibir un lote comprado a terceros | RF-04 y CU11 «Recibir productos» | **S-2** |
 | El frío no se puede asociar a una **entrega**, y el perfil ENTREGA no lo ve | RF-17: «lote/ubicación/entrega» | **S-1** |
 | No se puede anular un cargo de servicio mal cargado | RF-20 (correcciones) | **S-3** |
 | No hay procedimiento de respaldo y restauración | RNF-03: «restauración central verificable» | **V-3** |
@@ -163,7 +163,7 @@ Hacerlo con dos ventanas: `produccion1` y `almacen1`. Hay que ensayarlo antes so
 
 ### 3.3 MEDIO · El perfil ENTREGA no puede registrar frío desde la web
 
-- **Síntoma:** CU11 dice que el *Responsable de entrega* registra el control de frío, y RF-17 pide el contexto «lote/ubicación/**entrega**». El menú solo muestra «Control de frío» con `frio.administrar` **y** `inventario.consultar`. ENTREGA no tiene `inventario.consultar`, así que no lo ve.
+- **Síntoma:** CU13 dice que el *Responsable de entrega* registra el control de frío, y RF-17 pide el contexto «lote/ubicación/**entrega**». El menú solo muestra «Control de frío» con `frio.administrar` **y** `inventario.consultar`. ENTREGA no tiene `inventario.consultar`, así que no lo ve.
 - **Además:** el formulario web de frío solo permite elegir un **lote**. La API ya acepta `EntregaId` (`FrioPeticion(Guid? LoteId, …, Guid? EntregaId = null)`), pero ninguna pantalla lo usa.
 - **Tarea:** **S-1**.
 
@@ -185,7 +185,7 @@ Hacerlo con dos ventanas: `produccion1` y `almacen1`. Hay que ensayarlo antes so
 | RF-13 | Usuarios con permisos auditados; al menos un administrador | ✅ | ✅ Usuarios | ✅ |
 | RNF-02 | No más lento que anotar en el cuaderno | — | — | ❌ **Sin medir** (tarea V-4) |
 | RNF-04 | Usuario representativo completa operaciones con guion | — | — | ❌ **Sin sesión con usuarios** (tarea V-4) |
-| CU05 | Solicitud del comprador desde el portal | ✅ `POST cotizaciones/solicitudes` | ✅ Solicitar cotización | ✅ (avance del 20/11) |
+| CU08 | Solicitud del comprador desde el portal | ✅ `POST cotizaciones/solicitudes` | ✅ Solicitar cotización | ✅ (avance del 20/11) |
 
 ### 4.2 Sprint 2 · Ver la sección 2
 
@@ -225,7 +225,7 @@ Hacerlo con dos ventanas: `produccion1` y `almacen1`. Hay que ensayarlo antes so
 | `GET /incidencias`, `POST /incidencias/{id}/resolver` | Ver y resolver incidencias sanitarias y de calidad | **Sí, criterio RF-18** | D-2 |
 | `GET /movimientos-stock` | Historial de entradas, consumos, despachos y anulaciones | Sí, RNF-06 | D-3 |
 | `POST /lotes/{id}/rechazar` | Rechazar un lote por calidad sin pasar por frío | Sí | S-2 |
-| `POST /lotes/externos` | Recibir un lote comprado a otro proveedor | Sí, CU09 «Recibir productos» | S-2 |
+| `POST /lotes/externos` | Recibir un lote comprado a otro proveedor | Sí, CU11 «Recibir productos» | S-2 |
 | `POST /cargos/{id}/anular` | Anular un cargo de servicio mal registrado | Recomendable | S-3 |
 | `GET/POST seguimientos-cobro…` (4) | Seguimiento de cobros de Finanzas | Sí, se programó para eso | V-2 |
 | `DELETE /clientes/{id}` | Borrado físico | **No**: la web desactiva, que es lo que pide RF-10 | — |
@@ -243,7 +243,7 @@ Hacerlo con dos ventanas: `produccion1` y `almacen1`. Hay que ensayarlo antes so
 | Sesión RNF-04 con una persona ajena al equipo | No se hizo (`Usabilidad_RNF04_Sprint1.md` dice «no ejecutada») | V-4 |
 | `00_Definicion/Guion_de_defensa.md` | No existe | V-6 |
 | Excel con los sprints cerrados y RF-11 justificado | Sin cambios desde el 6/11. Era de Sofía | V-6 |
-| Diagramas de CU05 alineados con los dos endpoints nuevos | Pendiente menor | D-4 |
+| Diagramas de CU08 alineados con los dos endpoints nuevos | Pendiente menor | D-4 |
 | Rama vacía `sprint3/p2-web-cobranza-entregas` en SGCPuiweb | Sin diferencias con `main` | S-4 (borrarla) |
 
 ---
@@ -322,9 +322,9 @@ Reglas de siempre: rama propia, **pull request revisado por otro de los tres**, 
 - **Qué:** en Existencias, por fila, un enlace **Movimientos** → `GET movimientos-stock?existenciaId=` con fecha, tipo (`ENTRADA`, `CONSUMO`, `DESPACHO` o `ANULACION_ENTRADA`, que son los que registra `ServicioInventario.Movimiento`), cantidad con signo, motivo y responsable. Las reservas no son movimientos físicos: se ven en la columna Reservada y en la pantalla de D-1.
 - **Aceptación:** con los datos del recorrido del Sprint 2, la costilla muestra `ENTRADA +12,5` y `CONSUMO −2`.
 
-#### D-4 · Diagramas de CU05 y despliegue
+#### D-4 · Diagramas de CU08 y despliegue
 - **Rama:** `sprint5/p1-diagramas-cu05` en **SGCPdocumentacion**.
-  - En la secuencia, la colaboración y la actividad de CU05 se nombran `POST cotizaciones/solicitudes` y `PUT cotizaciones/{id}/solicitud`.
+  - En la secuencia, la colaboración y la actividad de CU08 se nombran `POST cotizaciones/solicitudes` y `PUT cotizaciones/{id}/solicitud`.
   - En la clase Permiso, `cotizaciones.solicitar`.
   - En Cotizacion, `vigenteHasta` opcional mientras está en `BORRADOR`.
 - **Despliegue en el servidor:** con las instrucciones que llegan aparte.
