@@ -1,21 +1,26 @@
 # Casos de uso del SGCC
 
-Doce objetivos generales. El CRUD y las alternativas son acciones internas. Todas las cuentas humanas se autentican; los permisos limitan acciones y datos. Numeración vigente desde la reorganización de octubre de 2026.
+Quince casos de uso, numerados de arriba hacia abajo en el orden del diagrama (desde el 29 nov 2026). El CRUD y las alternativas son acciones internas. Todas las cuentas humanas se autentican; los permisos limitan acciones y datos. La equivalencia con la numeración anterior está en `Matriz_trazabilidad.md`.
 
-| CU | Nombre | Participantes | RF principales |
+| CU | Nombre | Actores directos | RF principales |
 |---|---|---|---|
-| CU01 | Gestionar acceso | Propietario / administración, Ventas / cobranza, Producción, Almacén, Responsable de entrega, Comprador | RF12 |
-| CU02 | Administrar usuarios | Propietario / administración | RF13 |
-| CU03 | Gestionar clientes | Ventas / cobranza, Propietario / administración | RF10 |
-| CU04 | Gestión de costos | Propietario / administración | RF02, RF03 |
-| CU05 | Gestión de cotizaciones | Ventas / cobranza, Comprador | RF01, RF02 |
-| CU06 | Gestionar pedidos | Ventas / cobranza, Comprador | RF01, RF03, RF05, RF19 |
-| CU07 | Gestionar productos | Propietario / administración, Almacén, Comprador | RF02, RF04 |
-| CU08 | Gestionar producción | Producción, Almacén | RF04, RF18, RF20 |
-| CU09 | Gestionar inventario | Almacén | RF04 |
-| CU10 | Gestionar pagos y cobranza | Ventas / cobranza, Propietario / administración | RF05, RF06, RF11, RF19, RF20 |
-| CU11 | Gestionar transporte y entregas | Responsable de entrega, Comprador | RF07, RF08, RF14, RF17, RNF01 |
-| CU12 | Gestionar reportes | Propietario / administración, Ventas / cobranza, Producción, Almacén, Responsable de entrega, Comprador | RF15 |
+| CU01 | Gestionar acceso | Administrador, Finanzas, Ventas, Comprador, Producción, Almacén, Responsable de entrega | RF12 |
+| CU02 | Administrar cuentas de nivel superior | Superadministrador | RF13 |
+| CU03 | Administrar usuarios | Administrador | RF13 |
+| CU04 | Delegar rol de Finanzas | Propietario | RF13 |
+| CU05 | Gestionar clientes | Administrador, Ventas, Finanzas | RF10 |
+| CU06 | Gestionar productos | Administrador, Producción (gestionan); Ventas, Finanzas, Almacén, Comprador (consultan) | RF02, RF04 |
+| CU07 | Gestión de costos | Propietario, Finanzas (registran); Administrador, Ventas (consultan) | RF02, RF03 |
+| CU08 | Gestión de cotizaciones | Propietario, Ventas, Comprador | RF01, RF02 |
+| CU09 | Gestionar pedidos | Propietario, Administrador, Ventas, Finanzas, Comprador | RF01, RF03, RF05, RF19 |
+| CU10 | Gestionar producción | Administrador, Producción, Almacén | RF04, RF18, RF20 |
+| CU11 | Gestionar inventario | Administrador, Producción, Almacén, Responsable de entrega | RF04, RF17 |
+| CU12 | Gestionar pagos y cobranza | Propietario, Finanzas, Ventas | RF05, RF06, RF11, RF19, RF20 |
+| CU13 | Gestionar transporte y entregas | Administrador, Ventas, Comprador, Responsable de entrega | RF07, RF08, RF14, RF17, RNF01 |
+| CU14 | Gestionar reportes | Administrador, Ventas, Finanzas, Comprador, Producción, Almacén, Responsable de entrega | RF15 |
+| CU15 | Consultar auditoría | Propietario | RF13 |
+
+Superadministrador ▷ Propietario ▷ Administrador: cada nivel hereda los casos del nivel inferior. Los accesos por rol están en `Accesos_por_rol.md`.
 
 ## CU01 · Gestionar acceso
 
@@ -30,9 +35,22 @@ El personal recibe una cuenta de administración. El comprador puede registrarse
 | Recuperar acceso | Todos | identidad verificada; token vigente | No cambiar credenciales con token inválido o vencido |
 | Cerrar sesión | Todos | sesión identificada | Conservar recepción pendiente para posterior acceso autorizado |
 
-Reagrupa: CU01.
+Numeración anterior (hasta el 28 nov 2026): CU01. Referencias del Sprint 1: CU01.
 
-## CU02 · Administrar usuarios
+## CU02 · Administrar cuentas de nivel superior
+
+Solo el Superadministrador (equipo de desarrollo).
+
+Crea y modifica cuentas de Propietario y de otros Superadministradores. Extiende CU03.
+
+| Acción | Responsable | Condición | Si no se cumple |
+|---|---|---|---|
+| Crear o editar cuenta de Propietario o Superadministrador | Superadministrador | cuenta propia de nivel máximo | Denegar a cualquier otro perfil |
+| Desactivar Superadministrador | Superadministrador | queda otro Superadministrador activo | No desactivar al último Superadministrador activo |
+
+Numeración anterior (hasta el 28 nov 2026): CU13.
+
+## CU03 · Administrar usuarios
 
 Propietario autenticado y autorizado.
 
@@ -45,9 +63,21 @@ Crear cuentas, asignar permisos y desactivar sin borrar historial. Una persona p
 | Editar usuario | Propietario / administración | usuario existente; cambio autorizado | Rechazar conflicto o escalamiento de permisos |
 | Desactivar o habilitar | Propietario / administración | se conserva administración activa | Impedir dejar el sistema sin administrador habilitado |
 
-Reagrupa: CU02.
+Numeración anterior (hasta el 28 nov 2026): CU02. Referencias del Sprint 1: CU02.
 
-## CU03 · Gestionar clientes
+## CU04 · Delegar rol de Finanzas
+
+Solo el Propietario (o el Superadministrador).
+
+Asignar o retirar el rol FINANZAS a una cuenta. Extiende CU03. El Administrador no puede.
+
+| Acción | Responsable | Condición | Si no se cumple |
+|---|---|---|---|
+| Asignar o retirar FINANZAS | Propietario | cuenta existente; decisión del dueño | Denegar al Administrador y a los demás perfiles |
+
+Numeración anterior (hasta el 28 nov 2026): CU14.
+
+## CU05 · Gestionar clientes
 
 Sesión y permiso de gestión de clientes.
 
@@ -60,23 +90,38 @@ Cliente y usuario son conceptos distintos: atención presencial no requiere que 
 | Editar cliente | Ventas / cobranza | cliente existente y versión vigente | Conservar datos anteriores ante conflicto |
 | Desactivar cliente | Propietario / administración | sin operaciones que requieran atención activa | Informar pedidos o deuda pendiente; no borrar información |
 
-Reagrupa: CU03.
+Numeración anterior (hasta el 28 nov 2026): CU03. Referencias del Sprint 1: CU03.
 
-## CU04 · Gestión de costos
+## CU06 · Gestionar productos
 
-Producto definido; propietario autenticado.
+Administrador y Producción gestionan productos y clasificaciones, incluido activar y desactivar; Ventas, Finanzas, Almacén y el comprador consultan.
+
+El catálogo define qué es cada corte o derivado. Crear un producto no crea stock. Catálogo ilustrativo pendiente de validación comercial.
+
+| Acción | Responsable | Condición | Si no se cumple |
+|---|---|---|---|
+| Administrar clasificaciones | Administrador, Producción | código único; familia válida | Conservar clasificación usada y explicar dependencias |
+| Crear producto | Administrador, Producción | clasificación activa; código y unidad válidos | Informar duplicado o clasificación incompatible |
+| Editar o desactivar producto | Administrador, Producción | cambio autorizado; historia conservada | Impedir cambiar unidades incompatibles o borrar producto utilizado |
+| Consultar catálogo | Comprador | sesión y visibilidad autorizadas | Mostrar sin stock; no reservar ni prometer fecha automáticamente |
+
+Numeración anterior (hasta el 28 nov 2026): CU07. Referencias del Sprint 1: CU24.
+
+## CU07 · Gestión de costos
+
+Producto definido. Propietario y Finanzas registran; Administrador y Ventas consultan sin editar.
 
 Costo de referencia por producto y unidad; precio con vigencia. Margen estimado, sin costeo automático por animal. El histórico del pedido no se recalcula.
 
 | Acción | Responsable | Condición | Si no se cumple |
 |---|---|---|---|
-| Consultar costos y precios | Propietario / administración | producto accesible | Informar producto inexistente |
-| Definir nueva vigencia | Propietario / administración | costo y precio válidos; margen aceptado | Pedir corregir margen, fechas o unidades; conservar vigencia actual |
-| Corregir o finalizar vigencia | Propietario / administración | cambio autorizado; sin alterar acuerdos históricos | Rechazar modificación retroactiva de pedidos confirmados |
+| Consultar costos y precios | Propietario, Finanzas, Administrador, Ventas | producto accesible | Informar producto inexistente |
+| Definir nueva vigencia | Propietario, Finanzas | costo y precio válidos; margen aceptado | Pedir corregir margen, fechas o unidades; conservar vigencia actual |
+| Corregir o finalizar vigencia | Propietario, Finanzas | cambio autorizado; sin alterar acuerdos históricos | Rechazar modificación retroactiva de pedidos confirmados |
 
-Reagrupa: CU04.
+Numeración anterior (hasta el 28 nov 2026): CU04. Referencias del Sprint 1: CU04.
 
-## CU05 · Gestión de cotizaciones
+## CU08 · Gestión de cotizaciones
 
 Sesión válida; comprador consulta solo sus solicitudes.
 
@@ -90,9 +135,9 @@ Cotización y pedido separados. Rechazar no inicia preparación; cambiar lo coti
 | Modificar o rechazar | Comprador | solicitud propia y respuesta identificada | Mantener pendiente cuando no existe respuesta |
 | Consultar cotizaciones | Ventas / cobranza | alcance autorizado; comprador solo propias | Denegar consulta de otro comprador |
 
-Reagrupa: CU05, CU25.
+Numeración anterior (hasta el 28 nov 2026): CU05. Referencias del Sprint 1: CU05, CU25.
 
-## CU06 · Gestionar pedidos
+## CU09 · Gestionar pedidos
 
 Autenticación; confirmación exige cotización aceptada.
 
@@ -105,26 +150,11 @@ Reservas y pagos se gestionan en sus módulos con referencia al pedido. Cancelar
 | Gestionar cambio o incidencia | Ventas / cobranza | acuerdo con cliente identificado | Mantener pedido bloqueado para despacho mientras no haya acuerdo |
 | Cancelar pedido | Ventas / cobranza | cancelación autorizada; efecto de seña definido | Conservar pendiente de acuerdo; no devolver ni retener automáticamente |
 
-Reagrupa: CU06, CU13, CU26.
+Numeración anterior (hasta el 28 nov 2026): CU06. Referencias del Sprint 1: CU06, CU13, CU26.
 
-## CU07 · Gestionar productos
+## CU10 · Gestionar producción
 
-Administrador gestiona; Almacén y comprador consultan según permiso.
-
-El catálogo define qué es cada corte o derivado. Crear un producto no crea stock. Catálogo ilustrativo pendiente de validación comercial.
-
-| Acción | Responsable | Condición | Si no se cumple |
-|---|---|---|---|
-| Administrar clasificaciones | Propietario / administración | código único; familia válida | Conservar clasificación usada y explicar dependencias |
-| Crear producto | Propietario / administración | clasificación activa; código y unidad válidos | Informar duplicado o clasificación incompatible |
-| Editar o desactivar producto | Propietario / administración | cambio autorizado; historia conservada | Impedir cambiar unidades incompatibles o borrar producto utilizado |
-| Consultar catálogo | Comprador | sesión y visibilidad autorizadas | Mostrar sin stock; no reservar ni prometer fecha automáticamente |
-
-Reagrupa: CU24.
-
-## CU08 · Gestionar producción
-
-Personal autorizado; producción online.
+Personal autorizado; producción online. En la web es la sección «Gestión de producción».
 
 La orden produce varios resultados identificados. Cada resultado se vincula a producto/clasificación y lote. Cantidades previstas no son stock. Almacén captura pesajes manualmente; no hay interfaz automática de balanza.
 
@@ -137,11 +167,11 @@ La orden produce varios resultados identificados. Cada resultado se vincula a pr
 | Fabricar derivados | Producción | insumos aptos libres de reservas; fórmula de referencia | Corregir selección o insumos; no iniciar fabricación |
 | Finalizar o reprogramar orden | Producción | orden existente y cambio autorizado | Corregir identificación o permisos; no cerrar la orden |
 
-Reagrupa: CU08, CU09, CU10, CU11.
+Numeración anterior (hasta el 28 nov 2026): CU08. Referencias del Sprint 1: CU08, CU09, CU10, CU11.
 
-## CU09 · Gestionar inventario
+## CU11 · Gestionar inventario
 
-Almacén autenticado; recepción o movimiento físico verificable.
+Almacén autenticado; recepción o movimiento físico verificable. En la web es la sección «Gestión de inventario». Producción consulta Pedidos por preparar para planificar el desposte, sin reservar.
 
 Disponible = físico apto menos reservas activas. Cada movimiento y reserva tiene referencia única. La confirmación de producción no es una entrada.
 
@@ -153,9 +183,9 @@ Disponible = físico apto menos reservas activas. Cada movimiento y reserva tien
 | Registrar salida o consumo | Almacén | salida física autorizada; referencia nueva | Rechazar stock insuficiente o recuperar movimiento ya aplicado |
 | Corregir diferencia | Almacén | ajuste autorizado y justificado | No sustituir ni borrar el saldo sin movimiento justificativo |
 
-Reagrupa: CU07, CU12.
+Numeración anterior (hasta el 28 nov 2026): CU09. Referencias del Sprint 1: CU07, CU12.
 
-## CU10 · Gestionar pagos y cobranza
+## CU12 · Gestionar pagos y cobranza
 
 Personal autorizado; pagos requieren dinero realmente recibido.
 
@@ -169,26 +199,26 @@ Productos y servicios acordados/prestados separados. Deuda independiente de entr
 | Corregir registro de pago | Propietario / administración | error comprobado; corrección autorizada | Cancelación de pedido no anula automáticamente el pago |
 | Gestionar comprobante fiscal | Ventas / cobranza | integración habilitada; datos de venta válidos | Dejar pendiente/rechazado según respuesta; no simular factura ni duplicar emisión |
 
-Reagrupa: CU14, CU15, CU16, CU17, CU18, CU19.
+Numeración anterior (hasta el 28 nov 2026): CU10. Referencias del Sprint 1: CU14, CU15, CU16, CU17, CU18, CU19.
 
-## CU11 · Gestionar transporte y entregas
+## CU13 · Gestionar transporte y entregas
 
-Responsable autorizado. Descarga de reparto requiere conexión y sesión.
+Administrador gestiona rutas y transportes. El repartidor (permiso entregas.repartir) atiende solo sus entregas desde la app; Ventas atiende los retiros en el local. Descarga de reparto requiere conexión y sesión.
 
 Solo recepción de entregas asignadas/autorizadas/descargadas admite captura offline. Confirmación central distingue conforme/observada; no modifica deuda.
 
 | Acción | Responsable | Condición | Si no se cumple |
 |---|---|---|---|
-| Administrar transporte y ruta | Responsable de entrega | datos del transportista y vehículo válidos | Reasignar si no está disponible; conservar entregas existentes |
-| Preparar retiro o despacho | Responsable de entrega | pedido completo; stock apto; pago o crédito habilitado | Mantener pendiente y comunicar faltante, bloqueo o condición de pago |
+| Administrar transporte y ruta | Administrador | datos del transportista y vehículo válidos | Reasignar si no está disponible; conservar entregas existentes |
+| Preparar retiro o despacho | Administrador; Ventas en retiro en el local | pedido completo; stock apto; pago o crédito habilitado | Mantener pendiente y comunicar faltante, bloqueo o condición de pago |
 | Registrar control de frío | Responsable de entrega | conexión; medición y responsable identificados | Informar incidencia; no inferir diagnóstico ni umbral automático |
 | Capturar recepción | Responsable de entrega | entrega autorizada; comprador verifica peso y productos | Sin señal conservar PENDIENTE; no declarar cierre central |
 | Sincronizar y resolver | Responsable de entrega | conexión y sesión válidas; app abierta | Conservar conflicto para revisión; no sobrescribir ni perder evidencia |
 | Cerrar ruta o corregir entrega | Responsable de entrega | resultados centrales registrados; sin envíos pendientes | Mantener ruta abierta si hay capturas por enviar; observación conserva resolución |
 
-Reagrupa: CU20, CU21, CU22.
+Numeración anterior (hasta el 28 nov 2026): CU11. Referencias del Sprint 1: CU20, CU21, CU22.
 
-## CU12 · Gestionar reportes
+## CU14 · Gestionar reportes
 
 Usuario autenticado; filtros y alcance autorizados.
 
@@ -200,6 +230,18 @@ Todos acceden según permiso. Comprador solo sus operaciones; costos y resultado
 | Consultar resultados | Todos | consulta autorizada | Mostrar sin resultados sin inventar registros |
 | Exportar reporte | Todos | misma autorización y filtros de la consulta | Informar error de exportación y permitir reintento |
 
-Reagrupa: consultas y reportes de los módulos existentes.
+Numeración anterior (hasta el 28 nov 2026): CU12. Referencias del Sprint 1: consultas y reportes de los módulos existentes.
 
-Las antiguas referencias CUxx deben leerse con la matriz de equivalencias. RF09, RF16 y RF21 quedan fuera de alcance activo. RF11 es condicional; no se fabrica una respuesta fiscal.
+## CU15 · Consultar auditoría
+
+Propietario (o Superadministrador); solo lectura.
+
+Registro de quién hizo qué y cuándo, con el nombre de la persona. Extiende CU14.
+
+| Acción | Responsable | Condición | Si no se cumple |
+|---|---|---|---|
+| Consultar auditoría | Propietario | permiso auditoria.consultar | Denegar a los demás perfiles |
+
+Numeración anterior (hasta el 28 nov 2026): CU15.
+
+Las referencias CUxx de documentos anteriores al 29 nov 2026 usan la numeración anterior: deben leerse con la matriz de equivalencias. RF09, RF16 y RF21 quedan fuera de alcance activo. RF11 es condicional; no se fabrica una respuesta fiscal.

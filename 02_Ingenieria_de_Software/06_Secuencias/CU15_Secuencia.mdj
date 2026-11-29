@@ -3360,13 +3360,13 @@
 							"top": 2680,
 							"width": 2470,
 							"height": 600,
-							"text": "Precondición: Superadministrador o Propietario autenticado con permiso auditoria.consultar.\nExtiende CU12. Historial de solo lectura con fecha, usuario, operación y entidad de cada acción que registra ServicioAuditoria; no se edita ni se borra.\nAlternativas: Consultar historial reciente: Denegar acceso sin permiso (403)\nCambiar de página: Mostrar página vacía sin inventar registros\nRevisar una acción registrada: Informar que el registro no está en la página actual"
+							"text": "Precondición: Superadministrador o Propietario autenticado con permiso auditoria.consultar.\nExtiende CU14. Historial de solo lectura con fecha, usuario, operación y entidad de cada acción que registra ServicioAuditoria; no se edita ni se borra.\nAlternativas: Consultar historial reciente: Denegar acceso sin permiso (403)\nCambiar de página: Mostrar página vacía sin inventar registros\nRevisar una acción registrada: Informar que el registro no está en la página actual"
 						}
 					],
 					"showSequenceNumber": false
 				}
 			],
-			"documentation": "Las ramas alt son operaciones mutuamente excluyentes del caso general, nunca un CRUD ejecutado completo. Sus guardas incluyen condiciones; ante fallo no se persiste éxito. Roles autorizados: Superadministrador, Propietario. Extiende CU12. Historial de solo lectura con fecha, usuario, operación y entidad de cada acción que registra ServicioAuditoria; no se edita ni se borra.",
+			"documentation": "Las ramas alt son operaciones mutuamente excluyentes del caso general, nunca un CRUD ejecutado completo. Sus guardas incluyen condiciones; ante fallo no se persiste éxito. Roles autorizados: Superadministrador, Propietario. Extiende CU14. Historial de solo lectura con fecha, usuario, operación y entidad de cada acción que registra ServicioAuditoria; no se edita ni se borra.",
 			"messages": [
 				{
 					"_type": "UMLMessage",
