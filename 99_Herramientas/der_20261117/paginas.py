@@ -117,7 +117,7 @@ p.ent("LOTE", "LOTE", 750, 350, attrs=A("*id_lote, codigo, fecha_produccion, ven
 p.ent("EXIST", "EXISTENCIA", 750, 1150, attrs=A("*id_existencia, ubicacion, cantidad_fisica"), sides=[("B", 3, 170)])
 p.ent("ENTRADA", "ENTRADA_INVENTARIO", 1550, 750, attrs=A("*id_entrada, fecha, cantidad, anulada, anulada_en, motivo_anulacion"), sides=[("R", 6)])
 p.ent("PESAJE", "PESAJE", 1550, 1550, ref=True)
-p.ent("CFRIO", "CONTROL_FRIO", 1550, 350, attrs=A("*id_control_frio, unidad, temperatura, ubicacion, evaluacion, observacion, fecha"), sides=[("T", 7)])
+p.ent("CFRIO", "CONTROL_FRIO", 1550, 350, attrs=A("*id_control_frio, unidad, temperatura, ubicacion, evaluacion, observacion, fecha, inicio_falla"), sides=[("T", 8)])
 p.ent("ENTREGA", "ENTREGA", 2350, 350, ref=True)
 p.ent("MOV", "MOVIMIENTO_STOCK", 0, 1550, attrs=A("*id_movimiento, tipo, cantidad, fecha, motivo"), sides=[("L", 5)])
 p.ent("RESERVA", "RESERVA", 750, 1950, attrs=A("*id_reserva, cantidad, estado, fecha, motivo_liberacion"), sides=[("B", 5)])
