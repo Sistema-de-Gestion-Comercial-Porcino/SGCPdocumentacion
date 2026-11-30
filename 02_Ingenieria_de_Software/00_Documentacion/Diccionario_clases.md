@@ -117,7 +117,7 @@ Entidad Cotizacion de SGCPapi (Dominio/Entidades/Cotizacion.cs).
 | codigo | String |
 | version | Integer |
 | fecha | DateTime |
-| vigenteHasta | DateTime |
+| vigenteHasta | DateTime [0..1] |
 | canal | CanalSolicitud |
 | estado | EstadoCotizacion |
 | motivoRespuesta | String |
@@ -544,6 +544,7 @@ Entidad ControlFrio de SGCPapi (Dominio/Entidades/ControlFrio.cs).
 | evaluacion | EvaluacionFrio |
 | observacion | String |
 | fecha | DateTime |
+| inicioFalla | DateTime [0..1] |
 
 Operaciones:
 

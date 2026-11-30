@@ -12616,6 +12616,26 @@
 											"height": 16,
 											"text": "-fecha: DateTime",
 											"horizontalAlignment": 0
+										},
+										{
+											"_type": "UMLAttributeView",
+											"_id": "T1ffmhXrWbbB5EiZ",
+											"_parent": {
+												"$ref": "dA6B8Y4zGNerIi7n"
+											},
+											"model": {
+												"$ref": "TRPF+Yokm9U44vwI"
+											},
+											"lineColor": "#303744",
+											"fontColor": "#202735",
+											"font": "Arial;16;0",
+											"parentStyle": true,
+											"left": 3605,
+											"top": 2879,
+											"width": 460,
+											"height": 16,
+											"text": "-inicioFalla: DateTime[0..1]",
+											"horizontalAlignment": 0
 										}
 									],
 									"lineColor": "#303744",
@@ -12625,7 +12645,7 @@
 									"left": 3600,
 									"top": 2748,
 									"width": 470,
-									"height": 136
+									"height": 154
 								},
 								{
 									"_type": "UMLOperationCompartmentView",
@@ -12651,7 +12671,7 @@
 											"font": "Arial;16;0",
 											"parentStyle": true,
 											"left": 3605,
-											"top": 2889,
+											"top": 2907,
 											"width": 460,
 											"height": 16,
 											"text": "+frio()",
@@ -12663,7 +12683,7 @@
 									"font": "Arial;16;0",
 									"parentStyle": true,
 									"left": 3600,
-									"top": 2884,
+									"top": 2902,
 									"width": 470,
 									"height": 24,
 									"visible": true
@@ -12712,7 +12732,7 @@
 							"left": 3600,
 							"top": 2718,
 							"width": 470,
-							"height": 200,
+							"height": 218,
 							"nameCompartment": {
 								"$ref": "w97tEpXu9oo6Rg1w"
 							},
@@ -24784,7 +24804,7 @@
 									"font": "Arial;13;0",
 									"parentStyle": false,
 									"left": 3631,
-									"top": 2926,
+									"top": 2944,
 									"width": 32,
 									"height": 13,
 									"alpha": 0.5235987755982988,
@@ -24841,7 +24861,7 @@
 							"tail": {
 								"$ref": "znSPgXfYXXx/i0kS"
 							},
-							"points": "1970:3163;2018:3163;2018:2968;3625:2968;3625:2918",
+							"points": "1970:3163;2018:3163;2018:2968;3625:2968;3625:2936",
 							"showProperty": false,
 							"nameLabel": {
 								"$ref": "l5L3uGjWT6p5ohkq"
@@ -43535,6 +43555,17 @@
 							"name": "fecha",
 							"visibility": "private",
 							"type": "DateTime"
+						},
+						{
+							"_type": "UMLAttribute",
+							"_id": "TRPF+Yokm9U44vwI",
+							"_parent": {
+								"$ref": "AAAAAAGhh4K8gPBCH/0="
+							},
+							"visibility": "private",
+							"name": "inicioFalla",
+							"type": "DateTime",
+							"multiplicity": "0..1"
 						}
 					],
 					"operations": [
