@@ -28,6 +28,7 @@ El índice completo de la entrega está en [LEEME.md](LEEME.md).
 | `01_Proyecto_de_Sistemas/` | BPM verticales |
 | `02_Ingenieria_de_Software/` | Modelos UML, diagramas y diccionario de clases |
 | `04_Mockups_Balsamiq/` | 72 pantallas editables de web y Android |
+| `05_Feria/` | Animación 3D del SGCP para la feria del 2 de diciembre: un solo HTML que se abre sin internet; sus fuentes y `armar.py` están en `fuente/` |
 | `99_Herramientas/` | Utilidades de apoyo |
 
 Documentos de referencia para quien retome la implementación:
@@ -70,6 +71,7 @@ Más reciente arriba.
 
 | Versión | Fecha | Sprint | Cambio | Autor |
 |---|---|---|---|---|
+| v5.1.20 | 2026-11-30 | 5 | Animación 3D de la feria en `05_Feria/` (`Animacion_SGCP_Feria.html`, un solo archivo con three.js r162 y el logo embebidos; se rearma con `python3 -I 05_Feria/fuente/armar.py`). `.gitignore` para `__pycache__/` y los registros locales de herramientas. | Dario Haziel Tambo Parra |
 | v5.1.19 | 2026-11-30 | 5 | Diagrama de clases con `inicioFalla: DateTime[0..1]` en ControlFrio (migración InicioFallaFrio de SGCPapi); caja agrandada y asociación con Entrega reajustada. Diccionario de clases regenerado (también `vigenteHasta [0..1]` de Cotizacion, que ya estaba en el modelo). PDF de clases y página 17 del PDF conjunto actualizados. | Dario Haziel Tambo Parra |
 | v5.1.18 | 2026-11-30 | 5 | DER con el atributo `inicio_falla` de CONTROL_FRIO (migración InicioFallaFrio de SGCPapi, 27 nov): hoja 5 y vista general regeneradas con `99_Herramientas/der_20261117`. Nota del diagrama de clases corregida: SeguimientoCobro ya existe en la API; PDF de clases y página 17 del PDF conjunto actualizados. | Dario Haziel Tambo Parra |
 | v5.1.17 | 2026-11-29 | 5 | ASA1 con quince casos de uso (antes decía doce; se suman CU02, CU04 y CU15 a la lista de requerimientos funcionales y fila 1.6 del historial). PDF del ASA1 y de Patrones creacionales regenerados con la numeración nueva. | Dario Haziel Tambo Parra |
