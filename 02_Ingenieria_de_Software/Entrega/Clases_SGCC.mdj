@@ -40367,7 +40367,7 @@
 							"top": 4666,
 							"width": 4000,
 							"height": 200,
-							"text": "Clases = entidades de SGCPapi (Dominio/Entidades) con sus atributos reales; las claves foráneas se dibujan como asociaciones. Las operaciones son los métodos públicos de los servicios de la API que actúan sobre cada clase.\nOrdenProduccion cubre faeneo/desposte y fabricación de derivados con su atributo tipo (TipoOrdenProduccion). Recepcion es lo que Android sincroniza al confirmar una entrega; EvidenciaRecepcion guarda sus fotos y firma.\nExistencia y ControlFrio guardan la ubicación (cámara) como texto. Sena y AplicacionPago aplican anticipos a cargos.\nSeguimientoCobro todavía no existe en la API: se conserva porque Finanzas lo necesita para el seguimiento de cobros.\nCasi todas las operaciones guardan su responsable (ResponsableId → Usuario); solo se dibujan las asociaciones con Usuario más relevantes."
+							"text": "Clases = entidades de SGCPapi (Dominio/Entidades) con sus atributos reales; las claves foráneas se dibujan como asociaciones. Las operaciones son los métodos públicos de los servicios de la API que actúan sobre cada clase.\nOrdenProduccion cubre faeneo/desposte y fabricación de derivados con su atributo tipo (TipoOrdenProduccion). Recepcion es lo que Android sincroniza al confirmar una entrega; EvidenciaRecepcion guarda sus fotos y firma.\nExistencia y ControlFrio guardan la ubicación (cámara) como texto. Sena y AplicacionPago aplican anticipos a cargos.\nSeguimientoCobro guarda las gestiones de cobro que Finanzas registra sobre cada condición de pago.\nCasi todas las operaciones guardan su responsable (ResponsableId → Usuario); solo se dibujan las asociaciones con Usuario más relevantes."
 						}
 					]
 				},
