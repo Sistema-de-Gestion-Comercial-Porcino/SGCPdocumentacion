@@ -256,8 +256,8 @@ Asociaciones:
 - Pedido 1 — 1..* DetallePedido
 - Pedido 1 — 0..* Cargo
 - Pedido 1 — 0..* CondicionPago
-- Pedido 1 — 0..* ComprobanteFiscal
-- Pedido 1 — 0..* Entrega
+- Pedido 1 — 0..1 ComprobanteFiscal
+- Pedido 1 — 0..1 Entrega
 - Pedido 1 — 0..* Sena
 
 ## DetallePedido
@@ -279,7 +279,7 @@ Asociaciones:
 - DetallePedido 1..* — 1 Pedido
 - DetallePedido 0..* — 1 Producto
 - DetallePedido 1 — 0..* Reserva
-- DetallePedido 0..1 — 0..* Cargo
+- DetallePedido 0..1 — 0..1 Cargo
 
 ## ControlSanitario
 
@@ -406,7 +406,7 @@ Asociaciones:
 
 - Cargo 0..* — 1 Pedido
 - Cargo 1 — 0..* AplicacionPago
-- Cargo 0..* — 0..1 DetallePedido
+- Cargo 0..1 — 0..1 DetallePedido
 
 ## Producto
 
@@ -461,7 +461,7 @@ Operaciones:
 
 Asociaciones:
 
-- Pesaje 0..* — 1 Lote
+- Pesaje 0..1 — 1 Lote
 - Pesaje 0..* — 1 Usuario («captura»)
 - Pesaje 1 — 0..* EntradaInventario
 - Pesaje 0..* — 1 Producto
@@ -490,7 +490,7 @@ Asociaciones:
 
 - Pago 0..* — 1 Cliente
 - Pago 1 — 0..* AplicacionPago
-- Pago 1 — 0..* Sena
+- Pago 1 — 0..1 Sena
 
 ## AplicacionPago
 
@@ -506,7 +506,7 @@ Asociaciones:
 
 - AplicacionPago 0..* — 1 Pago
 - AplicacionPago 0..* — 1 Cargo
-- AplicacionPago 0..* — 0..1 Sena
+- AplicacionPago 0..1 — 0..1 Sena
 
 ## PrecioProducto
 
@@ -582,9 +582,9 @@ Asociaciones:
 - Lote 0..* — 1 Producto
 - Lote 1 — 0..* Existencia
 - Lote 0..1 — 0..* ControlFrio
-- Lote 1 — 0..* Pesaje
+- Lote 1 — 0..1 Pesaje
 - Lote 1 — 0..1 ResultadoProduccion («identifica»)
-- Lote 1 — 0..* EntradaInventario
+- Lote 1 — 0..1 EntradaInventario
 - Lote 0..1 — 0..* Incidencia
 - Lote 0..* — 0..1 OrdenProduccion
 
@@ -672,7 +672,7 @@ Operaciones:
 
 Asociaciones:
 
-- ComprobanteFiscal 0..* — 1 Pedido
+- ComprobanteFiscal 0..1 — 1 Pedido
 
 ## Existencia
 
@@ -765,7 +765,7 @@ Operaciones:
 
 Asociaciones:
 
-- Entrega 0..* — 1 Pedido
+- Entrega 0..1 — 1 Pedido
 - Entrega 0..* — 0..1 Ruta («agrupa»)
 - Entrega 0..1 — 0..* ControlFrio
 - Entrega 1 — 0..* Recepcion («confirma»)
@@ -937,7 +937,7 @@ Operaciones:
 Asociaciones:
 
 - EntradaInventario 0..* — 1 Existencia
-- EntradaInventario 0..* — 1 Lote
+- EntradaInventario 0..1 — 1 Lote
 - EntradaInventario 0..* — 1 Pesaje
 - EntradaInventario 0..* — 1 Producto
 
@@ -959,8 +959,8 @@ Operaciones:
 
 Asociaciones:
 
-- Sena 0..1 — 0..* AplicacionPago
-- Sena 0..* — 1 Pago
+- Sena 0..1 — 0..1 AplicacionPago
+- Sena 0..1 — 1 Pago
 - Sena 0..* — 1 Pedido
 
 ## Enumeraciones
