@@ -1,6 +1,6 @@
 # SGCC · entrega reorganizada
 
-[MDJ generales y consolidados](02_Ingenieria_de_Software/Entrega/) · [PDF completo de software](02_Ingenieria_de_Software/PDFentrega/Diagramas_SGCC_Completo.pdf) · [Índice de diagramas](02_Ingenieria_de_Software/00_Documentacion/Indice_entrega.md).
+[MDJ generales y consolidados](02_Ingenieria_de_Software/EntregaDiagramas/) · [PDF completo de software](02_Ingenieria_de_Software/Tareas_finales/Diagramas_SGCC_Completo.pdf) · [Índice de diagramas](02_Ingenieria_de_Software/00_Documentacion/Indice_entrega.md).
 
 Doce casos de uso generales; 72 diagramas de Ingeniería de Software. Los cinco archivos consolidados reúnen colaboración, objetos, estados, actividades y secuencias. Hay 12 por categoría dependiente de CU y 18 máquinas de estados. Los cuatro diagramas generales son casos de uso, clases, componentes y despliegue. Se añaden dos BPMN horizontales.
 
@@ -8,7 +8,7 @@ Doce casos de uso generales; 72 diagramas de Ingeniería de Software. Los cinco 
 
 Los dos [BPM verticales](01_Proyecto_de_Sistemas/BPM_Vertical/) pertenecen a Proyecto de Sistemas y están separados del PDF conjunto. Total único del proyecto: 74 diagramas; los consolidados y copias no se cuentan otra vez.
 
-[ASA1](<ASA1 - Especificacion de Requerimientos - CRM Chancheria.docx>) conserva su estructura. [Excel actualizado de trabajo](<Formato Proyecto - SGCC Actualizado.xlsx>) mantiene el versionamiento sin cambios; [Excel ya presentado](<Formato Proyecto - SGCC 1 1.xlsx>) se conserva intacto.
+[ASA1](<02_Ingenieria_de_Software/Tareas_finales/ASA1 - Especificacion de Requerimientos - CRM Chancheria.docx>) conserva su estructura. [Excel actualizado de trabajo](<Formato Proyecto - SGCC Actualizado.xlsx>) mantiene el versionamiento sin cambios; [Excel ya presentado](<Formato Proyecto - SGCC 1 1.xlsx>) se conserva intacto.
 
 [Mockups web y Android](04_Mockups_Balsamiq/SGCC_Web_Android.bmpr): 72 pantallas editables con navegación, con el menú real de la web. [Casos y acciones](00_Definicion/Catalogo_casos_de_uso.md), [equivalencias](00_Definicion/Matriz_trazabilidad.md) y [reglas vigentes](00_Definicion/Reglas_del_sistema.md).
 

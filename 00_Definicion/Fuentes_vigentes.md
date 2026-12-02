@@ -4,7 +4,7 @@ La base del negocio son los BPM corregidos por el compañero y la entrevista al 
 
 - [Entrevista al propietario](/home/supergenio/Escritorio/Tarea/entrevista_chancheria.md).
 - [Documento comercial](</home/supergenio/Escritorio/Tarea/GestionComercialChancheriaGrupoB.docx>).
-- [ASA1](<../ASA1 - Especificacion de Requerimientos - CRM Chancheria.docx>), con su estructura conservada.
+- [ASA1](<../02_Ingenieria_de_Software/Tareas_finales/ASA1 - Especificacion de Requerimientos - CRM Chancheria.docx>), con su estructura conservada.
 - [Excel presentado](<../Formato Proyecto - SGCC 1 1.xlsx>), intacto.
 - [Excel actualizado de trabajo](<../Formato Proyecto - SGCC Actualizado.xlsx>), alineado al ASA1; versionamiento sin cambios.
 - Correcciones y alcance expresados por el usuario en la conversación: seis actores humanos, doce casos generales, cortes/derivados explícitos, CRUD interno, pesaje manual de Almacén, transporte y reportes.
