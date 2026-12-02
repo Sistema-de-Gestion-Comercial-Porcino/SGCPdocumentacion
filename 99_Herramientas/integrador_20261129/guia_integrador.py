@@ -135,14 +135,14 @@ p("La consigna pide cuatro entregables que correspondan al mismo sistema. Este d
   "se conectan entre sí, del requisito al código.")
 tabla("Los cuatro entregables y dónde se encuentran",
       ["Entregable", "Archivo principal", "Complementos"],
-      [["1. Especificación de Requerimientos (ERS)", "`ASA1 - Especificacion de Requerimientos - CRM Chancheria.docx`",
+      [["1. Especificación de Requerimientos (ERS)", "`02_Ingenieria_de_Software/Tareas_finales/ASA1 - Especificacion de Requerimientos - CRM Chancheria.docx`",
         "`00_Definicion/`: catálogo de casos de uso, matriz de trazabilidad y accesos por rol"],
-       ["2. Modelo de diseño del software", "`02_Ingenieria_de_Software/PDFentrega/Diagramas_SGCC_Completo.pdf`",
+       ["2. Modelo de diseño del software", "`02_Ingenieria_de_Software/Tareas_finales/Diagramas_SGCC_Completo.pdf`",
         "Modelos StarUML por tipo de diagrama, DER y BPMN en `02_Ingenieria_de_Software/`"],
-       ["3. Implementación de patrones de diseño", "Código en SGCPapi (`src/SGCP.Api/Patrones/`) y SGCPuimovil",
-        "Tres documentos en `02_Ingenieria_de_Software/Patrones de diseño/`"],
+       ["3. Implementación de patrones de diseño", "`02_Ingenieria_de_Software/Tareas_finales/Patrones_de_Diseno_SGCP.pdf`",
+        "Código en SGCPapi (`src/SGCP.Api/Patrones/`) y SGCPuimovil; cada documento por separado en `02_Ingenieria_de_Software/Patrones de diseño/`"],
        ["4. Excel de gestión de sprints", "`02_Ingenieria_de_Software/Tareas_finales/Gestion_Sprints_SGCP.xlsx`",
-        "Perfil y backlog en `Formato Proyecto - SGCC Actualizado.xlsx`; reparto en `Reparto_del_SGCP/`"]],
+        "Incluye el perfil y los requerimientos de `Formato Proyecto - SGCC Actualizado.xlsx` (hojas 6 y 7); reparto en `Reparto_del_SGCP/`"]],
       [1.7, 2.6, 2.2], 9.5,
       nota="Las rutas son relativas al repositorio SGCPdocumentacion, salvo el código, que está en los repositorios SGCPapi, SGCPuiweb y SGCPuimovil "
            "de la organización Sistema-de-Gestion-Comercial-Porcino en GitHub.")
@@ -195,8 +195,9 @@ tabla("Diagramas del modelo de diseño",
 
 # ---------------------------------------------------------------- 4
 h("4. Entregable 3: Patrones de diseño implementados")
-p("Elegimos siete patrones, cada uno para un problema concreto del proyecto y no para cumplir una lista. Los tres documentos de patrones "
-  "(creacionales, estructurales y de comportamiento) explican cada uno con su diagrama; la tabla indica dónde está el código que lo implementa.")
+p("Elegimos siete patrones, cada uno para un problema concreto del proyecto y no para cumplir una lista. El entregable es un solo PDF de "
+  "70 páginas que reúne, en este orden, los tres documentos de patrones: creacionales, estructurales y de comportamiento. Cada uno explica "
+  "sus patrones con su diagrama; la tabla indica dónde está el código que los implementa.")
 tabla("Patrones de diseño y el problema que resuelve cada uno",
       ["Patrón", "Tipo", "Problema del SGCP que resuelve", "Código", "Sprint"],
       [["Builder", "Creacional", "Armar el pedido paso a paso desde la cotización aceptada, conservando el precio y el margen acordados",
@@ -219,8 +220,9 @@ p("Los patrones tienen pruebas: el verificador de la API ejecuta 248 comprobacio
 
 # ---------------------------------------------------------------- 5
 h("5. Entregable 4: Excel de gestión de sprints")
-p("El Excel evidencia cómo se planificó, distribuyó, ejecutó y controló el proyecto. Las cifras no están escritas a mano: son fórmulas "
-  "sobre la evidencia tomada de GitHub y de git, así que se pueden auditar fila por fila.")
+p("El Excel evidencia cómo se planificó, distribuyó, ejecutó y controló el proyecto. Las cifras de las hojas Resumen a 5 no están escritas "
+  "a mano: son fórmulas sobre la evidencia tomada de GitHub y de git, así que se pueden auditar fila por fila. Las hojas 6 y 7 traen el "
+  "formato de proyecto de la materia, del que salió el alcance de cada sprint.")
 tabla("Hojas del Excel de gestión de sprints",
       ["Hoja", "Pregunta que responde", "Contenido"],
       [["Resumen", "¿Cómo fue el proyecto?", "Equipo Scrum, los cinco sprints con su objetivo, fechas reales, PR, commits y revisión cruzada, y su gráfico"],
@@ -228,7 +230,9 @@ tabla("Hojas del Excel de gestión de sprints",
        ["2 Distribución", "¿Quién hizo qué?", "Las veinte tareas S1-P1 a S5-P4, con su responsable, repositorio, commits y PR"],
        ["3 Ejecución (PR)", "¿Qué se entregó?", "Los 62 pull requests de los cuatro repositorios, con autor, fechas y quién los fusionó"],
        ["4 Commits", "¿Cuándo se trabajó?", "Los 100 commits de main con su fecha, autor y mensaje"],
-       ["5 Control", "¿Cómo se controló?", "Trabajo por integrante y sprint, avance acumulado por día e incidencias con su acción correctiva"]],
+       ["5 Control", "¿Cómo se controló?", "Trabajo por integrante y sprint, avance acumulado por día e incidencias con su acción correctiva"],
+       ["6 Perfil", "¿Qué se acordó hacer?", "Perfil del proyecto: justificación, alcances, restricciones, equipo, planificación y herramientas"],
+       ["7 Requerimientos", "¿Qué entra en cada sprint?", "Product Backlog: actores, requerimientos funcionales y no funcionales con su parámetro de aceptación, y el Sprint Backlog de cada sprint"]],
       [1.4, 1.7, 3.4], 10)
 p("El control mostró algo que reconocemos: solo el 36 % de los PR fusionados lo fusionó otro integrante. La regla del equipo dice que el "
   "autor no fusiona su propio PR, y el apuro de los plazos la rompió. Por eso figura en el Excel como incidencia abierta, con el indicador "
