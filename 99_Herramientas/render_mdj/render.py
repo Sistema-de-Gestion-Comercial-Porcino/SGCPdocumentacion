@@ -311,13 +311,22 @@ class Render:
             banda = 40 if t == "BPMNPoolView" else 0
             if banda:
                 self.linea([(x + banda, y), (x + banda, y + h)], v)
+            else:
+                self.linea([(x + 44, y), (x + 44, y + h)], v)
             nombre = m.get("name", "")
-            if nombre and not any(s.get("text") == nombre and es_visible(s) for s in v.get("subViews", [])):
+            if nombre:   # nombre siempre rotado en su banda; su LabelView no se dibuja aparte
                 tam, est = parse_font(v.get("font", "Arial;15;0"))
-                bx = x + (20 if t == "BPMNPoolView" else (60 if self._en_pool(v) else 20))
+                bx = x + (20 if t == "BPMNPoolView" else 22)
                 self.L.add(f'<text transform="translate({bx:.1f},{y+h/2:.1f}) rotate(-90)" font-family="Liberation Sans, Arial" font-size="{tam}" text-anchor="middle" dominant-baseline="middle" font-weight="bold" fill="{color(v,"fontColor","#202735")}">{esc(nombre)}</text>')
         elif t == "BPMNTaskView":
             self.rect(x, y, w, h, v, rx=12)
+            if m.get("_type") == "BPMNServiceTask":   # engranaje de tarea de servicio
+                c = color(v, "lineColor", "#303744"); gx, gy = x + 14, y + 14
+                rayos = " ".join(f"M{gx+5*math.cos(a*math.pi/4):.1f},{gy+5*math.sin(a*math.pi/4):.1f} L{gx+9*math.cos(a*math.pi/4):.1f},{gy+9*math.sin(a*math.pi/4):.1f}" for a in range(8))
+                self.L.add(f'<path d="{rayos}" stroke="{c}" stroke-width="2.2"/><circle cx="{gx}" cy="{gy}" r="5.5" fill="#ffffff" stroke="{c}" stroke-width="1.4"/>')
+            elif m.get("_type") == "BPMNUserTask":    # silueta de tarea de usuario
+                c = color(v, "lineColor", "#303744"); gx, gy = x + 14, y + 10
+                self.L.add(f'<circle cx="{gx}" cy="{gy}" r="4" fill="none" stroke="{c}" stroke-width="1.3"/><path d="M{gx-7},{gy+13} Q{gx},{gy+1} {gx+7},{gy+13} Z" fill="none" stroke="{c}" stroke-width="1.3"/>')
             if not any(s.get("text") and es_visible(s) for s in v.get("subViews", [])):
                 self.texto(v, m.get("name", ""), x + 6, y, w - 12, h)
         elif t == "BPMNEventView":
@@ -418,6 +427,9 @@ class Render:
             return
         t = v.get("_type", "")
         if t in self.ETIQUETAS:
+            par = self.ref(v.get("_parent"))
+            if t == "LabelView" and par and par.get("_type") in ("BPMNPoolView", "BPMNLaneView"):
+                return
             if solo_texto:
                 sub = False
                 par = self.ref(v.get("_parent"))
@@ -425,8 +437,12 @@ class Render:
                     abuelo = self.ref(par.get("_parent"))
                     if abuelo and abuelo.get("_type") in ("UMLObjectView",) and par.get("nameLabel", {}).get("$ref") == v.get("_id"):
                         sub = True
+                abuelo = self.ref(par.get("_parent")) if par else None
                 if t == "UMLTextView":
                     self.texto(v, halign=0, valign=3)
+                elif abuelo and abuelo.get("_type") == "UMLActionView" and par.get("nameLabel", {}).get("$ref") == v.get("_id"):
+                    # nombre de la acción: centrado en toda la caja, como lo dibuja StarUML
+                    self.texto(v, x=abuelo["left"] + 10, y=abuelo["top"] + 4, w=abuelo["width"] - 20, h=abuelo["height"] - 8, halign=2, valign=5)
                 else:
                     self.texto(v, subrayado=sub)
             return
