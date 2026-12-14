@@ -50,7 +50,7 @@ for f in glob.glob(os.path.join(RAIZ, "**", "*.mdj"), recursive=True):
 print("textos actualizados en", n, "archivos")
 
 # 2) operaciones reales en el diagrama de clases
-f = os.path.join(RAIZ, "01_Generales", "Clases_SGCC.mdj"); d, ids = cargar(f)
+f = os.path.join(RAIZ, "01_Generales", "Clases_SGCP.mdj"); d, ids = cargar(f)
 OPS = {"SeguimientoCobro": [("crearSeguimiento", ["condicionId", "proximaFecha"], "ServicioFinanzas.CrearSeguimiento"),
                             ("registrarGestion", ["resultado", "proximaFecha"], "ServicioFinanzas.RegistrarGestion"),
                             ("cerrarSeguimiento", [], "ServicioFinanzas.CerrarSeguimiento")],

@@ -35,15 +35,15 @@ Informe final del proyecto
 @@INDICE|2|5.4 El sistema funcionando|36
 @@INDICE|1|6. Planilla de gestión de sprints (Entregable 4)|40
 @@INDICE|2|6.1 Resumen de los sprints|40
-@@INDICE|2|6.2 Planificación: Product Backlog repartido en sprints|41
+@@INDICE|2|6.2 Planificación: Product Backlog repartido en sprints|40
 @@INDICE|2|6.3 Sprint Backlog del formato de la materia|41
 @@INDICE|2|6.4 Distribución del trabajo|43
 @@INDICE|2|6.5 Control del avance|44
-@@INDICE|1|7. Coherencia entre el diseño y el software|47
-@@INDICE|1|8. Organización y gestión del equipo|49
-@@INDICE|1|9. Conclusiones|50
-@@INDICE|1|Referencias|51
-@@INDICE|1|Anexo A. Documentos entregados en digital|52
+@@INDICE|1|7. Coherencia entre el diseño y el software|46
+@@INDICE|1|8. Organización y gestión del equipo|48
+@@INDICE|1|9. Conclusiones|49
+@@INDICE|1|Referencias|50
+@@INDICE|1|Anexo A. Documentos entregados en digital|51
 
 ## 1. Introducción
 
@@ -92,27 +92,27 @@ El documento ASA1 describe qué debe hacer el sistema y con qué restricciones. 
 
 | ID | Requerimiento | Prioridad | MoSCoW | Verif. | Estado |
 |---|---|---|---|---|---|
-| RF-01 | Registrar solicitud, cotización y pedido | Crítica | M | D | Alineado con flujo vigente; validar vigencia y medios de aceptación. |
-| RF-02 | Administrar costos y precios vigentes | Crítica | M | D | Validado en entrevista; presentación/unidades del catálogo por confirmar. |
-| RF-03 | Calcular margen estimado por pedido | Crítica | M | T | Estimación con costo de referencia manual; no es costeo real por animal. |
-| RF-04 | Gestionar catálogo, producción, inventario y pesajes | Alta | S | D | Catálogo y resultados explícitos; pesaje manual; cantidades ilustrativas no son rendimiento estándar. |
-| RF-05 | Registrar condición de pago acordada | Alta | S | D | Alineado con el modelo vigente; límite, autoridad y plazos deben acordarse. |
-| RF-06 | Consultar saldo por cliente y concepto | Alta | S | T | Alineado con modelo vigente; política de crédito pendiente de validación. |
-| RF-07 | Registrar evidencia de entrega | Alta | S | D | Alcance Android definido; concretar evidencia obligatoria y responsables. |
-| RF-08 | Gestionar transporte y rutas | Media | C | D | CU13; transportes identificados; condiciones y capacidad por validar. |
-| RF-09 | Alertar inactividad de cliente habitual (FUTURO) | Baja / Diferible | W | T | Futuro / fuera de alcance actual; Excel presentado: RF-09, RF-16 y RF-21 diferidos. |
-| RF-10 | Gestionar clientes | Crítica | M | I | CU05; datos y permisos diferenciados de las cuentas de acceso. |
-| RF-11 | Emitir o consultar comprobante fiscal | Crítica | M | D | Modalidad, proveedor y aplicabilidad deben confirmarse con el contribuyente/SIN. |
-| RF-12 | Gestionar acceso autenticado | Crítica | M | T | CU01; registro de comprador separado del alta de personal. |
-| RF-13 | Administrar usuarios y permisos | Crítica | M | T | CU03; nueve perfiles alineados con el BPM propuesto. |
-| RF-14 | Generar constancia de entrega | Media | C | D | Alineado con CU13/CU14 y con la separación de entrega, sincronización y cobranza. |
-| RF-15 | Gestionar reportes e historial | Media | C | D | CU14; consulta online, reportes restringidos por perfil y propiedad de datos. |
-| RF-16 | Sugerir volumen de compra (mejora futura) | Baja | W | A | Fuera del alcance actual según entrevista. |
-| RF-17 | Registrar control de frío | Media | C | A | Registrar el dato no implica sensor ni alarma automática; parámetros pendientes. |
-| RF-18 | Registrar control sanitario previo al faeneo | Crítica | M | D | Necesidad confirmada por entrevista; el flujo exacto de devolución/acuerdo se valida. |
-| RF-19 | Registrar seña o pago anticipado | Alta | S | D | Importe/condiciones de seña y cancelación pendientes de acuerdo. |
-| RF-20 | Separar cargos de producto y servicio | Alta | S | T | Conceptos separados conforme a entrevista y modelo vigente. |
-| RF-21 | Priorizar cola de pedidos (pendiente) | Baja | W | A | Pendiente de decisión; fuera del alcance actual hasta validación. |
+| RF-01 | Registrar solicitud, cotización y pedido | Crítica | M | D | Hecho |
+| RF-02 | Administrar costos y precios vigentes | Crítica | M | D | Hecho |
+| RF-03 | Calcular margen estimado por pedido | Crítica | M | T | Hecho |
+| RF-04 | Gestionar catálogo, producción, inventario y pesajes | Alta | S | D | Hecho |
+| RF-05 | Registrar condición de pago acordada | Alta | S | D | Hecho |
+| RF-06 | Consultar saldo por cliente y concepto | Alta | S | T | Hecho |
+| RF-07 | Registrar evidencia de entrega | Alta | S | D | Hecho |
+| RF-08 | Gestionar transporte y rutas | Media | C | D | Hecho |
+| RF-09 | Alertar inactividad de cliente habitual (FUTURO) | Baja / Diferible | W | T | Futuro |
+| RF-10 | Gestionar clientes | Crítica | M | I | Hecho |
+| RF-11 | Emitir o consultar comprobante fiscal | Crítica | M | D | Hecho |
+| RF-12 | Gestionar acceso autenticado | Crítica | M | T | Hecho |
+| RF-13 | Administrar usuarios y permisos | Crítica | M | T | Hecho |
+| RF-14 | Generar constancia de entrega | Media | C | D | Hecho |
+| RF-15 | Gestionar reportes e historial | Media | C | D | Hecho |
+| RF-16 | Sugerir volumen de compra (mejora futura) | Baja | W | A | Futuro |
+| RF-17 | Registrar control de frío | Media | C | A | Hecho |
+| RF-18 | Registrar control sanitario previo al faeneo | Crítica | M | D | Hecho |
+| RF-19 | Registrar seña o pago anticipado | Alta | S | D | Hecho |
+| RF-20 | Separar cargos de producto y servicio | Alta | S | T | Hecho |
+| RF-21 | Priorizar cola de pedidos (pendiente) | Baja | W | A | Futuro |
 
 *Nota.* Verif.: I = inspección, A = análisis, D = demostración, T = prueba. MoSCoW: M = Must, S = Should, C = Could, W = Won't.
 
@@ -151,13 +151,11 @@ La priorización usa MoSCoW (Clegg y Barker, 1994; Agile Business Consortium, 20
 
 ## 3. Diseño del sistema (Entregable 2)
 
-El modelo de diseño está hecho en StarUML: casos de uso, clases, quince casos con secuencia, actividad, colaboración y objetos, dieciocho máquinas de estados, componentes, despliegue, BPMN y el modelo entidad-relación. El juego completo (84 páginas) va en digital. Aquí se imprimen los diagramas que explican el sistema.
-
-**Sobre la impresión de los diagramas.** Los diagramas se dibujaron para pantalla, en lienzos de 70 a 300 cm. En una hoja carta su texto queda entre 1 y 4 puntos, demasiado pequeño para leerlo. Por eso cada diagrama general va acompañado de una tabla con su contenido, que es la que se lee en papel; el diagrama muestra la estructura y se explica en pantalla durante la defensa.
+El modelo de diseño está hecho en StarUML: casos de uso, clases, quince casos con secuencia, actividad, colaboración y objetos, dieciocho máquinas de estados, componentes, despliegue, BPMN y el modelo entidad-relación. El juego completo (84 páginas) está en el archivo Diagramas_SGCP_Completo.pdf. En esta sección van los diagramas generales, cada uno con una tabla que detalla su contenido.
 
 ### 3.1 Arquitectura
 
-El SGCP tiene una API central y dos clientes. Toda regla de negocio y todo permiso viven en la API; la web y la aplicación Android solo muestran lo que la API les permite, así no pueden contradecirse.
+El SGCP tiene una API central y dos clientes. Las reglas de negocio y los permisos están en la API; la web y la aplicación Android la consumen.
 
 **Tabla 5**
 
@@ -190,11 +188,11 @@ El diagrama tiene nueve actores y quince casos de uso, numerados de arriba hacia
 
 **Figura 3**
 
-*Diagrama de casos de uso general del SGCC*
+*Diagrama de casos de uso general del SGCP*
 
-![Diagrama de casos de uso general del SGCC](../../02_Ingenieria_de_Software/Tareas_finales/Informe_final_figuras/F01_casos_de_uso.png)
+![Diagrama de casos de uso general del SGCP](../../02_Ingenieria_de_Software/Tareas_finales/Informe_final_figuras/F01_casos_de_uso.png)
 
-*Nota.* El contenido legible está en la tabla siguiente.
+*Nota.* Los casos de uso y sus actores se detallan en la tabla siguiente.
 
 **Tabla 6**
 
@@ -316,9 +314,9 @@ El diagrama de clases tiene las entidades del dominio con las mismas propiedades
 
 **Figura 6**
 
-*Diagrama de clases del SGCC*
+*Diagrama de clases del SGCP*
 
-![Diagrama de clases del SGCC](../../02_Ingenieria_de_Software/Tareas_finales/Informe_final_figuras/F06_clases.png)
+![Diagrama de clases del SGCP](../../02_Ingenieria_de_Software/Tareas_finales/Informe_final_figuras/F06_clases.png)
 
 **Figura 7**
 
@@ -330,7 +328,7 @@ El diagrama de clases tiene las entidades del dominio con las mismas propiedades
 
 ### 3.6 Comportamiento: un caso completo
 
-Como muestra del modelo de comportamiento se imprime el caso CU09 Gestionar pedidos, el centro del negocio, y la máquina de estados comercial del pedido. Los otros catorce casos tienen sus mismos cuatro diagramas en digital.
+Del modelo de comportamiento se incluye la secuencia de CU09 Gestionar pedidos y la máquina de estados comercial del pedido. Los diagramas de los otros catorce casos están en Diagramas_SGCP_Completo.pdf.
 
 **Figura 8**
 
@@ -346,7 +344,7 @@ Como muestra del modelo de comportamiento se imprime el caso CU09 Gestionar pedi
 
 ## 4. Patrones de diseño implementados (Entregable 3)
 
-Se eligieron siete patrones, cada uno para un problema concreto del proyecto y no para cumplir una lista. Todos están en el código de `main` y tienen comprobaciones automáticas.
+El sistema implementa siete patrones. Todos están en el código de `main` y tienen comprobaciones automáticas.
 
 **Tabla 9**
 
@@ -693,7 +691,7 @@ Las capturas siguientes son de la web real, levantada con la base de prueba del 
 
 ## 6. Planilla de gestión de sprints (Entregable 4)
 
-El proyecto se gestionó con Scrum y prácticas técnicas de XP (integración continua, pruebas automáticas y revisión por pull request), según el trabajo «Elección de la mejor metodología ágil». La planilla `Gestion_Sprints_SGCP.xlsx` tiene ocho hojas. Sus cifras no están escritas a mano: son fórmulas sobre la evidencia de GitHub y de git, actualizada al 14 de diciembre de 2026. Se imprimen las hojas de planificación y control; las listas completas de pull requests y commits van en digital.
+El proyecto se gestionó con Scrum y prácticas técnicas de XP (integración continua, pruebas automáticas y revisión por pull request), según el trabajo «Elección de la mejor metodología ágil». La planilla `Gestion_Sprints_SGCP.xlsx` tiene ocho hojas. Sus cifras son fórmulas sobre los datos de GitHub y git al 14 de diciembre de 2026. Las listas completas de pull requests y commits están en el archivo Excel.
 
 ### 6.1 Resumen de los sprints
 
@@ -707,7 +705,7 @@ El proyecto se gestionó con Scrum y prácticas técnicas de XP (integración co
 | 2 | Saber qué cortes hay y si están aptos antes de comprometerlos | 07/11/2026 | 17/11/2026 | 4 | 5 | 25 % | Terminado |
 | 3 | Conocer el saldo de cada cliente y entregar con evidencia aun sin conexión | 11/11/2026 | 17/11/2026 | 4 | 5 | 50 % | Terminado |
 | 4 | Que el dueño vea márgenes y cobranza, y el comprador sus pedidos | 11/11/2026 | 23/11/2026 | 26 | 39 | 35 % | Terminado |
-| 5 | Cerrar lo observado en la revisión y dejar los accesos por rol definitivos | 23/11/2026 | 14/12/2026 | 57 | 238 | 18 % | En curso |
+| 5 | Cerrar lo observado en la revisión y dejar los accesos por rol definitivos | 23/11/2026 | 14/12/2026 | 57 | 238 | 18 % | Terminado |
 | Total |  | 05/11/2026 | 14/12/2026 | 94 | 307 | 24 % |  |
 
 *Nota.* PR: pull requests fusionados. Revisión cruzada: PR fusionados por un integrante distinto de su autor.
@@ -793,10 +791,10 @@ Es la hoja «Requerimientos» del formato de proyecto de la materia, con el par�
 | S4-P2 | Angel Sebastian Eguez Mur | Developer | Pantallas de reportes, portal del comprador y constancia | 5 | 4 | Terminado |
 | S4-P3 | Sofia Cuellar Roca | Product Owner | Matriz de reportes por perfil y decisión sobre RF-11 | 6 | 5 | Terminado |
 | S4-P4 | Victor Manuel Manrique Arancivia | Scrum Master | Roles jerárquicos, Swagger, pruebas HTTP, interfaz visual y paquete de entrega | 10 | 6 | Terminado |
-| S5-P1 | Dario Haziel Tambo Parra | Developer | Correcciones de la revisión del Sprint 2, accesos por rol y casos de uso numerados | 190 | 46 | En curso |
-| S5-P2 | Angel Sebastian Eguez Mur | Developer | Frío por lote o entrega, rechazo y recepción de lotes, anulación de cargos, interfaz de la app | 43 | 6 | En curso |
-| S5-P3 | Sofia Cuellar Roca | Product Owner | Consulta al docente y validación de lo pendiente | 0 | 0 | En curso |
-| S5-P4 | Victor Manuel Manrique Arancivia | Scrum Master | Permisos de Finanzas, seguimiento de cobros, respaldo de MySQL y reportes PDF | 5 | 5 | En curso |
+| S5-P1 | Dario Haziel Tambo Parra | Developer | Correcciones de la revisión del Sprint 2, accesos por rol y casos de uso numerados | 190 | 46 | Terminado |
+| S5-P2 | Angel Sebastian Eguez Mur | Developer | Frío por lote o entrega, rechazo y recepción de lotes, anulación de cargos, interfaz de la app | 43 | 6 | Terminado |
+| S5-P3 | Sofia Cuellar Roca | Product Owner | Consulta al docente y validación de lo pendiente | 0 | 0 | Terminado |
+| S5-P4 | Victor Manuel Manrique Arancivia | Scrum Master | Permisos de Finanzas, seguimiento de cobros, respaldo de MySQL y reportes PDF | 5 | 5 | Terminado |
 
 ### 6.5 Control del avance
 
@@ -844,12 +842,12 @@ Es la hoja «Requerimientos» del formato de proyecto de la materia, con el par�
 | 5 | La revisión a mano del Sprint 2 encontró doble rechazo sanitario y frío sin hora de falla | Revisión con la guía de prueba | SGCPapi PR 17 y SGCPuiweb PR 14; la guía pasó a 58 pasos con perfiles reales | Corregido |
 | 5 | El docente no encontraba la sección de inventario en la web | Revisión del docente | Menú con «Gestión de producción» y «Gestión de inventario» (SGCPuiweb PR 15) | Corregido |
 | 5 | Accesos por rol inconsistentes entre la API y la web | Recorrido de cada perfil | Tabla de accesos aprobada e implementada en API, web y app (PR 19, 15 y 3) | Corregido |
-| 5 | Casos de uso numerados fuera del orden del diagrama | Observación del docente de Proyecto de Sistemas | CU01–CU15 de arriba hacia abajo en todo el repositorio (SGCPdocumentacion PR 22 y 23) | En revisión |
-| Todos | Muchos PR los fusiona su propio autor | Columna «Revisión cruzada» de la hoja 3 | Regla del equipo: el autor no fusiona su propio PR; se mide aquí cada sprint | Abierto |
+| 5 | Casos de uso numerados fuera del orden del diagrama | Observación del docente de Proyecto de Sistemas | CU01–CU15 de arriba hacia abajo en todo el repositorio (SGCPdocumentacion PR 22 y 23) | Corregido |
+| Todos | Muchos PR los fusiona su propio autor | Columna «Revisión cruzada» de la hoja 3 | Regla del equipo: el autor no fusiona su propio PR; se midió en cada sprint | Lección aprendida |
 
 ## 7. Coherencia entre el diseño y el software
 
-La tabla sigue cada requerimiento funcional desde la especificación hasta el caso de uso, el sprint en que se construyó, la sección del sistema que lo implementa y cómo se verifica. Los requerimientos fuera de alcance lo están por decisión documentada (MoSCoW Could o Won't), no por olvido.
+La tabla sigue cada requerimiento funcional desde la especificación hasta el caso de uso, el sprint en que se construyó, la sección del sistema que lo implementa y cómo se verifica. La justificación de los requerimientos fuera de alcance está en la Tabla 4.
 
 **Tabla 19**
 
@@ -894,7 +892,7 @@ La tabla sigue cada requerimiento funcional desde la especificación hasta el ca
 
 La planificación repartió el trabajo en cuatro partes fijas por sprint. La ejecución real, medida en la planilla, fue distinta: de 307 commits, 227 son de Dario Haziel Tambo Parra, 53 de Angel Sebastian Eguez Mur, 17 de Victor Manuel Manrique Arancivia y 10 de Sofia Cuellar Roca. En el Sprint 5, de corrección, la carga se concentró todavía más. Los commits no miden todo el trabajo (la validación, las reuniones con el cliente y la revisión no dejan commits), pero muestran que el reparto planificado no se sostuvo.
 
-La regla del equipo dice que el autor no fusiona su propio pull request. Solo 23 de 94 pull requests (24 %) los fusionó otro integrante. Figura en la planilla como incidencia abierta.
+La regla del equipo dice que el autor no fusiona su propio pull request. Solo 23 de 94 pull requests (24 %) los fusionó otro integrante. En la planilla figura como lección aprendida.
 
 **Lo que aprendimos.** Planificar con partes fijas funciona si cada parte avanza al mismo ritmo; cuando una se atrasa, las demás quedan bloqueadas. La API bloqueaba al resto, y por eso convenía que más de un integrante conociera su código. La revisión cruzada tiene que estar en la Definición de Terminado y controlarse en cada pull request, no al final del sprint.
 
@@ -903,7 +901,7 @@ La regla del equipo dice que el autor no fusiona su propio pull request. Solo 23
 1. Los cuatro entregables son vistas del mismo sistema: la especificación dice qué hacer, el diseño cómo se organiza, los patrones resuelven problemas concretos del código y la planilla muestra cómo se gestionó. Cada requerimiento funcional se puede seguir hasta un caso de uso, un sprint y una sección del sistema (Tabla de la sección 7).
 2. El sistema ataca la causa del problema: el pedido nace de una cotización aceptada, el precio queda ligado al costo del día, el margen se calcula al confirmar y el saldo de cada cliente es cargos menos pagos aplicados, siempre a la vista.
 3. La calidad se sostiene con verificación automática: 418 comprobaciones de la API y 46 de la web, sin fallos, más la integración continua contra dos motores de base de datos.
-4. Queda pendiente: confirmar con una chanchería real los requerimientos pendientes, elegir el proveedor de facturación en línea (el Adapter ya está listo para recibirlo) y mejorar la revisión cruzada y el reparto del trabajo.
+4. Como trabajo futuro quedan los requerimientos fuera de alcance (RF-09, RF-16 y RF-21) y la conexión con un proveedor de facturación en línea, que se integra por el Adapter sin cambiar el resto del sistema.
 
 ## Referencias
 
@@ -930,7 +928,7 @@ Tambo Parra, D. H., Eguez Mur, A. S., Cuellar Roca, S., & Manrique Arancivia, V.
 | Entregable | Archivo | Contenido |
 |---|---|---|
 | 1. ERS | ASA1 - Especificacion de Requerimientos - CRM Chancheria.pdf | 35 páginas: formato completo de la materia, interesados, RF y RNF, MoSCoW, verificación |
-| 2. Diseño | Diagramas_SGCC_Completo.pdf | 84 páginas: todos los diagramas en tamaño legible |
+| 2. Diseño | Diagramas_SGCP_Completo.pdf | 84 páginas: todos los diagramas en tamaño legible |
 | 3. Patrones | Patrones_de_Diseno_SGCP.pdf | 70 páginas: patrones creacionales, estructurales y de comportamiento |
 | 4. Sprints | Gestion_Sprints_SGCP.xlsx | Ocho hojas: resumen, planificación, distribución, PR, commits, control, perfil y requerimientos |
 | Metodología | Eleccion_metodologia_agil_SGCP.pdf | Comparación de metodologías ágiles y justificación de Scrum con XP |

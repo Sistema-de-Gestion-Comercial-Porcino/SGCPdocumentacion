@@ -2,7 +2,7 @@ from pathlib import Path
 import json,hashlib,base64,copy
 ROOT=Path('/tmp/sgcc_reorganizacion_20261029/Software')
 TMP=Path('/tmp/sgcc_reorganizacion_20261029/unificados');TMP.mkdir(exist_ok=True)
-GROUPS=[('02_Colaboracion','Colaboracion_SGCC_Completo.mdj','Colaboración',12,'UMLCommunicationDiagram'),('03_Objetos','Objetos_SGCC_Completo.mdj','Objetos',12,'UMLObjectDiagram'),('04_Estados','Estados_SGCC_Completo.mdj','Estados',18,'UMLStatechartDiagram'),('05_Actividades','Actividades_SGCC_Completo.mdj','Actividades',12,'UMLActivityDiagram'),('06_Secuencias','Secuencias_SGCC_Completo.mdj','Secuencias',12,'UMLSequenceDiagram')]
+GROUPS=[('02_Colaboracion','Colaboracion_SGCP_Completo.mdj','Colaboración',12,'UMLCommunicationDiagram'),('03_Objetos','Objetos_SGCP_Completo.mdj','Objetos',12,'UMLObjectDiagram'),('04_Estados','Estados_SGCP_Completo.mdj','Estados',18,'UMLStatechartDiagram'),('05_Actividades','Actividades_SGCP_Completo.mdj','Actividades',12,'UMLActivityDiagram'),('06_Secuencias','Secuencias_SGCP_Completo.mdj','Secuencias',12,'UMLSequenceDiagram')]
 def walk(x):
  if isinstance(x,dict):
   if '_id' in x:yield x

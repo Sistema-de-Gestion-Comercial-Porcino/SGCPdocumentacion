@@ -4,7 +4,7 @@ from pathlib import Path
 import json,hashlib,base64,copy,sys
 ROOT=Path(sys.argv[1])
 TMP=Path(sys.argv[2]);TMP.mkdir(parents=True,exist_ok=True)
-GROUPS=[('02_Colaboracion','Colaboracion_SGCC_Completo.mdj','Colaboración',None,'UMLCommunicationDiagram'),('03_Objetos','Objetos_SGCC_Completo.mdj','Objetos',None,'UMLObjectDiagram'),('04_Estados','Estados_SGCC_Completo.mdj','Estados',None,'UMLStatechartDiagram'),('05_Actividades','Actividades_SGCC_Completo.mdj','Actividades',None,'UMLActivityDiagram'),('06_Secuencias','Secuencias_SGCC_Completo.mdj','Secuencias',None,'UMLSequenceDiagram')]
+GROUPS=[('02_Colaboracion','Colaboracion_SGCP_Completo.mdj','Colaboración',None,'UMLCommunicationDiagram'),('03_Objetos','Objetos_SGCP_Completo.mdj','Objetos',None,'UMLObjectDiagram'),('04_Estados','Estados_SGCP_Completo.mdj','Estados',None,'UMLStatechartDiagram'),('05_Actividades','Actividades_SGCP_Completo.mdj','Actividades',None,'UMLActivityDiagram'),('06_Secuencias','Secuencias_SGCP_Completo.mdj','Secuencias',None,'UMLSequenceDiagram')]
 def walk(x):
  if isinstance(x,dict):
   if '_id' in x:yield x

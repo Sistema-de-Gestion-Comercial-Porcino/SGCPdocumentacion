@@ -62,7 +62,7 @@ for row in s2.iter_rows():
   s2.row_dimensions[n].height=max(s2.row_dimensions[n].height or 20,min(400,30+max(math.ceil(len(desc)/chars),math.ceil(len(criterion)/28))*15))
 for n in [26,37,57,60,65,70,75]:s1.row_dimensions[n].height=max(s1.row_dimensions[n].height or 20,50)
 assert locked(s2)==protected
-out=T/'Documentos'/'Formato Proyecto - SGCC Actualizado.xlsx';w.save(out)
+out=T/'Documentos'/'Formato Proyecto - SGCP Actualizado.xlsx';w.save(out)
 r=load_workbook(out);assert locked(r.worksheets[1])==protected
 assert hashlib.sha256(p.read_bytes()).hexdigest()==before
 (T/'Validacion_Excel.json').write_text(json.dumps({'originalConservado':before,'bloqueVersionamientoConservado':True,'actoresHumanos':6,'nuevoArchivo':out.name},indent=2))

@@ -158,7 +158,7 @@ salto()
 # ---------------------------------------------------------------- 1
 h("1. Propósito y alcance")
 p("Este documento recorre, sprint por sprint, las pruebas del Sistema de Gestión Comercial Porcino (SGCP), el CRM de ventas de la chanchería. "
-  "Para cada sprint se transcribe el criterio de validación del Sprint Backlog (`Formato Proyecto - SGCC Actualizado.xlsx`), se indica qué "
+  "Para cada sprint se transcribe el criterio de validación del Sprint Backlog (`Formato Proyecto - SGCP Actualizado.xlsx`), se indica qué "
   "acción ejerce cada prueba, qué resultado se espera y qué resultado se obtuvo. Los números de comprobación remiten al Anexo A, que lista "
   f"las {TOTAL} comprobaciones con su nombre exacto.")
 p("Todas las pruebas se volvieron a ejecutar el **20 de noviembre de 2026** sobre la rama `main` de los tres repositorios de código, ya con los "

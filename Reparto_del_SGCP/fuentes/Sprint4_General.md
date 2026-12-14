@@ -2,7 +2,7 @@
 
 Reportes por perfil con filtros y exportación a PDF y Excel, portal del comprador, constancias de entrega e integración fiscal condicional. Integración y pruebas finales.
 
-Alcance tomado del Sprint Backlog de `Formato Proyecto - SGCC Actualizado.xlsx`.
+Alcance tomado del Sprint Backlog de `Formato Proyecto - SGCP Actualizado.xlsx`.
 
 > Es el último sprint de desarrollo y el que el docente va a ver completo. Tiene menos requerimientos que los anteriores —tres— pero cada uno cruza todos los módulos construidos antes, y uno de ellos **puede no hacerse** si no se cumple su condición.
 

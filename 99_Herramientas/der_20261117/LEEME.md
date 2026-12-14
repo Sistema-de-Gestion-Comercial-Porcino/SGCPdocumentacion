@@ -1,6 +1,6 @@
 # Generador del DER del SGCC
 
-Genera `02_Ingenieria_de_Software/DER/`: el diagrama entidad-relación en notación de Chen, derivado de `01_Generales/Clases_SGCC.mdj`.
+Genera `02_Ingenieria_de_Software/DER/`: el diagrama entidad-relación en notación de Chen, derivado de `01_Generales/Clases_SGCP.mdj`.
 
 ```bash
 python3 -I armar_todo.py ../../02_Ingenieria_de_Software/DER

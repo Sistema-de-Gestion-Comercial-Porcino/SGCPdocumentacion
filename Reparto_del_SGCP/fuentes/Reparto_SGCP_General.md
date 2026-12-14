@@ -4,7 +4,7 @@ Sistema de Gestión Comercial Porcino · Universidad Privada del Valle, Sub-sede
 
 Este documento reparte el trabajo de los cinco sprints entre los cuatro integrantes. Cada sprint tiene además su propio documento general y un documento por integrante, en la carpeta del sprint correspondiente.
 
-El alcance de cada sprint no se decide aquí: sale del Sprint Backlog del archivo `Formato Proyecto - SGCC Actualizado.xlsx`, que es la fuente autorizada. Lo que este documento agrega es **quién hace qué, en qué orden y cómo se comprueba**.
+El alcance de cada sprint no se decide aquí: sale del Sprint Backlog del archivo `Formato Proyecto - SGCP Actualizado.xlsx`, que es la fuente autorizada. Lo que este documento agrega es **quién hace qué, en qué orden y cómo se comprueba**.
 
 ## Cómo se identifica cada parte
 
@@ -108,7 +108,7 @@ Las cuatro cosas, no tres:
 
 | Documento | Para qué sirve |
 |---|---|
-| `Formato Proyecto - SGCC Actualizado.xlsx` | Fuente autorizada del alcance y los parámetros de aceptación |
+| `Formato Proyecto - SGCP Actualizado.xlsx` | Fuente autorizada del alcance y los parámetros de aceptación |
 | `00_Definicion/Como_ejecutar_el_sistema.md` | Levantar API, web y Android en orden, con MySQL |
 | `00_Definicion/Cambio_a_MySQL.md` | El motor, el proveedor y las tres trampas de MySQL |
 | `00_Definicion/Errores_encontrados_Sprint1.md` | Defectos ya corregidos, con su causa, para no repetirlos |

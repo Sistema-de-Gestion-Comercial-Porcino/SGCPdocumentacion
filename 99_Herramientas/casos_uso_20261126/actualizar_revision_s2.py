@@ -7,7 +7,7 @@
 
 Edición quirúrgica del JSON: no cambia la posición ni la ruta de ningún elemento existente
 (la disposición manual del diagrama se conserva). Solo agrega una línea nueva. Idempotente.
-Uso: python3 actualizar_revision_s2.py <Casos_de_Uso_SGCC.mdj>
+Uso: python3 actualizar_revision_s2.py <Casos_de_Uso_SGCP.mdj>
 """
 import base64, copy, json, os, sys
 

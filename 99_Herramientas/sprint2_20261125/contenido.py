@@ -298,7 +298,7 @@ for antes, titulo, despues in [
     ("Pressman, R. S. (2010). ", "Ingeniería del software: Un enfoque práctico", " (7.ª ed.). McGraw-Hill."),
     ("Schwaber, K., & Sutherland, J. (2020). ", "La Guía Scrum", ". https://scrumguides.org/"),
     ("Sommerville, I. (2011). ", "Ingeniería de software", " (9.ª ed.). Pearson Educación."),
-    ("Tambo Parra, D. H., Eguez Mur, A. S., Cuellar Roca, S., & Manrique Arancivia, V. M. (2026a). ", "Formato Proyecto - SGCC Actualizado",
+    ("Tambo Parra, D. H., Eguez Mur, A. S., Cuellar Roca, S., & Manrique Arancivia, V. M. (2026a). ", "Formato Proyecto - SGCP Actualizado",
      " [Product Backlog y Sprint Backlog, hoja de cálculo no publicada]. Repositorio SGCPdocumentacion, Universidad del Valle."),
     ("Tambo Parra, D. H., Eguez Mur, A. S., Cuellar Roca, S., & Manrique Arancivia, V. M. (2026b). ", "Revisión integral de los sprints y reparto final",
      " [Documento técnico no publicado]. Repositorio SGCPdocumentacion, Universidad del Valle.")]:

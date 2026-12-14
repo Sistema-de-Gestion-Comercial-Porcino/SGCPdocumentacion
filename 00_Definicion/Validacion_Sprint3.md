@@ -8,7 +8,7 @@ El criterio del Excel:
 
 El 11 de noviembre de 2026 corrí estas reglas contra la API ya entregada y MySQL 8.0. No usé un teléfono: la captura, el reintento y el conflicto los ejerció el verificador del proyecto. Lo que pasa en el servidor queda abajo. La pantalla del teléfono no la vi.
 
-El archivo `Formato Proyecto - SGCC Actualizado.xlsx` no se modificó.
+El archivo `Formato Proyecto - SGCP Actualizado.xlsx` no se modificó.
 
 ## V3-01 · La captura queda pendiente hasta sincronizar
 

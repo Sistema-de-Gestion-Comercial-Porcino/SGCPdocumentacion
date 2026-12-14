@@ -1,10 +1,13 @@
-# Generador del DER (notación Chen) del SGCC: .drawio multipágina + PNG por página.
+import os
+# Generador del DER (notación Chen) del SGCP: .drawio multipágina + PNG por página.
 import sys, math, html
 from PIL import Image, ImageDraw, ImageFont
 
 FONT = "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"
 FONTB = "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
 FONTBI = "/usr/share/fonts/truetype/dejavu/DejaVuSans-BoldOblique.ttf"
+if not os.path.exists(FONT) and os.environ.get("DER_FUENTES"):  # otra carpeta con las mismas DejaVu
+    FONT, FONTB, FONTBI = (os.path.join(os.environ["DER_FUENTES"], os.path.basename(x)) for x in (FONT, FONTB, FONTBI))
 _mf = ImageFont.truetype(FONT, 11)
 def tw(s, size=11, bold=False):
     f = ImageFont.truetype(FONTB if bold else FONT, size)
@@ -384,7 +387,7 @@ def png_page(p, path, scale=1.5):
         d.text((tx, S(y + oy + h / 2) - font.size * 0.6), t["text"], font=font, fill="#000000")
     # título
     d.text((S(M), S(18)), p.title, font=f(22, True), fill="#000000")
-    d.text((S(M), S(48)), "Sistema de Gestión Comercial y Clientes (SGCC) · notación de Chen · derivado del modelo de clases Clases_SGCC.mdj",
+    d.text((S(M), S(48)), "Sistema de Gestión Comercial Porcino (SGCP) · notación de Chen · derivado del modelo de clases Clases_SGCP.mdj",
            font=f(12), fill="#424242")
     # leyenda
     ly = H - leg_h + 20
@@ -427,7 +430,7 @@ def png_page(p, path, scale=1.5):
 
 # ---------------------------------------------------------------- drawio leyenda y título (mismas posiciones que el PNG)
 def drawio_full(pages, path):
-    out = ['<mxfile host="app.diagrams.net" agent="SGCC-DER" version="24.0.0">']
+    out = ['<mxfile host="app.diagrams.net" agent="SGCP-DER" version="24.0.0">']
     for pi, p in enumerate(pages):
         x0, y0, x1, y1 = extent(p)
         M, title_h, leg_h = 50, 70, 150 + (50 if getattr(p, "modules", None) else 0)
@@ -438,7 +441,7 @@ def drawio_full(pages, path):
             vtx(style, value, x - ox, y - oy, w, h)
         v2("text;html=1;align=left;verticalAlign=middle;fontSize=22;fontStyle=1;strokeColor=none;fillColor=none;", p.title, M, 14, 1400, 30)
         v2("text;html=1;align=left;verticalAlign=middle;fontSize=12;fontColor=#424242;strokeColor=none;fillColor=none;",
-           "Sistema de Gestión Comercial y Clientes (SGCC) · notación de Chen · derivado del modelo de clases Clases_SGCC.mdj", M, 44, 1400, 20)
+           "Sistema de Gestión Comercial Porcino (SGCP) · notación de Chen · derivado del modelo de clases Clases_SGCP.mdj", M, 44, 1400, 20)
         ly = H - leg_h + 20
         v2("text;html=1;align=left;verticalAlign=middle;fontSize=13;fontStyle=1;strokeColor=none;fillColor=none;", "Leyenda", M, ly - 10, 200, 20)
         for i, (k, txt) in enumerate(LEGEND):

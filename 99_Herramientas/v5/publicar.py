@@ -30,7 +30,7 @@ replace_tree(T/'Documentacion',S/'00_Documentacion')
 replace_tree(T/'04_Mockups_Balsamiq',R/'04_Mockups_Balsamiq')
 name='ASA1 - Especificacion de Requerimientos - CRM Chancheria'
 cp(T/'Documentos'/(name+'.docx'),R/(name+'.docx'));cp(T/'Documentos'/(name+'.pdf'),S/'PDFentrega'/(name+'.pdf'))
-cp(T/'Documentos'/'Formato Proyecto - SGCC Actualizado.xlsx',R/'Formato Proyecto - SGCC Actualizado.xlsx')
+cp(T/'Documentos'/'Formato Proyecto - SGCP Actualizado.xlsx',R/'Formato Proyecto - SGCP Actualizado.xlsx')
 cp(T/'04_Mockups_Balsamiq/SGCC_Web_Android.bmpr',S/'SGCC_Web_Android.bmpr')
 # Prepare a concise MDJ delivery: four general projects, five consolidated projects, two BPMN.
 E=T/'Entrega';E.mkdir(exist_ok=True)
@@ -45,13 +45,13 @@ for rel in ['Formato Proyecto - SGCC.xlsx','02_Ingenieria_de_Software/Entrega.zi
  if p.exists():removed.append(rel);p.unlink()
 (R/'LEEME.md').write_text('''# SGCC · entrega reorganizada
 
-[MDJ generales y consolidados](02_Ingenieria_de_Software/Entrega/) · [PDF completo de software](02_Ingenieria_de_Software/PDFentrega/Diagramas_SGCC_Completo.pdf) · [Índice de diagramas](02_Ingenieria_de_Software/00_Documentacion/Indice_entrega.md).
+[MDJ generales y consolidados](02_Ingenieria_de_Software/Entrega/) · [PDF completo de software](02_Ingenieria_de_Software/PDFentrega/Diagramas_SGCP_Completo.pdf) · [Índice de diagramas](02_Ingenieria_de_Software/00_Documentacion/Indice_entrega.md).
 
 Doce casos de uso generales; 72 diagramas de Ingeniería de Software. Los cinco archivos consolidados reúnen colaboración, objetos, estados, actividades y secuencias. Hay 12 por categoría dependiente de CU y 18 máquinas de estados. Los cuatro diagramas generales son casos de uso, clases, componentes y despliegue. Se añaden dos BPMN horizontales.
 
 Los dos [BPM verticales](01_Proyecto_de_Sistemas/BPM_Vertical/) pertenecen a Proyecto de Sistemas y están separados del PDF conjunto. Total único del proyecto: 74 diagramas; los consolidados y copias no se cuentan otra vez.
 
-[ASA1](<ASA1 - Especificacion de Requerimientos - CRM Chancheria.docx>) conserva su estructura. [Excel actualizado de trabajo](<Formato Proyecto - SGCC Actualizado.xlsx>) mantiene el versionamiento sin cambios; [Excel ya presentado](<Formato Proyecto - SGCC 1 1.xlsx>) se conserva intacto.
+[ASA1](<ASA1 - Especificacion de Requerimientos - CRM Chancheria.docx>) conserva su estructura. [Excel actualizado de trabajo](<Formato Proyecto - SGCP Actualizado.xlsx>) mantiene el versionamiento sin cambios; [Excel ya presentado](<Formato Proyecto - SGCC 1 1.xlsx>) se conserva intacto.
 
 [Mockups web y Android](04_Mockups_Balsamiq/SGCC_Web_Android.bmpr): 67 pantallas editables con navegación. [Casos y acciones](00_Definicion/Catalogo_casos_de_uso.md), [equivalencias](00_Definicion/Matriz_trazabilidad.md) y [reglas vigentes](00_Definicion/Reglas_del_sistema.md).
 

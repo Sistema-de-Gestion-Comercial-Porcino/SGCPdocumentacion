@@ -45,7 +45,7 @@ La base del negocio son los BPM corregidos por el compañero y la entrevista al 
 - [Documento comercial](</home/supergenio/Escritorio/Tarea/GestionComercialChancheriaGrupoB.docx>).
 - [ASA1](<../ASA1 - Especificacion de Requerimientos - CRM Chancheria.docx>), con su estructura conservada.
 - [Excel presentado](<../Formato Proyecto - SGCC 1 1.xlsx>), intacto.
-- [Excel actualizado de trabajo](<../Formato Proyecto - SGCC Actualizado.xlsx>), alineado al ASA1; versionamiento sin cambios.
+- [Excel actualizado de trabajo](<../Formato Proyecto - SGCP Actualizado.xlsx>), alineado al ASA1; versionamiento sin cambios.
 - Correcciones y alcance expresados por el usuario en la conversación: seis actores humanos, doce casos generales, cortes/derivados explícitos, CRUD interno, pesaje manual de Almacén, transporte y reportes.
 
 La transcripción del audio descartada por el usuario no se usa como evidencia. Las decisiones de diseño no se atribuyen como nuevas respuestas de la entrevista. Catálogo definitivo, presentaciones, tiempos, rendimientos, equipos y proveedor fiscal requieren datos del negocio; los ejemplos no los sustituyen.
@@ -67,7 +67,7 @@ for n,l in spec['enums'].items():lines.append('- '+n+': '+', '.join(l)+'.')
 for r in exports['archivos']:
  mdj=r['mdj'];r['mdj']='02_Ingenieria_de_Software/'+str(Path(mdj).relative_to(Path(mdj).parents[1])) if False else '02_Ingenieria_de_Software/'+ '/'.join(Path(mdj).parts[-2:])
 (S/'Exportacion_final.json').write_text(json.dumps(exports,ensure_ascii=False,indent=2))
-lines=['# Índice de entrega','', '[PDF conjunto](../PDFentrega/Diagramas_SGCC_Completo.pdf) · [PDF individuales](../PDFentrega/03_Revision/) · [MDJ agrupados y generales](../Entrega/).','', '72 diagramas únicos de Ingeniería de Software. Los cinco consolidados contienen los mismos diagramas individuales; no se duplican en el PDF. ASA1 es un PDF separado. Los dos BPM verticales están en Proyecto de Sistemas.','', '| Categoría | Páginas | Cantidad |','|---|---:|---:|']
+lines=['# Índice de entrega','', '[PDF conjunto](../PDFentrega/Diagramas_SGCP_Completo.pdf) · [PDF individuales](../PDFentrega/03_Revision/) · [MDJ agrupados y generales](../Entrega/).','', '72 diagramas únicos de Ingeniería de Software. Los cinco consolidados contienen los mismos diagramas individuales; no se duplican en el PDF. ASA1 es un PDF separado. Los dos BPM verticales están en Proyecto de Sistemas.','', '| Categoría | Páginas | Cantidad |','|---|---:|---:|']
 for cat in exports['orden']:
  rr=[r for r in exports['archivos']if r['categoria']==cat];pp=str(rr[0]['pagina'])if len(rr)==1 else str(rr[0]['pagina'])+'–'+str(rr[-1]['pagina']);lines.append(f'| {cat} | {pp} | {len(rr)} |')
 lines+=['','| Página | Diagrama | PDF individual |','|---:|---|---|']

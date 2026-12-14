@@ -66,13 +66,13 @@ def captura(origen, nombre, arriba=84):
     print(f"{nombre:<28} captura {im.size}")
 
 if __name__ == "__main__":
-    desde_pdf(PDF / "01_Casos_de_Uso" / "Casos_de_Uso_SGCC.pdf", "F01_casos_de_uso", letra_pt=12.6)
-    desde_pdf(PDF / "07_Componentes" / "Componentes_SGCC.pdf", "F02_componentes", alto=4.0)
-    desde_pdf(PDF / "08_Despliegue" / "Despliegue_SGCC.pdf", "F03_despliegue", alto=4.0)
+    desde_pdf(PDF / "01_Casos_de_Uso" / "Casos_de_Uso_SGCP.pdf", "F01_casos_de_uso", letra_pt=12.6)
+    desde_pdf(PDF / "07_Componentes" / "Componentes_SGCP.pdf", "F02_componentes", alto=4.0)
+    desde_pdf(PDF / "08_Despliegue" / "Despliegue_SGCP.pdf", "F03_despliegue", alto=4.0)
     desde_pdf(PDF / "10_BPMN_Horizontal" / "BPMN_Actual.pdf", "F04_bpmn_actual")
     desde_pdf(PDF / "10_BPMN_Horizontal" / "BPMN_Propuesto.pdf", "F05_bpmn_propuesto")
-    desde_pdf(PDF / "03_Clases" / "Clases_SGCC.pdf", "F06_clases")
-    desde_png(RAIZ / "02_Ingenieria_de_Software" / "DER" / "DER_SGCC_0_Vista_general.png", "F07_der_general")
+    desde_pdf(PDF / "03_Clases" / "Clases_SGCP.pdf", "F06_clases")
+    desde_png(RAIZ / "02_Ingenieria_de_Software" / "DER" / "DER_SGCP_0_Vista_general.png", "F07_der_general")
     desde_pdf(PDF / "02_Secuencias" / "CU09_Secuencia.pdf", "F08_secuencia_cu09")
     desde_pdf(PDF / "05_Estados" / "02_Pedido_Comercial_Estados.pdf", "F09_estados_pedido", alto=2.5)
     for origen, nombre in [("Patrones creacionales/Diagramas/02_Builder_CRM.png", "P1_builder"),

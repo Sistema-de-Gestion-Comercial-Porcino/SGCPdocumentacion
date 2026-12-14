@@ -130,10 +130,10 @@ def objetos(ruta):
     guardar(ruta, d); return "objeto y nota agregados"
 
 for f in ("06_Secuencias/CU05_Secuencia.mdj", "02_Colaboracion/CU05_Colaboracion.mdj", "05_Actividades/CU05_Actividad.mdj",
-          "06_Secuencias/Secuencias_SGCC_Completo.mdj", "02_Colaboracion/Colaboracion_SGCC_Completo.mdj", "05_Actividades/Actividades_SGCC_Completo.mdj",
-          "Entrega/Secuencias_SGCC_Completo.mdj", "Entrega/Colaboracion_SGCC_Completo.mdj", "Entrega/Actividades_SGCC_Completo.mdj"):
+          "06_Secuencias/Secuencias_SGCP_Completo.mdj", "02_Colaboracion/Colaboracion_SGCP_Completo.mdj", "05_Actividades/Actividades_SGCP_Completo.mdj",
+          "Entrega/Secuencias_SGCP_Completo.mdj", "Entrega/Colaboracion_SGCP_Completo.mdj", "Entrega/Actividades_SGCP_Completo.mdj"):
     print(f, "renombrados:", renombrar(os.path.join(RAIZ, f)))
-for f in ("03_Objetos/CU05_Objetos.mdj", "03_Objetos/Objetos_SGCC_Completo.mdj", "Entrega/Objetos_SGCC_Completo.mdj"):
+for f in ("03_Objetos/CU05_Objetos.mdj", "03_Objetos/Objetos_SGCP_Completo.mdj", "Entrega/Objetos_SGCP_Completo.mdj"):
     print(f, objetos(os.path.join(RAIZ, f)))
 total = 0
 for f in sorted(glob.glob(os.path.join(RAIZ, "**/*.mdj"), recursive=True)):

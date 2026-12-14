@@ -9,7 +9,7 @@ MOD = {"A": ("#E3F2FD", "Acceso y seguridad (hoja 1)"), "C": ("#FFF8E1", "Comerc
 
 def build_general(cells, rel_pos=None, isa_pos=None, reflex=None, card_offs=None, ent_shift=None):
     rel_pos = rel_pos or {}; card_offs = card_offs or {}; ent_shift = ent_shift or {}
-    p = Page("0 Vista general", "DER SGCC · Vista general · %d entidades y %d relaciones (atributos en las hojas 1 a 7)" % (len(ENTS), len(RELS) + 1))
+    p = Page("0 Vista general", "DER SGCP · Vista general · %d entidades y %d relaciones (atributos en las hojas 1 a 7)" % (len(ENTS), len(RELS) + 1))
     p.modules = [MOD[k] for k in "ACFPIE"]
     for k, (lab, m, weak) in ENTS.items():
         cx, cy = cells[k]; dx, dy = ent_shift.get(k, (0, 0))
@@ -37,4 +37,4 @@ if __name__ == "__main__":
     p = build_general(cells, ov.get("REL_POS"), ov.get("ISA_POS"), ov.get("REFLEX"), ov.get("CARD"), ov.get("SHIFT"))
     pr = check(p)
     print(len(pr)); [print("  ", x) for x in pr[:60]]
-    png_page(p, os.path.join(here, "out", "DER_SGCC_0_Vista_general.png"), scale=1.25)
+    png_page(p, os.path.join(here, "out", "DER_SGCP_0_Vista_general.png"), scale=1.25)

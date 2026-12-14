@@ -1,6 +1,6 @@
 # Sprint 5 · Documento general
 
-Sprint de reserva. No tiene requerimientos asignados en el Sprint Backlog: en `Formato Proyecto - SGCC Actualizado.xlsx` aparece como encabezado, sin filas.
+Sprint de reserva. No tiene requerimientos asignados en el Sprint Backlog: en `Formato Proyecto - SGCP Actualizado.xlsx` aparece como encabezado, sin filas.
 
 ## Para qué sirve este sprint
 

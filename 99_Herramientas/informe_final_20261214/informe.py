@@ -56,7 +56,7 @@ def catalogo_cu():
 
 def secciones_web():
     """Sección del menú que implementa cada caso, tal como la escribe el diagrama de casos de uso."""
-    t = subprocess.run(["pdftotext", "-raw", str(RAIZ / "02_Ingenieria_de_Software" / "PDFDiagramas" / "01_Casos_de_Uso" / "Casos_de_Uso_SGCC.pdf"), "-"],
+    t = subprocess.run(["pdftotext", "-raw", str(RAIZ / "02_Ingenieria_de_Software" / "PDFDiagramas" / "01_Casos_de_Uso" / "Casos_de_Uso_SGCP.pdf"), "-"],
                        capture_output=True, text=True).stdout
     t = re.sub(r"\s+", " ", t)
     return {m.group(1): m.group(2).strip() for m in re.finditer(r"(CU\d\d) · [^(]+\(([^)]+)\)", t)}
@@ -167,10 +167,16 @@ def documento(paginas=None):
     a("### 2.1 Interesados\n")
     a(tabla("Interesados del sistema y requisitos que les importan", ["N.º", "Interesado", "Necesidad o interés", "Influencia / interés", "Requisitos"],
             [[r[0], r[1], r[2], r[3], r[5]] for r in A[2][1:]]))
+    # Estado al cierre: la columna «Esta.» de la hoja 7 de la planilla (Hecho o Futuro), no el del ASA1 al especificar.
+    estado_final = {}
+    for r in H["7 Requerimientos"]:
+        r = [c for c in r if c]
+        if r and re.match(r"^RN?F-\d+$", r[0]) and r[-1] in ("Hecho", "Futuro"):
+            estado_final.setdefault(rf(r[0]), r[-1])
     a("### 2.2 Requerimientos funcionales\n")
     a(tabla("Requerimientos funcionales con su prioridad y verificación",
             ["ID", "Requerimiento", "Prioridad", "MoSCoW", "Verif.", "Estado"],
-            [[k, v[1], v[3], mos.get(k, ["", "", "", "—"])[3], v[4], v[5]] for k, v in req.items()],
+            [[k, v[1], v[3], mos.get(k, ["", "", "", "—"])[3], v[4], estado_final.get(k, v[5])] for k, v in req.items()],
             "Verif.: I = inspección, A = análisis, D = demostración, T = prueba. MoSCoW: M = Must, S = Should, C = Could, W = Won't."))
     a("### 2.3 Requerimientos no funcionales\n")
     a(tabla("Requerimientos no funcionales (ISO 25010)", ["ID", "Característica", "Requerimiento", "Prioridad", "Verif."],
@@ -189,14 +195,11 @@ def documento(paginas=None):
     a("## 3. Diseño del sistema (Entregable 2)\n")
     a("El modelo de diseño está hecho en StarUML: casos de uso, clases, quince casos con secuencia, actividad, colaboración y "
       "objetos, dieciocho máquinas de estados, componentes, despliegue, BPMN y el modelo entidad-relación. El juego completo "
-      "(84 páginas) va en digital. Aquí se imprimen los diagramas que explican el sistema.\n")
-    a("**Sobre la impresión de los diagramas.** Los diagramas se dibujaron para pantalla, en lienzos de 70 a 300 cm. En una "
-      "hoja carta su texto queda entre 1 y 4 puntos, demasiado pequeño para leerlo. Por eso cada diagrama general va "
-      "acompañado de una tabla con su contenido, que es la que se lee en papel; el diagrama muestra la estructura y se "
-      "explica en pantalla durante la defensa.\n")
+      "(84 páginas) está en el archivo Diagramas_SGCP_Completo.pdf. En esta sección van los diagramas generales, cada uno "
+      "con una tabla que detalla su contenido.\n")
     a("### 3.1 Arquitectura\n")
-    a("El SGCP tiene una API central y dos clientes. Toda regla de negocio y todo permiso viven en la API; la web y la "
-      "aplicación Android solo muestran lo que la API les permite, así no pueden contradecirse.\n")
+    a("El SGCP tiene una API central y dos clientes. Las reglas de negocio y los permisos están en la API; la web y la "
+      "aplicación Android la consumen.\n")
     a(tabla("Componentes del sistema", ["Componente", "Tecnología", "Responsabilidad"], [
         ("SGCPapi", "ASP.NET Core 10, Entity Framework Core; MySQL y SQL Server", "Modelo de datos, reglas de negocio, permisos por rol con JWT, auditoría y reportes en PDF y Excel."),
         ("SGCPuiweb", "ASP.NET Core MVC con vistas Razor", "Pantallas de los nueve perfiles; cada menú y botón pide el mismo permiso que exige la API."),
@@ -208,7 +211,7 @@ def documento(paginas=None):
     a("El diagrama tiene nueve actores y quince casos de uso, numerados de arriba hacia abajo. Superadministrador, "
       "Propietario y Administrador forman una jerarquía: cada nivel hereda los casos del inferior y suma los propios.\n")
     a("\\salto\n")
-    a(figura("Diagrama de casos de uso general del SGCC", "F01_casos_de_uso.png", "El contenido legible está en la tabla siguiente."))
+    a(figura("Diagrama de casos de uso general del SGCP", "F01_casos_de_uso.png", "Los casos de uso y sus actores se detallan en la tabla siguiente."))
     a(tabla("Casos de uso, actores, requisitos y sección del sistema que los implementa",
             ["CU", "Caso de uso", "Actores directos", "RF", "Sección de la web o Android"],
             [[c, n, act, rfs, WEB.get(c, "—")] for c, n, act, rfs in CU]))
@@ -241,18 +244,17 @@ def documento(paginas=None):
       "entidad-relación, en notación de Chen, está dividido en siete módulos (acceso, comercial, cobranza, producción, "
       "inventario y frío, entregas, pesaje) que van completos en digital.\n")
     a("\\salto\n")
-    a(figura("Diagrama de clases del SGCC", "F06_clases.png"))
+    a(figura("Diagrama de clases del SGCP", "F06_clases.png"))
     a(figura("Modelo entidad-relación: vista general", "F07_der_general.png", "Vista general de los siete módulos; cada módulo tiene su diagrama detallado en digital."))
     a("### 3.6 Comportamiento: un caso completo\n")
-    a("Como muestra del modelo de comportamiento se imprime el caso CU09 Gestionar pedidos, el centro del negocio, y la "
-      "máquina de estados comercial del pedido. Los otros catorce casos tienen sus mismos cuatro diagramas en digital.\n")
+    a("Del modelo de comportamiento se incluye la secuencia de CU09 Gestionar pedidos y la máquina de estados comercial "
+      "del pedido. Los diagramas de los otros catorce casos están en Diagramas_SGCP_Completo.pdf.\n")
     a(figura("Diagrama de secuencia de CU09 Gestionar pedidos", "F08_secuencia_cu09.png"))
     a(figura("Estados comerciales del pedido", "F09_estados_pedido.png"))
 
     # 4 Patrones
     a("## 4. Patrones de diseño implementados (Entregable 3)\n")
-    a("Se eligieron siete patrones, cada uno para un problema concreto del proyecto y no para cumplir una lista. Todos están "
-      "en el código de `main` y tienen comprobaciones automáticas.\n")
+    a("El sistema implementa siete patrones. Todos están en el código de `main` y tienen comprobaciones automáticas.\n")
     PATRONES = [
         ("Builder", "Creacional", "Armar el pedido paso a paso desde la cotización aceptada, conservando el precio y el costo acordados para calcular el margen.",
          "SGCPapi", "src/SGCP.Api/Patrones/Comercial/PedidoBuilder.cs", 34, 50, "P1_builder.png", 1,
@@ -331,9 +333,8 @@ def documento(paginas=None):
     a("## 6. Planilla de gestión de sprints (Entregable 4)\n")
     a("El proyecto se gestionó con Scrum y prácticas técnicas de XP (integración continua, pruebas automáticas y revisión "
       "por pull request), según el trabajo «Elección de la mejor metodología ágil». La planilla `Gestion_Sprints_SGCP.xlsx` "
-      "tiene ocho hojas. Sus cifras no están escritas a mano: son fórmulas sobre la evidencia de GitHub y de git, actualizada "
-      f"al {FECHA}. Se imprimen las hojas de planificación y control; las listas completas de pull requests y commits van "
-      "en digital.\n")
+      "tiene ocho hojas. Sus cifras son fórmulas sobre los datos de GitHub y "
+      f"git al {FECHA}. Las listas completas de pull requests y commits están en el archivo Excel.\n")
     R = H["Resumen"]
     i = next(k for k, r in enumerate(R) if r and r[0] == "Sprint")
     sprints = [r for r in R[i + 1:i + 7] if r and r[0]]
@@ -386,8 +387,8 @@ def documento(paginas=None):
     # 7 Coherencia
     a("## 7. Coherencia entre el diseño y el software\n")
     a("La tabla sigue cada requerimiento funcional desde la especificación hasta el caso de uso, el sprint en que se "
-      "construyó, la sección del sistema que lo implementa y cómo se verifica. Los requerimientos fuera de alcance lo "
-      "están por decisión documentada (MoSCoW Could o Won't), no por olvido.\n")
+      "construyó, la sección del sistema que lo implementa y cómo se verifica. La justificación de los "
+      "requerimientos fuera de alcance está en la Tabla 4.\n")
     cu_de = defaultdict(list)
     for c, _, _, rfs in CU:
         for x in re.findall(r"RN?F\d+", rfs): cu_de[rf(x)].append(c)
@@ -415,7 +416,7 @@ def documento(paginas=None):
       "corrección, la carga se concentró todavía más. Los commits no miden todo el trabajo (la validación, las reuniones con "
       "el cliente y la revisión no dejan commits), pero muestran que el reparto planificado no se sostuvo.\n")
     a(f"La regla del equipo dice que el autor no fusiona su propio pull request. Solo {rev[1]} de {rev[3]} pull requests "
-      f"({pct(rev[4])}) los fusionó otro integrante. Figura en la planilla como incidencia abierta.\n")
+      f"({pct(rev[4])}) los fusionó otro integrante. En la planilla figura como lección aprendida.\n")
     a("**Lo que aprendimos.** Planificar con partes fijas funciona si cada parte avanza al mismo ritmo; cuando una se "
       "atrasa, las demás quedan bloqueadas. La API bloqueaba al resto, y por eso convenía que más de un integrante "
       "conociera su código. La revisión cruzada tiene que estar en la Definición de Terminado y controlarse en cada pull "
@@ -430,8 +431,8 @@ def documento(paginas=None):
       "del día, el margen se calcula al confirmar y el saldo de cada cliente es cargos menos pagos aplicados, siempre a la vista.")
     a("3. La calidad se sostiene con verificación automática: 418 comprobaciones de la API y 46 de la web, sin fallos, más la "
       "integración continua contra dos motores de base de datos.")
-    a("4. Queda pendiente: confirmar con una chanchería real los requerimientos pendientes, elegir el proveedor de "
-      "facturación en línea (el Adapter ya está listo para recibirlo) y mejorar la revisión cruzada y el reparto del trabajo.\n")
+    a("4. Como trabajo futuro quedan los requerimientos fuera de alcance (RF-09, RF-16 y RF-21) y la conexión con un "
+      "proveedor de facturación en línea, que se integra por el Adapter sin cambiar el resto del sistema.\n")
 
     # Referencias
     a("## Referencias\n")
@@ -448,7 +449,7 @@ def documento(paginas=None):
     a("## Anexo A. Documentos entregados en digital\n")
     a(tabla("Archivos completos de los entregables", ["Entregable", "Archivo", "Contenido"], [
         ("1. ERS", "ASA1 - Especificacion de Requerimientos - CRM Chancheria.pdf", "35 páginas: formato completo de la materia, interesados, RF y RNF, MoSCoW, verificación"),
-        ("2. Diseño", "Diagramas_SGCC_Completo.pdf", "84 páginas: todos los diagramas en tamaño legible"),
+        ("2. Diseño", "Diagramas_SGCP_Completo.pdf", "84 páginas: todos los diagramas en tamaño legible"),
         ("3. Patrones", "Patrones_de_Diseno_SGCP.pdf", "70 páginas: patrones creacionales, estructurales y de comportamiento"),
         ("4. Sprints", "Gestion_Sprints_SGCP.xlsx", "Ocho hojas: resumen, planificación, distribución, PR, commits, control, perfil y requerimientos"),
         ("Metodología", "Eleccion_metodologia_agil_SGCP.pdf", "Comparación de metodologías ágiles y justificación de Scrum con XP"),

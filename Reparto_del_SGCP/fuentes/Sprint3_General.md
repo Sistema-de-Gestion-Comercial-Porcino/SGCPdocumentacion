@@ -2,7 +2,7 @@
 
 Pagos, crédito, transportes, rutas y entregas. Android Kotlin con captura de recepción sin conexión, evidencia y sincronización.
 
-Alcance tomado del Sprint Backlog de `Formato Proyecto - SGCC Actualizado.xlsx`.
+Alcance tomado del Sprint Backlog de `Formato Proyecto - SGCP Actualizado.xlsx`.
 
 > **Este es el sprint más difícil del proyecto.** No por la cantidad de requerimientos, sino porque introduce lo único que no es una pantalla más contra una API: datos que se crean sin conexión, en un dispositivo, y que después tienen que llegar al servidor sin duplicarse. Eso se llama sincronización y es donde fallan los sistemas reales.
 

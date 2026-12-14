@@ -1,11 +1,11 @@
-"""Genera 00_Documentacion/Diccionario_clases.md a partir de 01_Generales/Clases_SGCC.mdj.
+"""Genera 00_Documentacion/Diccionario_clases.md a partir de 01_Generales/Clases_SGCP.mdj.
 
 Uso: python3 diccionario.py <02_Ingenieria_de_Software>
 """
 import json, os, sys
 
 RAIZ = sys.argv[1]
-P = json.load(open(os.path.join(RAIZ, "01_Generales", "Clases_SGCC.mdj"), encoding="utf-8"))
+P = json.load(open(os.path.join(RAIZ, "01_Generales", "Clases_SGCP.mdj"), encoding="utf-8"))
 ids = {}
 def w(o):
     if isinstance(o, dict):

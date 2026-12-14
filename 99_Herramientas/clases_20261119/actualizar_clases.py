@@ -1,6 +1,6 @@
-"""Alinea 01_Generales/Clases_SGCC.mdj con las entidades reales de SGCPapi.
+"""Alinea 01_Generales/Clases_SGCP.mdj con las entidades reales de SGCPapi.
 
-Uso: python3 actualizar_clases.py <SGCPapi> <Clases_SGCC.mdj>
+Uso: python3 actualizar_clases.py <SGCPapi> <Clases_SGCP.mdj>
 
 - Clases con el nombre de la API, sus atributos reales (sin claves foráneas, que van como asociaciones)
   y como operaciones los métodos públicos reales del servicio que las gestiona.

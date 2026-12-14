@@ -132,6 +132,6 @@ def ajustar(ruta):
         for i, h in zip(pos, orden): hijos[i] = h
     open(ruta, "w", encoding="utf-8").write(json.dumps(d, ensure_ascii=False, indent="\t"))
 
-for r in ("01_Generales", "Entrega"): ajustar(os.path.join(ING, r, "Casos_de_Uso_SGCC.mdj"))
+for r in ("01_Generales", "Entrega"): ajustar(os.path.join(ING, r, "Casos_de_Uso_SGCP.mdj"))
 open(MARCA, "w").write("renumerado\n")
 print(f"{cambiados} modelos con texto renumerado; {len(movidos)} archivos renombrados; casos de uso ajustados")

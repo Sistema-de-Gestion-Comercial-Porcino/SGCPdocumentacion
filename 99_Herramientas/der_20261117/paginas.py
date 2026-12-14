@@ -2,7 +2,7 @@ import sys
 sys.path.insert(0, sys.argv[0].rsplit("/", 1)[0])
 from gen_der import Page
 
-# Hojas 1 a 7 del DER, derivadas de 01_Generales/Clases_SGCC.mdj (modelo alineado con SGCPapi, 19 nov 2026).
+# Hojas 1 a 7 del DER, derivadas de 01_Generales/Clases_SGCP.mdj (modelo alineado con SGCPapi, 19 nov 2026).
 # Atributos en snake_case; las claves foráneas no se dibujan (son las relaciones).
 
 def A(s):
@@ -18,7 +18,7 @@ def A(s):
 pages = []
 
 # ------------------------------------------------------------ 1. Acceso
-p = Page("1 Acceso y seguridad", "DER SGCC · Hoja 1 de 7 · Acceso, usuarios y seguridad")
+p = Page("1 Acceso y seguridad", "DER SGCP · Hoja 1 de 7 · Acceso, usuarios y seguridad")
 p.ent("PERMISO", "PERMISO", 150, 600, attrs=A("*id_permiso, codigo, descripcion, modulo, accion"), sides=[("T", 5)])
 p.ent("ROL", "ROL", 750, 600, attrs=A("*id_rol, nombre, descripcion, activo"), sides=[("T", 4)])
 p.ent("USUARIO", "USUARIO", 1450, 600, attrs=A("*id_usuario, nombre, login, hash_clave, estado, intentos_fallidos, correo, telefono, creado_en, ultimo_acceso"), sides=[("T", 10)])
@@ -35,7 +35,7 @@ p.rel("registra", "USUARIO", "1", "AUDIT", "0..*", pos=(1750, 825), card_off=(80
 pages.append(p)
 
 # ------------------------------------------------------------ 2. Comercial
-p = Page("2 Comercial", "DER SGCC · Hoja 2 de 7 · Clientes, cotizaciones, pedidos, cargos y catálogo")
+p = Page("2 Comercial", "DER SGCP · Hoja 2 de 7 · Clientes, cotizaciones, pedidos, cargos y catálogo")
 p.ent("CLIENTE", "CLIENTE", 250, 1350, attrs=A("*id_cliente, nombre, tipo, telefono, direccion, identificacion_fiscal, tipo_documento, condicion_habitual, activo, fecha_alta, observaciones"), sides=[("L", 11)])
 p.ent("COT", "COTIZACION", 1050, 450, attrs=A("*id_cotizacion, codigo, version, fecha, vigente_hasta, canal, estado, motivo_respuesta"), sides=[("T", 8)])
 p.ent("DETCOT", "DETALLE_COTIZACION", 1850, 450, weak=True, attrs=A("#id_detalle_cot, cantidad, unidad, precio_unitario, ~subtotal"), sides=[("T", 5)])
@@ -61,7 +61,7 @@ p.rel("detalla", "CARGO", "0..1", "DETPED", "0..1")
 pages.append(p)
 
 # ------------------------------------------------------------ 3. Cobranza
-p = Page("3 Cobranza y facturacion", "DER SGCC · Hoja 3 de 7 · Pagos, señas, condición de pago, cobranza y comprobante fiscal")
+p = Page("3 Cobranza y facturacion", "DER SGCP · Hoja 3 de 7 · Pagos, señas, condición de pago, cobranza y comprobante fiscal")
 p.ent("CLIENTE", "CLIENTE", 200, 500, ref=True)
 p.ent("PAGO", "PAGO", 1000, 500, attrs=A("*id_pago, referencia_unica, importe, fecha, medio, tipo, anulado, motivo_anulacion"), sides=[("T", 8)])
 p.ent("SENA", "SENA", 1800, 500, attrs=A("*id_sena, acuerdo_resolucion, resuelta_en"), sides=[("T", 3)])
@@ -83,7 +83,7 @@ p.rel("factura", "PEDIDO", "1", "COMPROB", "0..1", card_off=(75, 0))
 pages.append(p)
 
 # ------------------------------------------------------------ 4. Producción
-p = Page("4 Produccion", "DER SGCC · Hoja 4 de 7 · Órdenes de producción, animales, insumos, resultados e incidencias")
+p = Page("4 Produccion", "DER SGCP · Hoja 4 de 7 · Órdenes de producción, animales, insumos, resultados e incidencias")
 p.ent("OP", "ORDEN_PRODUCCION", 1350, 950, attrs=A("*id_orden, codigo, tipo, estado, fecha_creacion, inicio_previsto, fin_previsto, inicio_real, fin_real, observacion"), sides=[("T", 10, 170)])
 p.ent("ANIMAL", "ANIMAL", 350, 950, attrs=A("*id_animal, identificacion, procedencia, proveedor, peso_ingreso, estado, fecha_ingreso, activo"), sides=[("T", 8)])
 p.ent("CSAN", "CONTROL_SANITARIO", -450, 950, weak=True, attrs=A("#id_control, resultado, observacion, fecha"), sides=[("B", 4)])
@@ -111,7 +111,7 @@ p.rel("obtiene_producto", "RES", "0..*", "PRODUCTO", "1")
 pages.append(p)
 
 # ------------------------------------------------------------ 5. Inventario
-p = Page("5 Inventario y frio", "DER SGCC · Hoja 5 de 7 · Lotes, existencias, entradas, movimientos, reservas y control de frío")
+p = Page("5 Inventario y frio", "DER SGCP · Hoja 5 de 7 · Lotes, existencias, entradas, movimientos, reservas y control de frío")
 p.ent("PRODUCTO", "PRODUCTO", 0, 750, ref=True)
 p.ent("LOTE", "LOTE", 750, 350, attrs=A("*id_lote, codigo, fecha_produccion, vencimiento, unidad, procedencia, referencia_externa, estado"), sides=[("T", 8)])
 p.ent("EXIST", "EXISTENCIA", 750, 1150, attrs=A("*id_existencia, ubicacion, cantidad_fisica"), sides=[("B", 3, 170)])
@@ -137,7 +137,7 @@ p.rel("reserva", "DETPED", "1", "RESERVA", "0..*")
 pages.append(p)
 
 # ------------------------------------------------------------ 6. Entregas
-p = Page("6 Entregas y recepcion", "DER SGCC · Hoja 6 de 7 · Entregas, rutas, transporte y recepción confirmada")
+p = Page("6 Entregas y recepcion", "DER SGCP · Hoja 6 de 7 · Entregas, rutas, transporte y recepción confirmada")
 p.ent("ENTREGA", "ENTREGA", 1300, 900, attrs=A("*id_entrega, modalidad, estado, version, fecha_prevista, fecha_real, fecha_confirmacion, receptor, observacion_recepcion, orden_en_ruta"), sides=[("T", 10)])
 p.ent("PEDIDO", "PEDIDO", 400, 900, ref=True)
 p.ent("RUTA", "RUTA", 2300, 900, attrs=A("*id_ruta, codigo, fecha, zona, estado, salida_real, retorno_real"), sides=[("T", 7)])
@@ -156,7 +156,7 @@ p.rel("responsable_ruta", "USUARIO", "1", "RUTA", "0..*", card_off=(90, 0))
 pages.append(p)
 
 # ------------------------------------------------------------ 7. Pesaje
-p = Page("7 Pesaje y trazabilidad", "DER SGCC · Hoja 7 de 7 · Pesaje y trazabilidad del peso")
+p = Page("7 Pesaje y trazabilidad", "DER SGCP · Hoja 7 de 7 · Pesaje y trazabilidad del peso")
 p.ent("PESAJE", "PESAJE", 1200, 900, attrs=A("*id_pesaje, peso_bruto, tara, ~neto, unidad, fecha, observacion"), sides=[("T", 7)])
 p.ent("LOTE", "LOTE", 300, 900, ref=True)
 p.ent("PRODUCTO", "PRODUCTO", 2100, 900, ref=True)
