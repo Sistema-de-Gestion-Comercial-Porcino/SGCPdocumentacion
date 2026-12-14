@@ -2,7 +2,7 @@
 
 Producción, catálogo parametrizado, inventario y reservas, control sanitario y control de frío.
 
-Alcance tomado del Sprint Backlog de `Formato Proyecto - SGCC Actualizado.xlsx`. Este documento no agrega ni quita requerimientos: reparte el trabajo y dice cómo se comprueba.
+Alcance tomado del Sprint Backlog de `Formato Proyecto - SGCP Actualizado.xlsx`. Este documento no agrega ni quita requerimientos: reparte el trabajo y dice cómo se comprueba.
 
 ## Qué entra en este sprint
 

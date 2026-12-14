@@ -1,6 +1,6 @@
 # Casos de uso del SGCC (19 nov 2026)
 
-Rehace `02_Ingenieria_de_Software/01_Generales/Casos_de_Uso_SGCC.mdj` sin JavaScript, con Python.
+Rehace `02_Ingenieria_de_Software/01_Generales/Casos_de_Uso_SGCP.mdj` sin JavaScript, con Python.
 
 - `modelo.py`: actores (los 9 roles de SGCPapi), casos CU01–CU12 con las secciones del menú de la web entre paréntesis, extensiones y asociaciones. Fuente: `DatosIniciales.cs`, `RolesSistema.cs`, `ReportesFacade.cs` y `_Layout.cshtml` de SGCPuiweb.
 - `disposicion.py` y `actores.json`: coordenadas. Cada línea llega al extremo izquierdo o derecho de su elipse, por eso ninguna atraviesa otro caso.

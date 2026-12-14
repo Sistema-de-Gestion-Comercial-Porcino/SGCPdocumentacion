@@ -114,7 +114,7 @@ def main():
     reflex = (rpos, [((0.25, 0), (0, 0.5)), ((0.75, 0), (1, 0.5))], (0, -1))
     card = {**ov.get("CARD", {}), **{k: tuple(v) for k, v in extra.get("CARD", {}).items()}}
     p = build_general(cells, relpos, None, reflex, card, shift)
-    p.title = "DER SGCC · Vista general completa · %d entidades, %d relaciones y sus atributos" % (len(G.ENTS), len(G.RELS) + 1)
+    p.title = "DER SGCP · Vista general completa · %d entidades, %d relaciones y sus atributos" % (len(G.ENTS), len(G.RELS) + 1)
     AT = attrs_by_entity()
     assert set(AT) == set(p.ents), set(p.ents) ^ set(AT)
     order = sorted(p.ents, key=lambda k: -len(AT[k]))
@@ -144,6 +144,6 @@ def main():
 
 if __name__ == "__main__":
     p = main()
-    gen_der.png_page(p, os.path.join(here, "out", "DER_SGCC_0_Vista_general.png"), scale=1.0)
+    gen_der.png_page(p, os.path.join(here, "out", "DER_SGCP_0_Vista_general.png"), scale=1.0)
     import pickle
     pickle.dump(p, open(os.path.join(here, "p0.pkl"), "wb"))

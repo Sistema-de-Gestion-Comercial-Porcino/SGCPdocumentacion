@@ -7,7 +7,7 @@ async function clases(){
  const route=router(Object.values(vs));for(const r of rels){const gen=r.constructor.name==='UMLGeneralization',a=vs[gen?r.source.name:r.end1.reference.name],z=vs[gen?r.target.name:r.end2.reference.name];E(d,gen?'UMLGeneralizationView':'UMLAssociationView',r,a,z,route(a,z));}
  text(d,'Producto obtenido: OrdenProduccion > ResultadoProduccion > Lote > Producto > ClasificacionProducto (corte, derivado o insumo).\nResultadoProduccion contiene la cantidad real. PrevisionProducto contiene lo esperado. Existencia contiene el físico por ubicación.\nFaeneoDesposte y FabricacionDerivado heredan identificación, responsable, estado y fechas de OrdenProduccion.\nAlmacén captura y confirma pesajes manuales; bruto - tara = neto. La balanza no se integra automáticamente.\nComposición: propiedad exclusiva de detalles/resultados; no exige borrar historia comercial. Agregación: Ruta agrupa Entrega, que puede reasignarse.\nCatálogo no crea stock. Reserva no duplica salida física. Costos de referencia y precios históricos se conservan.\nSaldo y entrega son independientes. Android conserva solo recepción autorizada pendiente de sincronizar.\nLos permisos permanecen en el dominio; Administrar usuarios es un único caso general.',100,4440,3950,300,18);
  m.documentation='Modelo único vigente: 12 casos de uso generales. Herencia, composición y agregación responden a responsabilidades y ciclos de vida. El producto de un resultado se obtiene a través de su lote, evitando copiar el tipo de corte en cada orden. Varias cantidades reales por orden y producto. Datos de ejemplos no son catálogo comercial confirmado. Las clases de interfaz y control de los otros diagramas no son tablas de este dominio.';
- await save(p,d,'01_Generales/Clases_SGCC.mdj');
+ await save(p,d,'01_Generales/Clases_SGCP.mdj');
 }
 async function casosUso(){
  const {p,m}=project('SGCC — 12 casos de uso'),d=D(m,'UMLUseCaseDiagram','Casos de uso generales del SGCC'),models={};for(const a of actors)models[a]=M('UMLActor',a,m);
@@ -20,6 +20,6 @@ async function casosUso(){
  }
  text(d,'Parametrización: usuarios, clientes, productos y clasificaciones, costos y precios, animales y transporte.\nOperación: cotizaciones, pedidos, producción, inventario, pagos y entregas. Reportes: consultas y exportación por perfil.\nPropietario / administración, Ventas / cobranza, Producción, Almacén, Responsable de entrega y Comprador coinciden con el BPM propuesto.\nProveedor fiscal: integración condicionada documentada en arquitectura. La balanza es una herramienta física de Almacén.',80,y+80,2230,200,19);
  m.documentation='Un caso de uso representa un objetivo general con acciones internas. Las asociaciones no conceden CRUD completo a todos los actores: comprador consulta su catálogo y sus operaciones; el personal actúa por permisos. Las cuentas internas se crean por administración. Acceso de comprador se registra sin privilegios internos. Los roles repetidos son vistas de los mismos seis modelos de actor. No hay un CU por RF ni se incluyen objetivos futuros.';
- await save(p,d,'01_Generales/Casos_de_Uso_SGCC.mdj');
+ await save(p,d,'01_Generales/Casos_de_Uso_SGCP.mdj');
 }
 const {componentes,despliegue}=require('./arquitectura');module.exports={clases,casosUso,componentes,despliegue};

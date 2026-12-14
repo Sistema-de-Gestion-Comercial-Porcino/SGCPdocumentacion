@@ -1,4 +1,4 @@
-"""Genera Casos_de_Uso_SGCC.mdj (StarUML) y su PNG sin ejecutar JavaScript.
+"""Genera Casos_de_Uso_SGCP.mdj (StarUML) y su PNG sin ejecutar JavaScript.
 
 Uso: python3 generar_mdj.py <raiz de 02_Ingenieria_de_Software>
 Las vistas se clonan del .mdj anterior (y de Clases/Componentes) para respetar el formato de StarUML.
@@ -9,7 +9,7 @@ from modelo import ACTORES, CASOS, ASOCIACIONES, GENERALIZACIONES, EXTENSIONES
 import vista_previa
 
 RAIZ = sys.argv[1]
-SALIDA = os.path.join(RAIZ, "01_Generales", "Casos_de_Uso_SGCC.mdj")
+SALIDA = os.path.join(RAIZ, "01_Generales", "Casos_de_Uso_SGCP.mdj")
 
 def git_show(ruta):  # plantilla: versión de main, no la que estamos sobrescribiendo
     rel = os.path.relpath(ruta, os.path.dirname(RAIZ))
@@ -55,8 +55,8 @@ def buscar_todos(o, acc=None):
     return acc
 
 viejo = git_show(SALIDA)
-clases = git_show(os.path.join(RAIZ, "01_Generales", "Clases_SGCC.mdj"))
-comp = git_show(os.path.join(RAIZ, "01_Generales", "Componentes_SGCC.mdj"))
+clases = git_show(os.path.join(RAIZ, "01_Generales", "Clases_SGCP.mdj"))
+comp = git_show(os.path.join(RAIZ, "01_Generales", "Componentes_SGCP.mdj"))
 T = {t: buscar(viejo, t)[0] for t in ["UMLActorView", "UMLUseCaseView", "UMLAssociationView", "UMLUseCaseSubjectView", "UMLTextView"]}
 T["UMLGeneralizationView"] = buscar(clases, "UMLGeneralizationView")[0]
 T["UMLDependencyView"] = buscar(comp, "UMLDependencyView")[0]

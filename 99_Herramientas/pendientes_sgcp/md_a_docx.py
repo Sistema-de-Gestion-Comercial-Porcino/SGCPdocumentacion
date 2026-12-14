@@ -19,6 +19,8 @@ SUBTITULO = "Reparto del trabajo pendiente del Sistema de Gestión Comercial Por
 FECHA, FECHA_ISO = "11 de diciembre de 2026", "2026-12-11"
 TITULO_META = "Enunciado de pendientes del SGCP"
 PESOS = {}  # anchos relativos por primera cabecera, para tablas que no siguen los de tabla()
+ALTO_MAX = None  # pulgadas: si se fija, ninguna imagen pasa de ese alto (cabe en la hoja con su título)
+SALTO_H1 = False  # True: cada título «## » empieza en hoja nueva
 INTEGRANTES = ["Dario Haziel Tambo Parra", "Angel Sebastian Eguez Mur", "Sofia Cuellar Roca", "Victor Manuel Manrique Arancivia"]
 
 def runs(texto, tam=None, base_b=False, base_i=False):
@@ -63,7 +65,8 @@ def tabla(filas, titulo_tabla):
     if n == 4 and cab[0] == "Integrante": pesos = [37, 21, 21, 21]
     if n == 3 and cab[0] == "Cifra": pesos = [16, 58, 26]
     if n == 5 and cab[0] == "Turno": pesos = [14, 23, 23, 22, 18]
-    pesos = PESOS.get(cab[0].strip(), pesos)
+    elegido = PESOS.get(f"{cab[0].strip()}/{n}", PESOS.get(cab[0].strip()))
+    if elegido and len(elegido) == n: pesos = elegido
     anchos = [ANCHO * w // sum(pesos) for w in pesos]
     tam = 18 if n >= 4 or "Commits" in titulo_tabla else 20
     borde = '<w:tblBorders>' + "".join(f'<w:{b} w:val="single" w:sz="4" w:space="0" w:color="000000"/>'
@@ -82,10 +85,12 @@ def tabla(filas, titulo_tabla):
     xml.append("</w:tbl>")
     return "".join(xml) + p("", espacio=SIMPLE)
 
-def imagen(ruta, rid, idn):
+def imagen(ruta, rid, idn, ancho_pulg=6.5):
     ancho_px, alto_px = Image.open(ruta).size
-    cx = 6.5 * 914400
+    cx = ancho_pulg * 914400
     cy = cx * alto_px / ancho_px
+    if ALTO_MAX and cy > ALTO_MAX * 914400:
+        cx, cy = cx * ALTO_MAX * 914400 / cy, ALTO_MAX * 914400
     cx, cy = int(cx), int(cy)
     return (f'<w:r><w:drawing><wp:inline distT="0" distB="0" distL="0" distR="0"><wp:extent cx="{cx}" cy="{cy}"/>'
             f'<wp:docPr id="{idn}" name="Imagen {idn}"/><a:graphic xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main">'
@@ -147,26 +152,37 @@ def convertir(md, base_md):
         m = re.match(r"!\[([^\]]*)\]\(([^)]+)\)", l)
         if m:
             rid = f"rIdImg{figura}"; medios.append((rid, (base_md / m.group(2)).resolve()))
-            cuerpo.append(p(imagen(medios[-1][1], rid, figura), jc="center", espacio=SIMPLE)); figura += 1
+            ancho = re.search(r"\|ancho=([\d.]+)", m.group(1))
+            cuerpo.append(p(imagen(medios[-1][1], rid, figura, float(ancho.group(1)) if ancho else 6.5),
+                            jc="center", espacio=SIMPLE, mantener=True)); figura += 1
+            i += 1; continue
+        if l.strip() == "\\salto":
+            cuerpo.append('<w:p><w:r><w:br w:type="page"/></w:r></w:p>'); i += 1; continue
+        m = re.match(r"^@@INDICE\|(\d)\|(.*)\|(.*)$", l)
+        if m:
+            sangria = f'<w:ind w:left="{(int(m.group(1)) - 1) * 480}"/>'
+            tab = '<w:tabs><w:tab w:val="right" w:leader="dot" w:pos="9360"/></w:tabs>'
+            cuerpo.append(p(runs(m.group(2)) + f'<w:r><w:tab/><w:t>{escape(m.group(3))}</w:t></w:r>',
+                            sangria=sangria, espacio=tab + '<w:spacing w:before="0" w:after="0" w:line="360" w:lineRule="auto"/>'))
             i += 1; continue
         if l.startswith("#### "):
             cuerpo.append(p(runs(l[5:], base_b=True, base_i=True), "Heading3", mantener=True)); i += 1; continue
         if l.startswith("### "):
             cuerpo.append(p(runs(l[4:], base_b=True), "Heading2", mantener=True)); i += 1; continue
         if l.startswith("## "):
-            cuerpo.append(p(runs(l[3:], base_b=True), "Heading1", jc="center", antes_salto=primero or l.startswith("## 3") or l.startswith("## 4") or l.startswith("## 5"), mantener=True))
+            cuerpo.append(p(runs(l[3:], base_b=True), "Heading1", jc="center", antes_salto=primero or SALTO_H1 or l.startswith("## 3") or l.startswith("## 4") or l.startswith("## 5"), mantener=True))
             primero = False; i += 1; continue
         m = re.match(r"^(\d+)\. (.*)", l)
         if m:
             cuerpo.append(p(runs(f"{m.group(1)}. ") + runs(m.group(2)), sangria='<w:ind w:left="720" w:hanging="360"/>')); i += 1; continue
         if l.startswith("- "):
             cuerpo.append(p(runs("• ") + runs(l[2:]), sangria='<w:ind w:left="720" w:hanging="360"/>')); i += 1; continue
-        if re.match(r"^\*\*Tabla \d+\*\*$", l.strip()):
+        if re.match(r"^\*\*(Tabla|Figura) \d+\*\*$", l.strip()):
             cuerpo.append(p(runs(l.strip()), mantener=True, espacio='<w:spacing w:before="240" w:after="0" w:line="480" w:lineRule="auto"/>')); i += 1; continue
-        if re.match(r"^\*[^*].*\*$", l.strip()) and cuerpo and "Tabla" in cuerpo[-1][-200:]:
+        if re.match(r"^\*[^*].*\*$", l.strip()) and cuerpo and ("Tabla" in cuerpo[-1][-200:] or "Figura" in cuerpo[-1][-200:]):
             cuerpo.append(p(runs(l.strip()), mantener=True)); i += 1; continue
         if l.strip():
-            sangria = None if l.startswith(("*Figura", "Para:", "Repositorio ")) else '<w:ind w:firstLine="720"/>'
+            sangria = None if l.startswith(("*Figura", "Para:", "Repositorio ", "*Nota.*")) else '<w:ind w:firstLine="720"/>'
             cuerpo.append(p(runs(l), sangria=sangria))
         i += 1
     return "".join(cuerpo), medios

@@ -84,6 +84,6 @@ note(d,'Miembros subrayados: estáticos. Constructor privado. Inicialización se
  }
  // Re-load once to normalize model/view references across all diagrams.
  const normalized=rt.app.repository.readObject(rt.app.repository.writeObject(p));
- const dest=path.join(OUT,'Patrones_Creacionales_SGCC.mdj');fs.writeFileSync(dest,rt.app.repository.writeObject(normalized));
+ const dest=path.join(OUT,'Patrones_Creacionales_SGCP.mdj');fs.writeFileSync(dest,rt.app.repository.writeObject(normalized));
  fs.writeFileSync(TEMP+'/diagramas.json',JSON.stringify(diagrams.map((d,i)=>({n:i+1,name:d.name,id:d._id,pdf:String(i+1).padStart(2,'0')+'.pdf'})),null,2));console.log(dest);
 })().catch(e=>{console.error(e);process.exitCode=1});

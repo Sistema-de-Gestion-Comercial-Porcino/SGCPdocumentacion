@@ -28,7 +28,7 @@ SPRINTS = [
   "RF-11 (condicional), RF-14, RF-15", "—", "CU02, CU04, CU08, CU14", "Terminado"),
  (5, "Cerrar lo observado en la revisión y dejar los accesos por rol definitivos",
   "Reserva: correcciones de la revisión del Sprint 2, accesos por rol, respaldo de MySQL y numeración de casos de uso",
-  "Correcciones de RF ya entregados", "—", "CU01–CU15", "En curso")]
+  "Correcciones de RF ya entregados", "—", "CU01–CU15", "Terminado")]
 TAREAS = {
  "S1-P1": ("SGCPapi", "API: acceso, usuarios, clientes, catálogo, costos, cotizaciones y pedidos"),
  "S1-P2": ("SGCPuiweb, SGCPuimovil", "Web del Sprint 1, base de la app Android y prueba del APK en un teléfono real"),
@@ -65,9 +65,9 @@ INCIDENCIAS = [
  (5, "Accesos por rol inconsistentes entre la API y la web", "Recorrido de cada perfil",
   "Tabla de accesos aprobada e implementada en API, web y app (PR 19, 15 y 3)", "Corregido"),
  (5, "Casos de uso numerados fuera del orden del diagrama", "Observación del docente de Proyecto de Sistemas",
-  "CU01–CU15 de arriba hacia abajo en todo el repositorio (SGCPdocumentacion PR 22 y 23)", "En revisión"),
+  "CU01–CU15 de arriba hacia abajo en todo el repositorio (SGCPdocumentacion PR 22 y 23)", "Corregido"),
  (0, "Muchos PR los fusiona su propio autor", "Columna «Revisión cruzada» de la hoja 3",
-  "Regla del equipo: el autor no fusiona su propio PR; se mide aquí cada sprint", "Abierto")]
+  "Regla del equipo: el autor no fusiona su propio PR; se midió en cada sprint", "Lección aprendida")]
 
 # ---------------------------------------------------------------- LibreOffice
 puerto = "2093"
@@ -168,7 +168,7 @@ RP = lambda col: f"$'3 Ejecución (PR)'.${col}$5:${col}${UPR}"
 # ---------------------------------------------------------------- 1 Planificación
 h = H["1 Planificación"]
 titulo(h, "1. Planificación: Product Backlog repartido en sprints",
-       "Fuente: Product Backlog del perfil de proyecto (Formato Proyecto - SGCC Actualizado.xlsx) y Reparto del SGCP. Casos de uso con la numeración vigente desde el 29 nov 2026.")
+       "Fuente: Product Backlog del perfil de proyecto (Formato Proyecto - SGCP Actualizado.xlsx) y Reparto del SGCP. Casos de uso con la numeración vigente desde el 29 nov 2026.")
 tabla(h, 3, 0, ["Sprint", "Objetivo del sprint", "Contenido", "Requerimientos funcionales", "No funcionales", "Casos de uso", "Estado"],
       [[s, o, c, rf, rnf, cu, e] for s, o, c, rf, rnf, cu, e in SPRINTS], [1.4, 6.0, 7.0, 4.6, 2.6, 3.6, 2.2])
 seccion(h, 11, "Objetivo del producto")
@@ -198,7 +198,7 @@ for i, (cod, (repo, tarea)) in enumerate(TAREAS.items()):
     filas.append([cod, s, p, NOMBRE[p], rol, repo, tarea,
                   f"=COUNTIFS({RC('D')};B{f};{RC('E')};C{f})",
                   f'=COUNTIFS({RP("D")};B{f};{RP("E")};C{f};{RP("J")};"Fusionado")',
-                  "Terminado" if s < 5 else "En curso"])
+                  "Terminado"])
 UD = tabla(h, 3, 0, ["Código", "Sprint", "Parte", "Integrante", "Rol", "Repositorio", "Tarea asignada", "Commits", "PR fusionados", "Estado"],
            filas, [1.8, 1.4, 1.2, 4.6, 2.8, 4.4, 9.0, 1.8, 2.2, 2.2]) + 1
 escribir(h, UD, 0, [["Total", "", "", "", "", "", "", f"=SUM(H5:H{UD})", f"=SUM(I5:I{UD})", ""]])

@@ -25,7 +25,7 @@ Implementación local en los tres repositorios. No se hicieron commits ni push; 
 
 ## Documentación y modelos
 
-Actualizados `Clases_SGCC.mdj` de generales y entrega, PDF individual de clases y diccionario: `Permiso.id`, códigos, motivo de respuesta, motivo de cancelación y relación de versiones. La guía Markdown incluye correcciones inmediatas y la decisión de MySQL.
+Actualizados `Clases_SGCP.mdj` de generales y entrega, PDF individual de clases y diccionario: `Permiso.id`, códigos, motivo de respuesta, motivo de cancelación y relación de versiones. La guía Markdown incluye correcciones inmediatas y la decisión de MySQL.
 
 Aún pendientes: Word/PDF de la guía de Claude, ASA1 y arquitectura/componentes/despliegue con los nombres tecnológicos concretos; secuencias/actividades afectadas por las precisiones de versiones y confirmación; reemplazar la página de clases dentro del PDF combinado. No regenerar los demás diagramas por rutina. Los documentos anteriores conservan el diseño general futuro y no son evidencia de funciones ya implementadas.
 

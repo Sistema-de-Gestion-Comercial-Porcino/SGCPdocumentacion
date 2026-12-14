@@ -83,7 +83,7 @@ La medición es simple: alguien que no sea del equipo, con una explicación de c
 
 ### 7. Cerrar el Excel
 
-Marcá en `Formato Proyecto - SGCC Actualizado.xlsx` los cuatro sprints como cerrados, con lo entregado y lo que no, y el motivo en cada caso. Es el documento que el docente usa para calificar.
+Marcá en `Formato Proyecto - SGCP Actualizado.xlsx` los cuatro sprints como cerrados, con lo entregado y lo que no, y el motivo en cada caso. Es el documento que el docente usa para calificar.
 
 Si RF-11 no se hizo, que esté escrito ahí con el motivo y la fecha de la decisión. Un requerimiento condicional que no se cumplió **con su justificación** es diferente de uno que falta sin explicación, y el docente lo va a leer de ese Excel.
 

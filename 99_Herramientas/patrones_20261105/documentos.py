@@ -13,7 +13,7 @@ from docx.oxml.ns import qn
 from docx.opc.constants import RELATIONSHIP_TYPE as RT
 from PIL import Image
 ROOT=Path(__file__).resolve().parents[2];TMP=Path('/tmp/sgcp_patrones_20261105');SPECS=json.loads(Path(__file__).with_name('especificacion.json').read_text());manifest=json.loads((TMP/'manifest.json').read_text())
-source=ROOT/'02_Ingenieria_de_Software/Patrones de diseño/Patrones creacionales/Patrones_Creacionales_SGCC.docx'
+source=ROOT/'02_Ingenieria_de_Software/Patrones de diseño/Patrones creacionales/Patrones_Creacionales_SGCP.docx'
 with ZipFile(source)as z:
  ns={'w':'http://schemas.openxmlformats.org/wordprocessingml/2006/main','a':'http://schemas.openxmlformats.org/drawingml/2006/main','r':'http://schemas.openxmlformats.org/officeDocument/2006/relationships'}
  body=etree.fromstring(z.read('word/document.xml')).find('w:body',ns);rels=etree.fromstring(z.read('word/_rels/document.xml.rels'))

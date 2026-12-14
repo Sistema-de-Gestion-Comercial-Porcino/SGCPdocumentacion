@@ -1,8 +1,8 @@
 # Índice de entrega
 
-[PDF conjunto](../Tareas_finales/Diagramas_SGCC_Completo.pdf) · [PDF individuales](../PDFDiagramas/) · [MDJ agrupados y generales](../EntregaDiagramas/).
+[PDF conjunto](../Tareas_finales/Diagramas_SGCP_Completo.pdf) · [PDF individuales](../PDFDiagramas/) · [MDJ agrupados y generales](../EntregaDiagramas/).
 
-84 diagramas únicos de Ingeniería de Software, renderizados desde los .mdj con `99_Herramientas/render_mdj` (sin la exportación de StarUML). Los cinco consolidados contienen los mismos diagramas individuales; no se duplican en el PDF. El DER está en `DER/` (DER_SGCC.drawio y un PNG por hoja). ASA1 es un PDF separado.
+84 diagramas únicos de Ingeniería de Software, renderizados desde los .mdj con `99_Herramientas/render_mdj` (sin la exportación de StarUML). Los cinco consolidados contienen los mismos diagramas individuales; no se duplican en el PDF. El DER está en `DER/` (DER_SGCP.drawio y un PNG por hoja). ASA1 es un PDF separado.
 
 | Categoría | Páginas | Cantidad |
 |---|---:|---:|
@@ -19,7 +19,7 @@
 
 | Página | Diagrama | PDF individual |
 |---:|---|---|
-| 1 | [Casos_de_Uso_SGCC](../01_Generales/Casos_de_Uso_SGCC.mdj) | [Abrir](../PDFDiagramas/01_Casos_de_Uso/Casos_de_Uso_SGCC.pdf) |
+| 1 | [Casos_de_Uso_SGCP](../01_Generales/Casos_de_Uso_SGCP.mdj) | [Abrir](../PDFDiagramas/01_Casos_de_Uso/Casos_de_Uso_SGCP.pdf) |
 | 2 | [CU01_Secuencia](../06_Secuencias/CU01_Secuencia.mdj) | [Abrir](../PDFDiagramas/02_Secuencias/CU01_Secuencia.pdf) |
 | 3 | [CU02_Secuencia](../06_Secuencias/CU02_Secuencia.mdj) | [Abrir](../PDFDiagramas/02_Secuencias/CU02_Secuencia.pdf) |
 | 4 | [CU03_Secuencia](../06_Secuencias/CU03_Secuencia.mdj) | [Abrir](../PDFDiagramas/02_Secuencias/CU03_Secuencia.pdf) |
@@ -35,7 +35,7 @@
 | 14 | [CU13_Secuencia](../06_Secuencias/CU13_Secuencia.mdj) | [Abrir](../PDFDiagramas/02_Secuencias/CU13_Secuencia.pdf) |
 | 15 | [CU14_Secuencia](../06_Secuencias/CU14_Secuencia.mdj) | [Abrir](../PDFDiagramas/02_Secuencias/CU14_Secuencia.pdf) |
 | 16 | [CU15_Secuencia](../06_Secuencias/CU15_Secuencia.mdj) | [Abrir](../PDFDiagramas/02_Secuencias/CU15_Secuencia.pdf) |
-| 17 | [Clases_SGCC](../01_Generales/Clases_SGCC.mdj) | [Abrir](../PDFDiagramas/03_Clases/Clases_SGCC.pdf) |
+| 17 | [Clases_SGCP](../01_Generales/Clases_SGCP.mdj) | [Abrir](../PDFDiagramas/03_Clases/Clases_SGCP.pdf) |
 | 18 | [CU01_Actividad](../05_Actividades/CU01_Actividad.mdj) | [Abrir](../PDFDiagramas/04_Actividades/CU01_Actividad.pdf) |
 | 19 | [CU02_Actividad](../05_Actividades/CU02_Actividad.mdj) | [Abrir](../PDFDiagramas/04_Actividades/CU02_Actividad.pdf) |
 | 20 | [CU03_Actividad](../05_Actividades/CU03_Actividad.mdj) | [Abrir](../PDFDiagramas/04_Actividades/CU03_Actividad.pdf) |
@@ -84,8 +84,8 @@
 | 63 | [CU13_Colaboracion](../02_Colaboracion/CU13_Colaboracion.mdj) | [Abrir](../PDFDiagramas/06_Colaboracion/CU13_Colaboracion.pdf) |
 | 64 | [CU14_Colaboracion](../02_Colaboracion/CU14_Colaboracion.mdj) | [Abrir](../PDFDiagramas/06_Colaboracion/CU14_Colaboracion.pdf) |
 | 65 | [CU15_Colaboracion](../02_Colaboracion/CU15_Colaboracion.mdj) | [Abrir](../PDFDiagramas/06_Colaboracion/CU15_Colaboracion.pdf) |
-| 66 | [Componentes_SGCC](../01_Generales/Componentes_SGCC.mdj) | [Abrir](../PDFDiagramas/07_Componentes/Componentes_SGCC.pdf) |
-| 67 | [Despliegue_SGCC](../01_Generales/Despliegue_SGCC.mdj) | [Abrir](../PDFDiagramas/08_Despliegue/Despliegue_SGCC.pdf) |
+| 66 | [Componentes_SGCP](../01_Generales/Componentes_SGCP.mdj) | [Abrir](../PDFDiagramas/07_Componentes/Componentes_SGCP.pdf) |
+| 67 | [Despliegue_SGCP](../01_Generales/Despliegue_SGCP.mdj) | [Abrir](../PDFDiagramas/08_Despliegue/Despliegue_SGCP.pdf) |
 | 68 | [CU01_Objetos](../03_Objetos/CU01_Objetos.mdj) | [Abrir](../PDFDiagramas/09_Objetos/CU01_Objetos.pdf) |
 | 69 | [CU02_Objetos](../03_Objetos/CU02_Objetos.mdj) | [Abrir](../PDFDiagramas/09_Objetos/CU02_Objetos.pdf) |
 | 70 | [CU03_Objetos](../03_Objetos/CU03_Objetos.mdj) | [Abrir](../PDFDiagramas/09_Objetos/CU03_Objetos.pdf) |

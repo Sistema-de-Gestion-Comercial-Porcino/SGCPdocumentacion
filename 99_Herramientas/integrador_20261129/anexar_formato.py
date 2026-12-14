@@ -1,7 +1,7 @@
 """Anexa al Excel de gestión de sprints (entregable 4) las hojas «Perfil» y «Requerimientos» del
-«Formato Proyecto - SGCC Actualizado.xlsx», con su formato, como hojas 6 y 7. Corre después de excel_sprints.py.
+«Formato Proyecto - SGCP Actualizado.xlsx», con su formato, como hojas 6 y 7. Corre después de excel_sprints.py.
 
-Uso: python3 anexar_formato.py <Formato Proyecto - SGCC Actualizado.xlsx> <Gestion_Sprints_SGCP.xlsx>
+Uso: python3 anexar_formato.py <Formato Proyecto - SGCP Actualizado.xlsx> <Gestion_Sprints_SGCP.xlsx>
 Es idempotente: si las hojas ya están, las reemplaza por la versión actual del formato.
 """
 import os, subprocess, sys, time
@@ -39,6 +39,24 @@ try:
             raise SystemExit(f"El formato no tiene la hoja «{nombre_origen}»")
         pos = hojas.importSheet(origen, nombre_origen, hojas.Count)
         hojas.getByIndex(pos).Name = nombre_destino
+
+    # El formato se llenó al planificar: su estado y sus versiones se ponen al día de lo entregado.
+    req = hojas.getByName("7 Requerimientos")
+    fila_cab = next(i for i in range(0, 200) for j in range(0, 40) if req.getCellByPosition(j, i).getString() == "Esta.")
+    col = next(j for j in range(0, 40) if req.getCellByPosition(j, fila_cab).getString() == "Esta.")
+    for i in range(fila_cab + 1, fila_cab + 40):
+        celda = req.getCellByPosition(col, i)
+        celda.setString({"Diseño": "Hecho", "Pend.": "Futuro"}.get(celda.getString(), celda.getString()))
+    perfil = hojas.getByName("6 Perfil")
+    VERSIONES = {"Microsoft Excel": "Archivo .xlsx", "Microsoft Word": "Archivo .docx",
+                 "Balanza": "No integrada: peso a mano",
+                 "Android Studio": "Build 262.10968", "Kotlin": "AGP 9.0.1 · SDK 36 (mín. 26)",
+                 "Room / SQLite": "Room 2.8.4", "API HTTPS": ".NET 10 · ASP.NET Core",
+                 "Navegador web": "Actual (probado en Firefox)"}
+    for i in range(0, 200):
+        nombre = perfil.getCellByPosition(2, i).getString()
+        if nombre in VERSIONES and perfil.getCellByPosition(13, i).getString() in ("Por definir", "Por verificar", "Modelo por confirmar"):
+            perfil.getCellByPosition(13, i).setString(VERSIONES[nombre])
 
     # Resumen: la lista «Hojas» suma las dos nuevas debajo de las cinco anteriores.
     r = hojas.getByName("Resumen")

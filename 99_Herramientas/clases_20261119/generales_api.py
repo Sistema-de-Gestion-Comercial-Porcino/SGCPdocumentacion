@@ -1,4 +1,4 @@
-"""Alinea Componentes_SGCC.mdj y Despliegue_SGCC.mdj con los proyectos reales (SGCPapi, SGCPuiweb, SGCPuimovil).
+"""Alinea Componentes_SGCP.mdj y Despliegue_SGCP.mdj con los proyectos reales (SGCPapi, SGCPuiweb, SGCPuimovil).
 
 Uso: python3 generales_api.py <02_Ingenieria_de_Software>
 - Renombra componentes, nodos y artefactos (modelo y vistas).
@@ -40,7 +40,7 @@ def todos(o, acc=None):
         for x in o: todos(x, acc)
     return acc
 
-for f in ("Componentes_SGCC.mdj", "Despliegue_SGCC.mdj"):
+for f in ("Componentes_SGCP.mdj", "Despliegue_SGCP.mdj"):
     ruta = os.path.join(RAIZ, "01_Generales", f)
     P = json.load(open(ruta, encoding="utf-8"))
     n = 0

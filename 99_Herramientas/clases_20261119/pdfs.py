@@ -7,14 +7,14 @@ RAIZ = os.path.abspath(sys.argv[1])
 REND = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "render_mdj")
 REV = os.path.join(RAIZ, "PDFentrega", "03_Revision")
 ind = lambda c: sorted(f for f in glob.glob(os.path.join(RAIZ, c, "*.mdj")) if not f.endswith("_Completo.mdj"))
-G = [("01_Casos_de_Uso", "Casos de uso", [os.path.join(RAIZ, "01_Generales", "Casos_de_Uso_SGCC.mdj")]),
+G = [("01_Casos_de_Uso", "Casos de uso", [os.path.join(RAIZ, "01_Generales", "Casos_de_Uso_SGCP.mdj")]),
      ("02_Secuencias", "Secuencias", ind("06_Secuencias")),
-     ("03_Clases", "Clases", [os.path.join(RAIZ, "01_Generales", "Clases_SGCC.mdj")]),
+     ("03_Clases", "Clases", [os.path.join(RAIZ, "01_Generales", "Clases_SGCP.mdj")]),
      ("04_Actividades", "Actividades", ind("05_Actividades")),
      ("05_Estados", "Estados", ind("04_Estados")),
      ("06_Colaboracion", "Colaboración", ind("02_Colaboracion")),
-     ("07_Componentes", "Componentes", [os.path.join(RAIZ, "01_Generales", "Componentes_SGCC.mdj")]),
-     ("08_Despliegue", "Despliegue", [os.path.join(RAIZ, "01_Generales", "Despliegue_SGCC.mdj")]),
+     ("07_Componentes", "Componentes", [os.path.join(RAIZ, "01_Generales", "Componentes_SGCP.mdj")]),
+     ("08_Despliegue", "Despliegue", [os.path.join(RAIZ, "01_Generales", "Despliegue_SGCP.mdj")]),
      ("09_Objetos", "Objetos", ind("03_Objetos")),
      ("10_BPMN_Horizontal", "BPMN horizontal", ind("BPMN_Horizontal"))]
 orden = []
@@ -29,15 +29,15 @@ for carpeta, _, fuentes in G:
         pdf = os.path.join(dst, os.path.splitext(os.path.basename(f))[0] + ".pdf")
         assert os.path.getsize(pdf) > 1000, pdf
         orden.append((carpeta, f, pdf))
-salida = os.path.join(RAIZ, "PDFentrega", "Diagramas_SGCC_Completo.pdf")
+salida = os.path.join(RAIZ, "PDFentrega", "Diagramas_SGCP_Completo.pdf")
 subprocess.run(["pdfunite"] + [p for _, _, p in orden] + [salida], check=True)
 # índice
 rel = lambda p: os.path.relpath(p, os.path.join(RAIZ, "00_Documentacion"))
 L = ["# Índice de entrega", "",
-     "[PDF conjunto](../PDFentrega/Diagramas_SGCC_Completo.pdf) · [PDF individuales](../PDFentrega/03_Revision/) · [MDJ agrupados y generales](../Entrega/).", "",
+     "[PDF conjunto](../PDFentrega/Diagramas_SGCP_Completo.pdf) · [PDF individuales](../PDFentrega/03_Revision/) · [MDJ agrupados y generales](../Entrega/).", "",
      f"{len(orden)} diagramas únicos de Ingeniería de Software, renderizados desde los .mdj con `99_Herramientas/render_mdj` "
      "(sin la exportación de StarUML). Los cinco consolidados contienen los mismos diagramas individuales; no se duplican en el PDF. "
-     "El DER está en `DER/` (DER_SGCC.drawio y un PNG por hoja). ASA1 es un PDF separado.", "",
+     "El DER está en `DER/` (DER_SGCP.drawio y un PNG por hoja). ASA1 es un PDF separado.", "",
      "| Categoría | Páginas | Cantidad |", "|---|---:|---:|"]
 pag = 1
 for carpeta, nombre, fuentes in G:

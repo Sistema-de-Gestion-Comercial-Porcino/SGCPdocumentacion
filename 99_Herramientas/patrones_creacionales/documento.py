@@ -134,7 +134,7 @@ page('11. Decisión final y referencias')
 p('La propuesta incorpora dos patrones creacionales al diseño de implementación: Factory Method en reportes y Builder en confirmación de pedidos. Cada uno responde a una necesidad ya presente. Los otros tres quedan documentados mediante ejemplos completos, sin aumentar artificialmente el alcance del SGCC.')
 h('Contenido del archivo MDJ',2)
 table(['Grupo','Diagrama'],[('Aplicados al CRM','01 · Factory Method · Exportar reportes'),('Aplicados al CRM','02 · Builder · Construir un pedido'),('Ejemplos externos','03 · Abstract Factory · Editor con temas'),('Ejemplos externos','04 · Prototype · Duplicar una tarjeta'),('Ejemplos externos','05 · Singleton · Configuración de un visor')],size=10)
-p('Abrir Patrones_Creacionales_SGCC.mdj en StarUML y expandir los dos grupos del explorador. Cada diagrama tiene su propio icono. Las imágenes del informe se exportaron desde ese mismo archivo. Las clases y relaciones son editables; no son capturas colocadas dentro del MDJ.')
+p('Abrir Patrones_Creacionales_SGCP.mdj en StarUML y expandir los dos grupos del explorador. Cada diagrama tiene su propio icono. Las imágenes del informe se exportaron desde ese mismo archivo. Las clases y relaciones son editables; no son capturas colocadas dentro del MDJ.')
 h('Lectura de los diagramas',2)
 p('Triángulo vacío y línea continua: herencia. Triángulo vacío y línea discontinua: realización de interfaz. Flecha discontinua: dependencia; «create» señala creación. Rombo negro: composición. Miembros subrayados: estáticos; texto en cursiva: abstracto. + público, # protegido y − privado.')
 h('Fuentes',2)
@@ -145,7 +145,7 @@ p('[2] Oracle. Java SE 25: HttpRequest.Builder. Contrato de construcción y comp
 link('Documentación oficial de HttpRequest.Builder','https://docs.oracle.com/en/java/javase/25/docs/api/java.net.http/java/net/http/HttpRequest.Builder.html')
 p('[3] JetBrains. Kotlin: Object declarations and expressions. Las declaraciones object se inicializan al primer acceso de forma segura entre hilos; esto no vuelve seguro cualquier estado mutable que contengan. Referencia para una posible realización del ejemplo Singleton.')
 link('Documentación oficial de object en Kotlin','https://kotlinlang.org/docs/object-declarations.html')
-p('[4] Fuentes internas: ASA1 vigente; Catálogo de casos de uso; Reglas del sistema; Clases_SGCC.mdj. Se revisaron CU06, CU12 y las entidades Pedido, DetallePedido y Cotizacion. Este trabajo complementa los modelos generales y conserva sus reglas comerciales.')
+p('[4] Fuentes internas: ASA1 vigente; Catálogo de casos de uso; Reglas del sistema; Clases_SGCP.mdj. Se revisaron CU06, CU12 y las entidades Pedido, DetallePedido y Cotizacion. Este trabajo complementa los modelos generales y conserva sus reglas comerciales.')
 # Orphan protection without forcing full pages of body text together.
 for para in d.paragraphs:para.paragraph_format.widow_control=True
-file=OUT/'Patrones_Creacionales_SGCC.docx';d.save(file);print(file)
+file=OUT/'Patrones_Creacionales_SGCP.docx';d.save(file);print(file)

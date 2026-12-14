@@ -2,7 +2,7 @@
 
 Uso: python3 objetos_api.py <02_Ingenieria_de_Software> [CUxx ...]
 
-- Cada archivo vuelve a llevar una copia del modelo de 01_Generales/Clases_SGCC.mdj.
+- Cada archivo vuelve a llevar una copia del modelo de 01_Generales/Clases_SGCP.mdj.
 - Objetos, slots y enlaces se remapean por nombre (clase, atributo, asociación). Un slot sin atributo o un
   valor de enumeración que no exista en la API detiene el proceso: se corrige en AJUSTES, nunca se adivina.
 - Las cajas conservan su posición; el compartimiento de slots y los enlaces se recalculan.
@@ -148,7 +148,7 @@ def clonar(pl):
         if set(o) == {"$ref"} and o["$ref"] in mapa: o["$ref"] = mapa[o["$ref"]]
     return c
 
-CLASES = json.load(open(os.path.join(RAIZ, "01_Generales", "Clases_SGCC.mdj"), encoding="utf-8"))["ownedElements"][0]
+CLASES = json.load(open(os.path.join(RAIZ, "01_Generales", "Clases_SGCP.mdj"), encoding="utf-8"))["ownedElements"][0]
 
 def procesar(ruta, cu):
     P = json.load(open(ruta, encoding="utf-8"))

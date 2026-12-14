@@ -1,6 +1,6 @@
 import json,collections
 from pathlib import Path
-R=Path(__file__).resolve().parents[2];out=R/'02_Ingenieria_de_Software/Patrones de diseño/Patrones creacionales';raw=json.loads((out/'Patrones_Creacionales_SGCC.mdj').read_text());objects=[];refs=[]
+R=Path(__file__).resolve().parents[2];out=R/'02_Ingenieria_de_Software/Patrones de diseño/Patrones creacionales';raw=json.loads((out/'Patrones_Creacionales_SGCP.mdj').read_text());objects=[];refs=[]
 def walk(x):
  if isinstance(x,dict):
   if '_id'in x:objects.append(x)

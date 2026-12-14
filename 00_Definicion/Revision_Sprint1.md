@@ -5,8 +5,8 @@ Fecha: 5 de noviembre de 2026. Revisión documental y del entorno; todavía no h
 ## Fuentes revisadas
 
 - `../Guia_SGCP_Sprint1.md`, versión 2.0 completa. Se comprobó la existencia de sus copias Word y PDF; el PDF tiene 39 páginas.
-- `../Formato Proyecto - SGCC Actualizado.xlsx`: Perfil, planificación del Sprint 1, y Requerimientos, requisitos y backlog del sprint. Se contrastó con `../Formato Proyecto - SGCC 1 1.xlsx`.
-- `../02_Ingenieria_de_Software/00_Documentacion/Diccionario_clases.md`, modelos `Clases_SGCC.mdj` de generales y entrega, `Reglas_del_sistema.md`, `Fuentes_vigentes.md` y `Organizacion_repositorios_y_patrones.md`.
+- `../Formato Proyecto - SGCP Actualizado.xlsx`: Perfil, planificación del Sprint 1, y Requerimientos, requisitos y backlog del sprint. Se contrastó con `../Formato Proyecto - SGCC 1 1.xlsx`.
+- `../02_Ingenieria_de_Software/00_Documentacion/Diccionario_clases.md`, modelos `Clases_SGCP.mdj` de generales y entrega, `Reglas_del_sistema.md`, `Fuentes_vigentes.md` y `Organizacion_repositorios_y_patrones.md`.
 - `../../CLAUDE.md`: contexto histórico de octubre, desactualizado en nombre, requisitos y entregables; no sustituye las fuentes vigentes.
 - Memoria de criterios de frontend solicitada por el usuario. El aspecto renderizado y la integración deberán comprobarse al implementar; esta revisión no es una validación visual de una aplicación.
 

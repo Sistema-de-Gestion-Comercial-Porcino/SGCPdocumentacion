@@ -85,7 +85,7 @@ async function usecases(){
   y+=170;
  }
  note(d,'Cada aparición de un actor con el mismo nombre representa al mismo actor.\nLos CU describen objetivos del usuario; los pasos físicos están en los BPM.\nAutenticación y permisos son precondiciones de las operaciones protegidas.',90,y+90,1100,110);
- await save(p,d,'02_Ingenieria_de_Software/Casos_de_Uso/Casos_de_Uso_SGCC_V3.mdj');
+ await save(p,d,'02_Ingenieria_de_Software/Casos_de_Uso/Casos_de_Uso_SGCP_V3.mdj');
 }
 
 async function activity(c){

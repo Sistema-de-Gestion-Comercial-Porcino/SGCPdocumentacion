@@ -8,7 +8,7 @@ El criterio del Excel:
 
 Este guion es el criterio. El 11 de noviembre de 2026 lo corrí contra la API ya entregada, con el verificador del repositorio y MySQL 8.0. Pasaron las 89 comprobaciones de los sprints 2 a 4. Abajo queda solo lo que corresponde a cada prueba. No cambié el código de la API.
 
-El archivo `Formato Proyecto - SGCC Actualizado.xlsx` no se modificó.
+El archivo `Formato Proyecto - SGCP Actualizado.xlsx` no se modificó.
 
 ## V2-01 · Una orden produce varios productos en lotes distintos
 

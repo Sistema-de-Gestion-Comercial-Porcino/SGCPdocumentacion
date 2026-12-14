@@ -6,7 +6,7 @@ Universidad del Valle · Ingeniería de Software · Docente: Rolando Lara Sánch
 
 Equipo: Dario Haziel Tambo Parra · Angel Sebastian Eguez Mur · Sofia Cuellar Roca · Victor Manuel Manrique Arancivia
 
-Versión 2.0 · 5 de noviembre de 2026 · alcance tomado de `Formato Proyecto - SGCC Actualizado.xlsx`
+Versión 2.0 · 5 de noviembre de 2026 · alcance tomado de `Formato Proyecto - SGCP Actualizado.xlsx`
 
 ---
 
@@ -22,7 +22,7 @@ Tres reglas antes de empezar:
 2. **No ampliar el alcance.** Lo que está en la sección 4 es todo. Producción, inventario, pagos, transporte y reportes operativos son sprints siguientes. Cotizaciones y pedidos sí pertenecen al Sprint 1.
 3. **Si una regla de este documento choca con una decisión técnica cómoda, gana la regla.** El proyecto se evalúa contra sus propios modelos.
 
-El alcance del Sprint 1 **no es una propuesta de este documento**: está copiado del Excel de planificación del equipo, `Formato Proyecto - SGCC Actualizado.xlsx`, hojas *Perfil* y *Requerimientos*. La sección 4 lo transcribe con sus parámetros de aceptación. Si algo de esta guía contradijera ese Excel, manda el Excel.
+El alcance del Sprint 1 **no es una propuesta de este documento**: está copiado del Excel de planificación del equipo, `Formato Proyecto - SGCP Actualizado.xlsx`, hojas *Perfil* y *Requerimientos*. La sección 4 lo transcribe con sus parámetros de aceptación. Si algo de esta guía contradijera ese Excel, manda el Excel.
 
 Hay una copia de esta guía en Markdown junto al PDF. Para leerla desde una herramienta de generación de código conviene usar el `.md`.
 
@@ -124,7 +124,7 @@ Cambiar de motor **no es cambiar una clave**: hay que regenerar las migraciones 
 
 ## 4. Alcance del Sprint 1
 
-El alcance **no se decide en esta guía**. Está fijado en `Formato Proyecto - SGCC Actualizado.xlsx`, hoja *Perfil*, sección V, fila Sprint Nro. 1, y repetido en la hoja *Requerimientos*, sección V, bloque SPRINT 1. Se transcribe tal cual:
+El alcance **no se decide en esta guía**. Está fijado en `Formato Proyecto - SGCP Actualizado.xlsx`, hoja *Perfil*, sección V, fila Sprint Nro. 1, y repetido en la hoja *Requerimientos*, sección V, bloque SPRINT 1. Se transcribe tal cual:
 
 > **Producto mínimo viable.** Acceso y registro de comprador; administración de usuarios, clientes, catálogo de cortes/derivados, productos, costos, cotizaciones y pedidos. Datos centrales y base técnica Android. RF01/02/03/10/12/13 y parametrización RF04.
 >

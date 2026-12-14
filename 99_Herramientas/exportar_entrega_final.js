@@ -18,7 +18,7 @@ const groups=[
 function walk(x,out=[]){if(x&&typeof x==='object'){if(x._id)out.push(x);for(const v of Object.values(x))if(v&&typeof v==='object')walk(v,out)}return out}
 async function finish(pdf,out){pdf.end();await new Promise((resolve,reject)=>{out.on('finish',resolve);out.on('error',reject)});}
 (async()=>{
- fs.mkdirSync(OUT,{recursive:true});const finalPath=path.join(OUT,'Diagramas_SGCC_Completo.pdf');
+ fs.mkdirSync(OUT,{recursive:true});const finalPath=path.join(OUT,'Diagramas_SGCP_Completo.pdf');
  const combined=new Doc({autoFirstPage:false,margin:0,compress:true,info:{Title:'SGCC — Todos los diagramas',Author:'Equipo SGCC',Subject:'Casos de uso, secuencias, clases, actividades, estados, colaboración, componentes, despliegue, objetos y BPMN'}});
  const finalOut=fs.createWriteStream(finalPath);combined.pipe(finalOut);const rows=[];let page=0;
  for(const [folder,title,src,filter]of groups){

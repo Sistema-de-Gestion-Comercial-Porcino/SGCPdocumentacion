@@ -198,6 +198,6 @@ reference('Oracle. (s. f.). ','HttpRequest.Builder','. Java SE 25 & JDK 25.', 'h
 reference('Tambo Parra, D. H., Eguez Mur, A. S., Cuellar Roca, S., & Manrique Arancivia, V. M. (2026). ','Especificación de requerimientos: CRM de ventas para una chanchería',' [Trabajo académico no publicado]. Universidad del Valle.')
 # Make field updates automatic when opened in Word.
 settings=D.settings.element;upd=OxmlElement('w:updateFields');upd.set(qn('w:val'),'true');settings.append(upd)
-file=OUT/'Patrones_Creacionales_SGCC.docx';D.save(file)
+file=OUT/'Patrones_Creacionales_SGCP.docx';D.save(file)
 print(file)
-(TMP/'control.json').write_text(json.dumps({'tablas':table_no,'figuras':len(patterns),'orientaciones':['vertical','horizontal','vertical'],'mdj_sha256':hashlib.sha256((OUT/'Patrones_Creacionales_SGCC.mdj').read_bytes()).hexdigest()},indent=2))
+(TMP/'control.json').write_text(json.dumps({'tablas':table_no,'figuras':len(patterns),'orientaciones':['vertical','horizontal','vertical'],'mdj_sha256':hashlib.sha256((OUT/'Patrones_Creacionales_SGCP.mdj').read_bytes()).hexdigest()},indent=2))

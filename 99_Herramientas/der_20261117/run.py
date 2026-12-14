@@ -9,6 +9,6 @@ for i, p in enumerate(pages):
     pr = check(p); tot += len(pr)
     print("==", p.name, len(pr))
     for x in pr[:40]: print("   ", x)
-    png_page(p, os.path.join(out, "DER_SGCC_%s.png" % p.name.replace(" ", "_")))
-drawio_full(pages, os.path.join(out, "DER_SGCC.drawio"))
+    png_page(p, os.path.join(out, "DER_SGCP_%s.png" % p.name.replace(" ", "_")))
+drawio_full(pages, os.path.join(out, "DER_SGCP.drawio"))
 print("total", tot)

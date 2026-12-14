@@ -2,7 +2,7 @@
 
 Fecha de la revisión: **25 de noviembre de 2026**. Presentación: **viernes 27 de noviembre de 2026**.
 
-Este documento compara el **Sprint Backlog del Excel** (`Formato Proyecto - SGCC Actualizado.xlsx`, hoja *Requerimientos*, sección V) y el catálogo de casos de uso (`Catalogo_casos_de_uso.md`) con el código real de los tres repositorios: **SGCPapi**, **SGCPuiweb** y **SGCPuimovil**. No dice qué *debería* haber: dice qué hay, qué se probó y qué falta, con la prueba que lo demuestra.
+Este documento compara el **Sprint Backlog del Excel** (`Formato Proyecto - SGCP Actualizado.xlsx`, hoja *Requerimientos*, sección V) y el catálogo de casos de uso (`Catalogo_casos_de_uso.md`) con el código real de los tres repositorios: **SGCPapi**, **SGCPuiweb** y **SGCPuimovil**. No dice qué *debería* haber: dice qué hay, qué se probó y qué falta, con la prueba que lo demuestra.
 
 Somos tres para cerrar: **Dario, Sebastián y Victor**. Sofía está enferma. Desde ahora no hay roles: los tres somos desarrolladores y cada uno toca API, web o Android según lo que le toque. **Lo primero es el Sprint 2**, que es lo que se presenta el viernes.
 
@@ -406,7 +406,7 @@ Reglas de siempre: rama propia, **pull request revisado por otro de los tres**, 
   Y su fila en el Historial de cada README.
 
 #### V-6 · Excel y guion de defensa
-- **Excel** (`Formato Proyecto - SGCC Actualizado.xlsx`): estado de cada RF y RNF de los sprints 1 a 4 («Implementado y verificado», «Condicional: sin proveedor fiscal» para RF-11, etc.).
+- **Excel** (`Formato Proyecto - SGCP Actualizado.xlsx`): estado de cada RF y RNF de los sprints 1 a 4 («Implementado y verificado», «Condicional: sin proveedor fiscal» para RF-11, etc.).
 - **`00_Definicion/Guion_de_defensa.md`:**
   - Cómo levantar en dos minutos.
   - El recorrido del Sprint 2 (sección 2.3 de este documento).

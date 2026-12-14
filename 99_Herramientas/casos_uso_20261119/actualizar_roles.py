@@ -68,7 +68,7 @@ def cu_de_archivo(ruta):
 total = 0
 for ruta in sorted(glob.glob(os.path.join(RAIZ, "*", "*.mdj"))):
     base = os.path.basename(ruta)
-    if base in ("BPMN_Actual.mdj", "Casos_de_Uso_SGCC.mdj", "Clases_SGCC.mdj"):
+    if base in ("BPMN_Actual.mdj", "Casos_de_Uso_SGCP.mdj", "Clases_SGCP.mdj"):
         continue
     crudo = open(ruta, encoding="utf-8").read()
     d = json.loads(crudo)

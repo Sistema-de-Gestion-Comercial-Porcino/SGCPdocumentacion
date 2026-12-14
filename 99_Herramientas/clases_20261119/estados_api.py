@@ -2,7 +2,7 @@
 
 Uso: python3 estados_api.py <02_Ingenieria_de_Software>
 
-Cada archivo lleva el modelo de clases vigente (01_Generales/Clases_SGCC.mdj) y la máquina de estados
+Cada archivo lleva el modelo de clases vigente (01_Generales/Clases_SGCP.mdj) y la máquina de estados
 cuelga de su clase, igual que antes. Los disparadores son los métodos públicos de la API; las guardas
 son las validaciones del servicio. Valores de enumeración que ninguna operación asigna van en la nota.
 """
@@ -228,7 +228,7 @@ T_TEXTO = [v for v in dg_pl["ownedViews"] if v["_type"] == "UMLTextView"]
 T_TITULO, T_NOTA = T_TEXTO[0], T_TEXTO[1]
 T_TRANS = next(v for v in dg_pl["ownedViews"] if v["_type"] == "UMLTransitionView" and v["subViews"][0].get("text"))
 
-clases_mdj = json.load(open(os.path.join(RAIZ, "01_Generales", "Clases_SGCC.mdj"), encoding="utf-8"))
+clases_mdj = json.load(open(os.path.join(RAIZ, "01_Generales", "Clases_SGCP.mdj"), encoding="utf-8"))
 modelo_clases = clases_mdj["ownedElements"][0]
 
 CW, CH, X0, Y0 = 620, 330, 90, 150
