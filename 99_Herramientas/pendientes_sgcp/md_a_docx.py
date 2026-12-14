@@ -14,6 +14,11 @@ from PIL import Image
 AQUI = Path(__file__).resolve().parent
 LOGO = AQUI.parent / "sprint2_20261125" / "logo_univalle.png"
 ANCHO = 9360  # twips útiles: 21,59 cm − 2 × 2,54 cm
+# Portada y propiedades: otro generador puede cambiarlas después de importar este módulo.
+SUBTITULO = "Reparto del trabajo pendiente del Sistema de Gestión Comercial Porcino (SGCP)"
+FECHA, FECHA_ISO = "11 de diciembre de 2026", "2026-12-11"
+TITULO_META = "Enunciado de pendientes del SGCP"
+PESOS = {}  # anchos relativos por primera cabecera, para tablas que no siguen los de tabla()
 INTEGRANTES = ["Dario Haziel Tambo Parra", "Angel Sebastian Eguez Mur", "Sofia Cuellar Roca", "Victor Manuel Manrique Arancivia"]
 
 def runs(texto, tam=None, base_b=False, base_i=False):
@@ -58,6 +63,7 @@ def tabla(filas, titulo_tabla):
     if n == 4 and cab[0] == "Integrante": pesos = [37, 21, 21, 21]
     if n == 3 and cab[0] == "Cifra": pesos = [16, 58, 26]
     if n == 5 and cab[0] == "Turno": pesos = [14, 23, 23, 22, 18]
+    pesos = PESOS.get(cab[0].strip(), pesos)
     anchos = [ANCHO * w // sum(pesos) for w in pesos]
     tam = 18 if n >= 4 or "Commits" in titulo_tabla else 20
     borde = '<w:tblBorders>' + "".join(f'<w:{b} w:val="single" w:sz="4" w:space="0" w:color="000000"/>'
@@ -102,7 +108,7 @@ def portada(titulo, subtitulo, rid_logo):
     for n in INTEGRANTES:
         xml.append(p(runs(n), jc="center"))
     xml += [p(runs("Universidad del Valle"), jc="center"), p(runs("Ingeniería de Software"), jc="center"),
-            p(runs("Docente: Rolando Lara Sánchez"), jc="center"), p(runs("11 de diciembre de 2026"), jc="center")]
+            p(runs("Docente: Rolando Lara Sánchez"), jc="center"), p(runs(FECHA), jc="center")]
     return "".join(xml)
 
 def convertir(md, base_md):
@@ -111,7 +117,7 @@ def convertir(md, base_md):
     titulo = next(l[2:] for l in lineas if l.startswith("# "))
     subtitulo = next(l for l in lineas[1:] if l.strip() and not l.startswith("#"))
     medios.append(("rIdImg1", LOGO))
-    cuerpo.append(portada(titulo, "Reparto del trabajo pendiente del Sistema de Gestión Comercial Porcino (SGCP)", "rIdImg1"))
+    cuerpo.append(portada(titulo, SUBTITULO, "rIdImg1"))
     primero = True
     saltar_sub = True
     while i < len(lineas):
@@ -204,8 +210,8 @@ def escribir(md_ruta, salida):
                    '<Relationship Id="rId2" Type="http://schemas.openxmlformats.org/package/2006/relationships/metadata/core-properties" Target="docProps/core.xml"/></Relationships>')
         z.writestr("docProps/core.xml", '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><cp:coreProperties xmlns:cp="http://schemas.openxmlformats.org/package/2006/metadata/core-properties" '
                    'xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:dcterms="http://purl.org/dc/terms/" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">'
-                   '<dc:title>Enunciado de pendientes del SGCP</dc:title><dc:creator>Dario Haziel Tambo Parra</dc:creator><dc:language>es-BO</dc:language>'
-                   '<dcterms:created xsi:type="dcterms:W3CDTF">2026-12-11T00:00:00Z</dcterms:created></cp:coreProperties>')
+                   f'<dc:title>{escape(TITULO_META)}</dc:title><dc:creator>Dario Haziel Tambo Parra</dc:creator><dc:language>es-BO</dc:language>'
+                   f'<dcterms:created xsi:type="dcterms:W3CDTF">{FECHA_ISO}T00:00:00Z</dcterms:created></cp:coreProperties>')
         z.writestr("word/_rels/document.xml.rels", '<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">' + "".join(rels) + '</Relationships>')
         z.writestr("word/styles.xml", ESTILOS)
         z.writestr("word/header1.xml", f'<?xml version="1.0" encoding="UTF-8" standalone="yes"?><w:hdr {NS}><w:p><w:pPr><w:pStyle w:val="Header"/></w:pPr>'
