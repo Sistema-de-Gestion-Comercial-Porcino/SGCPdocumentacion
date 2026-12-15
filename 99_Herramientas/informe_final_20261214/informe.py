@@ -212,17 +212,7 @@ def documento(paginas=None):
       "objetos, dieciocho máquinas de estados, componentes, despliegue, BPMN y el modelo entidad-relación. El juego completo "
       "(84 páginas) está en el archivo Diagramas_SGCP_Completo.pdf. En esta sección van los diagramas generales, cada uno "
       "con una tabla que detalla su contenido.\n")
-    a("### 3.1 Arquitectura\n")
-    a("El SGCP tiene una API central y dos clientes. Las reglas de negocio y los permisos están en la API; la web y la "
-      "aplicación Android la consumen.\n")
-    a(tabla("Componentes del sistema", ["Componente", "Tecnología", "Responsabilidad"], [
-        ("SGCPapi", "ASP.NET Core 10, Entity Framework Core; MySQL y SQL Server", "Modelo de datos, reglas de negocio, permisos por rol con JWT, auditoría y reportes en PDF y Excel."),
-        ("SGCPuiweb", "ASP.NET Core MVC con vistas Razor", "Pantallas de los nueve perfiles; cada menú y botón pide el mismo permiso que exige la API."),
-        ("SGCPuimovil", "Android en Kotlin con Room (SQLite)", "Aplicación del repartidor: descarga sus entregas y registra la recepción con evidencia, aun sin conexión."),
-        ("Integración continua", "GitHub Actions", "Cada pull request de la API compila y corre el verificador contra MySQL y SQL Server.")]))
-    a(figura("Diagrama de componentes", "F02_componentes.png"))
-    a(figura("Diagrama de despliegue", "F03_despliegue.png"))
-    a("### 3.2 Casos de uso general\n")
+    a("### 3.1 Casos de uso general\n")
     a("El diagrama tiene nueve actores y quince casos de uso, numerados de arriba hacia abajo. Superadministrador, "
       "Propietario y Administrador forman una jerarquía: cada nivel hereda los casos del inferior y suma los propios.\n")
     a("\\salto\n")
@@ -230,17 +220,17 @@ def documento(paginas=None):
     a(tabla("Casos de uso, actores, requisitos y sección del sistema que los implementa",
             ["CU", "Caso de uso", "Actores directos", "RF", "Sección de la web o Android"],
             [[c, n, act, rfs, WEB.get(c, "—")] for c, n, act, rfs in CU]))
-    a("### 3.3 Flujo del proceso actual (AS-IS)\n")
-    a("El BPMN del proceso actual muestra cómo trabaja hoy la chanchería, sin sistema: todo es tarea manual y el registro es "
-      "el cuaderno. Tiene ocho tramos, uno por figura; después de ellos, una tabla resume las actividades de cada responsable.\n")
-    a("\\salto\n")
-    a(figuras_bpmn("BPMN_Actual", "BPMN del proceso actual (AS-IS)", "F04_bpmn_actual"))
-    asis = defaultdict(list)
-    for c, _, n in pasos_bpmn("BPMN_Actual"): asis[c].append(n)
-    a(tabla("Actividades del proceso actual por responsable", ["Responsable", "Actividades (todas manuales)"],
-            [[c, "; ".join(f"{i}) {x}" for i, x in enumerate(v, 1))] for c, v in asis.items()]))
-    a("### 3.4 Flujo del proceso propuesto (TO-BE)\n")
-    a("El BPMN propuesto muestra el mismo negocio con el SGCP: las tareas de usuario las hace una persona y las tareas de "
+    a("### 3.2 Arquitectura\n")
+    a("El SGCP tiene una API central y dos clientes. Las reglas de negocio y los permisos están en la API; la web y la "
+      "aplicación Android la consumen.\n")
+    a(tabla("Componentes del sistema", ["Componente", "Tecnología", "Responsabilidad"], [
+        ("SGCPapi", "ASP.NET Core 10, Entity Framework Core; MySQL y SQL Server", "Modelo de datos, reglas de negocio, permisos por rol con JWT, auditoría y reportes en PDF y Excel."),
+        ("SGCPuiweb", "ASP.NET Core MVC con vistas Razor", "Pantallas de los nueve perfiles; cada menú y botón pide el mismo permiso que exige la API."),
+        ("SGCPuimovil", "Android en Kotlin con Room (SQLite)", "Aplicación del repartidor: descarga sus entregas y registra la recepción con evidencia, aun sin conexión.")]))
+    a(figura("Diagrama de componentes", "F02_componentes.png"))
+    a(figura("Diagrama de despliegue", "F03_despliegue.png"))
+    a("### 3.3 Flujo del proceso propuesto (TO-BE)\n")
+    a("El BPMN propuesto muestra el negocio de la chanchería con el SGCP: las tareas de usuario las hace una persona y las tareas de "
       "servicio las resuelve el sistema (validar, calcular, guardar y auditar). Indica también dónde actúa cada patrón de "
       "diseño (Builder, Strategy, Factory Method y Facade). Tiene siete tramos, del 00 al 06, uno por figura.\n")
     a("\\salto\n")
@@ -254,22 +244,20 @@ def documento(paginas=None):
     a(tabla("Actividades del proceso propuesto: lo que hace la persona y lo que hace el SGCP",
             ["Responsable", "Lo hace la persona", "Lo hace el SGCP"],
             [[c, u or "—", s.replace("En SGCP: ", "").replace("En SGCP (app): ", "App: ") or "—"] for c, u, s in pares]))
-    a("### 3.5 Clases y modelo de datos\n")
-    a("El diagrama de clases tiene las entidades del dominio con las mismas propiedades que la API. El modelo "
-      "entidad-relación, en notación de Chen, está dividido en siete módulos (acceso, comercial, cobranza, producción, "
-      "inventario y frío, entregas, pesaje) que van completos en digital.\n")
+    a("### 3.4 Clases\n")
+    a("El diagrama de clases tiene las entidades del dominio con las mismas propiedades que la API.\n")
     a("\\salto\n")
     a(figura("Diagrama de clases del SGCP", "F06_clases.png"))
-    a(figura("Modelo entidad-relación: vista general", "F07_der_general.png", "Vista general de los siete módulos; cada módulo tiene su diagrama detallado en digital."))
-    a("### 3.6 Comportamiento: un caso completo\n")
+    a("\\salto\n")
+    a("### 3.5 Comportamiento: un caso completo\n")
     a("Del modelo de comportamiento se incluye la secuencia de CU09 Gestionar pedidos y la máquina de estados comercial "
       "del pedido. Los diagramas de los otros catorce casos están en Diagramas_SGCP_Completo.pdf.\n")
-    a(figura("Diagrama de secuencia de CU09 Gestionar pedidos", "F08_secuencia_cu09.png"))
+    a(figura("Diagrama de secuencia de CU09 Gestionar pedidos", "F08_secuencia_cu09.png", alto=6.2))
     a(figura("Estados comerciales del pedido", "F09_estados_pedido.png"))
 
     # 4 Patrones
     a("## 4. Patrones de diseño implementados (Entregable 3)\n")
-    a("El sistema implementa siete patrones. Todos están en el código de `main` y tienen comprobaciones automáticas.\n")
+    a("El sistema implementa siete patrones. Para cada uno se indica el problema que resuelve, el archivo donde está y un fragmento de su código.\n")
     PATRONES = [
         ("Builder", "Creacional", "Armar el pedido paso a paso desde la cotización aceptada, conservando el precio y el costo acordados para calcular el margen.",
          "SGCPapi", "src/SGCP.Api/Patrones/Comercial/PedidoBuilder.cs", 42, 58, "P1_builder.png", 1,
@@ -316,7 +304,6 @@ def documento(paginas=None):
         ("PDFsharp y Excel (OpenXML)", "Reportes, constancias de entrega y exportaciones"),
         ("Kotlin, Room y Android Studio", "Aplicación del repartidor con captura sin conexión"),
         ("Git y GitHub", "Cuatro repositorios, ramas por tarea, pull requests con merge commit"),
-        ("GitHub Actions", "Integración continua de la API contra MySQL y SQL Server"),
         ("StarUML, Balsamiq y Excel", "Diagramas, prototipos y gestión de sprints")]))
     a("### 5.2 Validaciones\n")
     a("Toda regla se valida en la API, no solo en la pantalla. Cada rechazo responde con un código estable y un mensaje que "
@@ -330,24 +317,10 @@ def documento(paginas=None):
         ("Un perfil no ve reportes ajenos; el comprador solo los suyos", "`REPORTE_NO_PERMITIDO`, `SIN_PERMISO`"),
         ("La recepción sin conexión no se registra dos veces", "Clave única y versión base de la captura"),
         ("Un registro con historial no se borra: va a la papelera", "`REGISTRO_ELIMINADO` al usarlo de nuevo")]))
-    a("### 5.3 Verificación automática\n")
-    a("El proyecto tiene un verificador propio que levanta la API sobre una base real y recorre los casos de uso. El 14 de "
-      "diciembre de 2026, sobre `main`, la API pasó **418 comprobaciones sin ningún fallo** (acceso, perfiles, cotizaciones, "
-      "sprints 2 a 4, eliminación y papelera, y clientes REST) y la web **46 comprobaciones** de compatibilidad con la API. "
-      "La aplicación Android tiene pruebas unitarias de la cola de recepciones y de las transiciones de estado.\n")
-    a("### 5.4 El sistema funcionando\n")
-    a("Las capturas siguientes son de la web real, levantada con la base de prueba del verificador y datos de ejemplo.\n")
-    for k, (titulo, img) in enumerate([("Resumen del administrador", "C1_resumen.png"), ("Cotizaciones con su estado", "C2_cotizaciones.png"),
-                        ("Pedido con margen estimado y aviso de emisión fiscal no habilitada", "C3_pedido.png"),
-                        ("Saldo del cliente: cargos menos pagos aplicados", "C4_cobranza.png"),
-                        ("Auditoría de las operaciones", "C5_auditoria.png")]):
-        if k % 2 == 0: a("\\salto\n")
-        a(figura(titulo, img, ancho=4.9))
 
     # 6 Planilla
     a("## 6. Planilla de gestión de sprints (Entregable 4)\n")
-    a("El proyecto se gestionó con Scrum y prácticas técnicas de XP (integración continua, pruebas automáticas y revisión "
-      "por pull request), según el trabajo «Elección de la mejor metodología ágil». La planilla `Gestion_Sprints_SGCP.xlsx` "
+    a("El proyecto se gestionó con Scrum y revisión del código por pull request, según el trabajo «Elección de la mejor metodología ágil». La planilla `Gestion_Sprints_SGCP.xlsx` "
       "tiene ocho hojas. Sus cifras son fórmulas sobre los datos de GitHub y "
       f"git al {FECHA}. Las listas completas de pull requests y commits están en el archivo Excel.\n")
     R = H["Resumen"]
@@ -444,8 +417,8 @@ def documento(paginas=None):
       "funcional se puede seguir hasta un caso de uso, un sprint y una sección del sistema (Tabla de la sección 7).")
     a("2. El sistema ataca la causa del problema: el pedido nace de una cotización aceptada, el precio queda ligado al costo "
       "del día, el margen se calcula al confirmar y el saldo de cada cliente es cargos menos pagos aplicados, siempre a la vista.")
-    a("3. La calidad se sostiene con verificación automática: 418 comprobaciones de la API y 46 de la web, sin fallos, más la "
-      "integración continua contra dos motores de base de datos.")
+    a("3. Las reglas se validan en la API y no solo en la pantalla: cada rechazo devuelve un código y un mensaje que dicen "
+      "qué registro corregir, y la web y la aplicación muestran ese mismo mensaje (sección 5.2).")
     a("4. Como trabajo futuro quedan los requerimientos fuera de alcance (RF-09, RF-16 y RF-21) y la conexión con un "
       "proveedor de facturación en línea, que se integra por el Adapter sin cambiar el resto del sistema.\n")
 

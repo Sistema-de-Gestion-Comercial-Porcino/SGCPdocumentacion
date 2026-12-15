@@ -154,8 +154,10 @@ def convertir(md, base_md):
         if m:
             rid = f"rIdImg{figura}"; medios.append((rid, (base_md / m.group(2)).resolve()))
             ancho = re.search(r"\|ancho=([\d.]+)", m.group(1))
+            # La imagen se mantiene con lo que sigue solo si es su nota; si no, encadena figuras y deja hojas vacías.
+            siguiente = next((x for x in lineas[i + 1:] if x.strip()), "")
             cuerpo.append(p(imagen(medios[-1][1], rid, figura, float(ancho.group(1)) if ancho else 6.5),
-                            jc="center", espacio=SIMPLE, mantener=True)); figura += 1
+                            jc="center", espacio=SIMPLE, mantener=siguiente.startswith("*Nota.*"))); figura += 1
             i += 1; continue
         if l.strip() == "\\nueva_hoja":     # el siguiente título de tabla o figura empieza en hoja nueva
             nueva_hoja = True; i += 1; continue

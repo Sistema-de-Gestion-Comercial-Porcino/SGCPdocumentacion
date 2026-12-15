@@ -14,36 +14,33 @@ Informe final del proyecto
 @@INDICE|2|2.3 Requerimientos no funcionales|8
 @@INDICE|2|2.4 Priorización MoSCoW|8
 @@INDICE|1|3. Diseño del sistema (Entregable 2)|10
-@@INDICE|2|3.1 Arquitectura|10
-@@INDICE|2|3.2 Casos de uso general|12
-@@INDICE|2|3.3 Flujo del proceso actual (AS-IS)|14
-@@INDICE|2|3.4 Flujo del proceso propuesto (TO-BE)|23
-@@INDICE|2|3.5 Clases y modelo de datos|32
-@@INDICE|2|3.6 Comportamiento: un caso completo|35
-@@INDICE|1|4. Patrones de diseño implementados (Entregable 3)|38
-@@INDICE|2|4.1 Builder|38
-@@INDICE|2|4.2 Factory Method|40
-@@INDICE|2|4.3 Strategy|41
-@@INDICE|2|4.4 Command|42
-@@INDICE|2|4.5 State|43
-@@INDICE|2|4.6 Adapter|45
-@@INDICE|2|4.7 Facade|46
-@@INDICE|1|5. Implementación de la solución|48
-@@INDICE|2|5.1 Tecnologías y herramientas|48
-@@INDICE|2|5.2 Validaciones|48
-@@INDICE|2|5.3 Verificación automática|49
-@@INDICE|2|5.4 El sistema funcionando|49
-@@INDICE|1|6. Planilla de gestión de sprints (Entregable 4)|53
-@@INDICE|2|6.1 Resumen de los sprints|53
-@@INDICE|2|6.2 Planificación: Product Backlog repartido en sprints|53
-@@INDICE|2|6.3 Sprint Backlog del formato de la materia|54
-@@INDICE|2|6.4 Distribución del trabajo|56
-@@INDICE|2|6.5 Control del avance|57
-@@INDICE|1|7. Coherencia entre el diseño y el software|59
-@@INDICE|1|8. Organización y gestión del equipo|61
-@@INDICE|1|9. Conclusiones|62
-@@INDICE|1|Referencias|63
-@@INDICE|1|Anexo A. Documentos entregados en digital|64
+@@INDICE|2|3.1 Casos de uso general|10
+@@INDICE|2|3.2 Arquitectura|12
+@@INDICE|2|3.3 Flujo del proceso propuesto (TO-BE)|14
+@@INDICE|2|3.4 Clases|23
+@@INDICE|2|3.5 Comportamiento: un caso completo|25
+@@INDICE|1|4. Patrones de diseño implementados (Entregable 3)|27
+@@INDICE|2|4.1 Builder|27
+@@INDICE|2|4.2 Factory Method|29
+@@INDICE|2|4.3 Strategy|30
+@@INDICE|2|4.4 Command|31
+@@INDICE|2|4.5 State|32
+@@INDICE|2|4.6 Adapter|34
+@@INDICE|2|4.7 Facade|35
+@@INDICE|1|5. Implementación de la solución|37
+@@INDICE|2|5.1 Tecnologías y herramientas|37
+@@INDICE|2|5.2 Validaciones|37
+@@INDICE|1|6. Planilla de gestión de sprints (Entregable 4)|38
+@@INDICE|2|6.1 Resumen de los sprints|38
+@@INDICE|2|6.2 Planificación: Product Backlog repartido en sprints|38
+@@INDICE|2|6.3 Sprint Backlog del formato de la materia|39
+@@INDICE|2|6.4 Distribución del trabajo|41
+@@INDICE|2|6.5 Control del avance|42
+@@INDICE|1|7. Coherencia entre el diseño y el software|44
+@@INDICE|1|8. Organización y gestión del equipo|46
+@@INDICE|1|9. Conclusiones|47
+@@INDICE|1|Referencias|48
+@@INDICE|1|Anexo A. Documentos entregados en digital|49
 
 ## 1. Introducción
 
@@ -153,40 +150,13 @@ La priorización usa MoSCoW (Clegg y Barker, 1994; Agile Business Consortium, 20
 
 El modelo de diseño está hecho en StarUML: casos de uso, clases, quince casos con secuencia, actividad, colaboración y objetos, dieciocho máquinas de estados, componentes, despliegue, BPMN y el modelo entidad-relación. El juego completo (84 páginas) está en el archivo Diagramas_SGCP_Completo.pdf. En esta sección van los diagramas generales, cada uno con una tabla que detalla su contenido.
 
-### 3.1 Arquitectura
-
-El SGCP tiene una API central y dos clientes. Las reglas de negocio y los permisos están en la API; la web y la aplicación Android la consumen.
-
-**Tabla 5**
-
-*Componentes del sistema*
-
-| Componente | Tecnología | Responsabilidad |
-|---|---|---|
-| SGCPapi | ASP.NET Core 10, Entity Framework Core; MySQL y SQL Server | Modelo de datos, reglas de negocio, permisos por rol con JWT, auditoría y reportes en PDF y Excel. |
-| SGCPuiweb | ASP.NET Core MVC con vistas Razor | Pantallas de los nueve perfiles; cada menú y botón pide el mismo permiso que exige la API. |
-| SGCPuimovil | Android en Kotlin con Room (SQLite) | Aplicación del repartidor: descarga sus entregas y registra la recepción con evidencia, aun sin conexión. |
-| Integración continua | GitHub Actions | Cada pull request de la API compila y corre el verificador contra MySQL y SQL Server. |
-
-**Figura 1**
-
-*Diagrama de componentes*
-
-![Diagrama de componentes](../../02_Ingenieria_de_Software/Tareas_finales/Informe_final_figuras/F02_componentes.png)
-
-**Figura 2**
-
-*Diagrama de despliegue*
-
-![Diagrama de despliegue](../../02_Ingenieria_de_Software/Tareas_finales/Informe_final_figuras/F03_despliegue.png)
-
-### 3.2 Casos de uso general
+### 3.1 Casos de uso general
 
 El diagrama tiene nueve actores y quince casos de uso, numerados de arriba hacia abajo. Superadministrador, Propietario y Administrador forman una jerarquía: cada nivel hereda los casos del inferior y suma los propios.
 
 \salto
 
-**Figura 3**
+**Figura 1**
 
 *Diagrama de casos de uso general del SGCP*
 
@@ -194,7 +164,7 @@ El diagrama tiene nueve actores y quince casos de uso, numerados de arriba hacia
 
 *Nota.* Los casos de uso y sus actores se detallan en la tabla siguiente.
 
-**Tabla 6**
+**Tabla 5**
 
 *Casos de uso, actores, requisitos y sección del sistema que los implementa*
 
@@ -216,81 +186,39 @@ El diagrama tiene nueve actores y quince casos de uso, numerados de arriba hacia
 | CU14 | Gestionar reportes | Administrador, Ventas, Finanzas, Comprador, Producción, Almacén, Responsable de entrega | RF15 | Reportes · Mis reportes · Constancia de entrega |
 | CU15 | Consultar auditoría | Propietario | RF13 | Auditoría |
 
-### 3.3 Flujo del proceso actual (AS-IS)
+### 3.2 Arquitectura
 
-El BPMN del proceso actual muestra cómo trabaja hoy la chanchería, sin sistema: todo es tarea manual y el registro es el cuaderno. Tiene ocho tramos, uno por figura; después de ellos, una tabla resume las actividades de cada responsable.
+El SGCP tiene una API central y dos clientes. Las reglas de negocio y los permisos están en la API; la web y la aplicación Android la consumen.
+
+**Tabla 6**
+
+*Componentes del sistema*
+
+| Componente | Tecnología | Responsabilidad |
+|---|---|---|
+| SGCPapi | ASP.NET Core 10, Entity Framework Core; MySQL y SQL Server | Modelo de datos, reglas de negocio, permisos por rol con JWT, auditoría y reportes en PDF y Excel. |
+| SGCPuiweb | ASP.NET Core MVC con vistas Razor | Pantallas de los nueve perfiles; cada menú y botón pide el mismo permiso que exige la API. |
+| SGCPuimovil | Android en Kotlin con Room (SQLite) | Aplicación del repartidor: descarga sus entregas y registra la recepción con evidencia, aun sin conexión. |
+
+**Figura 2**
+
+*Diagrama de componentes*
+
+![Diagrama de componentes](../../02_Ingenieria_de_Software/Tareas_finales/Informe_final_figuras/F02_componentes.png)
+
+**Figura 3**
+
+*Diagrama de despliegue*
+
+![Diagrama de despliegue](../../02_Ingenieria_de_Software/Tareas_finales/Informe_final_figuras/F03_despliegue.png)
+
+### 3.3 Flujo del proceso propuesto (TO-BE)
+
+El BPMN propuesto muestra el negocio de la chanchería con el SGCP: las tareas de usuario las hace una persona y las tareas de servicio las resuelve el sistema (validar, calcular, guardar y auditar). Indica también dónde actúa cada patrón de diseño (Builder, Strategy, Factory Method y Facade). Tiene siete tramos, del 00 al 06, uno por figura.
 
 \salto
 
 **Figura 4**
-
-*BPMN del proceso actual (AS-IS), tramo 01: cotización y aceptación*
-
-![BPMN del proceso actual (AS-IS), tramo 01: cotización y aceptación|ancho=5.97](../../02_Ingenieria_de_Software/Tareas_finales/Informe_final_figuras/F04_bpmn_actual_01.png)
-
-*Nota.* Cada tramo ocupa una hoja y algunos van girados. Los tramos más anchos se parten en dos mitades: la segunda continúa la primera y repite los nombres de los carriles.
-\nueva_hoja
-**Figura 5**
-
-*BPMN del proceso actual (AS-IS), tramo 02: seña, stock y fecha*
-
-![BPMN del proceso actual (AS-IS), tramo 02: seña, stock y fecha|ancho=3.71](../../02_Ingenieria_de_Software/Tareas_finales/Informe_final_figuras/F04_bpmn_actual_02.png)
-\nueva_hoja
-**Figura 6**
-
-*BPMN del proceso actual (AS-IS), tramo 03: preparación y control*
-
-![BPMN del proceso actual (AS-IS), tramo 03: preparación y control|ancho=5.86](../../02_Ingenieria_de_Software/Tareas_finales/Informe_final_figuras/F04_bpmn_actual_03.png)
-\nueva_hoja
-**Figura 7**
-
-*BPMN del proceso actual (AS-IS), tramo 04: recepción de stock e incidencias*
-
-![BPMN del proceso actual (AS-IS), tramo 04: recepción de stock e incidencias|ancho=3.39](../../02_Ingenieria_de_Software/Tareas_finales/Informe_final_figuras/F04_bpmn_actual_04.png)
-\nueva_hoja
-**Figura 8**
-
-*BPMN del proceso actual (AS-IS), tramo 05: liquidación y condición de pago*
-
-![BPMN del proceso actual (AS-IS), tramo 05: liquidación y condición de pago|ancho=6.35](../../02_Ingenieria_de_Software/Tareas_finales/Informe_final_figuras/F04_bpmn_actual_05.png)
-\nueva_hoja
-**Figura 9**
-
-*BPMN del proceso actual (AS-IS), tramo 06: comprobante y despacho*
-
-![BPMN del proceso actual (AS-IS), tramo 06: comprobante y despacho|ancho=5.67](../../02_Ingenieria_de_Software/Tareas_finales/Informe_final_figuras/F04_bpmn_actual_06.png)
-\nueva_hoja
-**Figura 10**
-
-*BPMN del proceso actual (AS-IS), tramo 07: entrega y recepción*
-
-![BPMN del proceso actual (AS-IS), tramo 07: entrega y recepción|ancho=6.5](../../02_Ingenieria_de_Software/Tareas_finales/Informe_final_figuras/F04_bpmn_actual_07.png)
-\nueva_hoja
-**Figura 11**
-
-*BPMN del proceso actual (AS-IS), tramo 08: saldo y cobranza*
-
-![BPMN del proceso actual (AS-IS), tramo 08: saldo y cobranza|ancho=6.5](../../02_Ingenieria_de_Software/Tareas_finales/Informe_final_figuras/F04_bpmn_actual_08.png)
-\nueva_hoja
-
-**Tabla 7**
-
-*Actividades del proceso actual por responsable*
-
-| Responsable | Actividades (todas manuales) |
-|---|---|
-| Ventas / cobranza | 1) Revisar costos y definir precios; 2) Ajustar costo o precio; 3) Anotar lista vigente; 4) Recibir solicitud y ofrecer precio / condiciones; 5) Anotar pedido aceptado y fecha; 6) Anotar rechazo; no crear pedido; 7) Ajustar y volver a cotizar; 8) Anotar seña a cuenta; 9) Proponer fecha viable al cliente; 10) Comunicar incidencia y acordar solución y efecto de seña; 11) Registrar sustitución / fecha y revisar reservas; 12) Cancelar; liberar reservas y resolver seña según acuerdo; 13) Calcular productos; añadir solo servicio acordado y prestado; 14) Recibir saldo al contado, considerando seña; 15) Autorizar crédito y vencimiento; resolver servicio por separado; 16) Anotar dinero recibido por concepto; actualizar saldo; 17) Mantener pendiente; esperar pago o acuerdo autorizado; 18) Emitir comprobante según práctica aplicable; 19) Anotar condición del comprobante; 20) Revisar cargos, seña y pagos aplicados; 21) Registrar pedido y saldo cerrados; 22) Conservar deuda y vencimiento; entrega cerrada; 23) Contactar cliente y anotar gestión; 24) Anotar abono y recalcular saldo; 25) Acordar próxima fecha de seguimiento |
-| Almacén | 1) Revisar stock apto del detalle; 2) Separar producto para el pedido; 3) Verificar todos los detalles, cantidades y aptitud; 4) Abastecer y recibir insumos; esperar disponibilidad; 5) Bloquear animal / lote; anotar motivo e incidencia; 6) Verificar producto, tipo de corte / derivado, lote, cantidad y aptitud; 7) Anotar entrada física y existencia; 8) Anotar retraso al vencer la fecha; informar faltante; 9) Retener lote rechazado y registrar incidencia |
-| Producción | 1) Revisar preparación o recepción necesaria; 2) Programar preparación y esperar turno acordado; 3) Identificar animal y registrar control sanitario humano; 4) Faenar / despostar; anotar cortes obtenidos y sus pesos; 5) Fabricar el derivado solicitado con insumos disponibles; 6) Identificar derivado obtenido, producto y lote; 7) Registrar fin real; entregar lotes a Almacén |
-| Responsable de entrega | 1) Preparar retiro y hoja de despacho; 2) Coordinar ruta, transporte y responsable; 3) Verificar conservación y cadena de frío; 4) Entregar; verificar peso y receptor; 5) Anotar observación y acordar corrección; 6) Anotar entrega y constancia de recepción |
-
-### 3.4 Flujo del proceso propuesto (TO-BE)
-
-El BPMN propuesto muestra el mismo negocio con el SGCP: las tareas de usuario las hace una persona y las tareas de servicio las resuelve el sistema (validar, calcular, guardar y auditar). Indica también dónde actúa cada patrón de diseño (Builder, Strategy, Factory Method y Facade). Tiene siete tramos, del 00 al 06, uno por figura.
-
-\salto
-
-**Figura 12**
 
 *BPMN del proceso propuesto (TO-BE) con el SGCP, tramo 00: acceso, usuarios y parámetros del negocio*
 
@@ -298,44 +226,44 @@ El BPMN propuesto muestra el mismo negocio con el SGCP: las tareas de usuario la
 
 *Nota.* Cada tramo ocupa una hoja y algunos van girados. Los tramos más anchos se parten en dos mitades: la segunda continúa la primera y repite los nombres de los carriles.
 \nueva_hoja
-**Figura 13**
+**Figura 5**
 
 *BPMN del proceso propuesto (TO-BE) con el SGCP, tramo 01: solicitud, cotización y pedido*
 
 ![BPMN del proceso propuesto (TO-BE) con el SGCP, tramo 01: solicitud, cotización y pedido|ancho=4.98](../../02_Ingenieria_de_Software/Tareas_finales/Informe_final_figuras/F05_bpmn_propuesto_02.png)
 \nueva_hoja
-**Figura 14**
+**Figura 6**
 
 *BPMN del proceso propuesto (TO-BE) con el SGCP, tramo 02: stock, sanidad y producción*
 
 ![BPMN del proceso propuesto (TO-BE) con el SGCP, tramo 02: stock, sanidad y producción|ancho=6.15](../../02_Ingenieria_de_Software/Tareas_finales/Informe_final_figuras/F05_bpmn_propuesto_03.png)
 \nueva_hoja
-**Figura 15**
+**Figura 7**
 
 *BPMN del proceso propuesto (TO-BE) con el SGCP, tramo 03: reserva, condición de pago y seña*
 
 ![BPMN del proceso propuesto (TO-BE) con el SGCP, tramo 03: reserva, condición de pago y seña|ancho=5.48](../../02_Ingenieria_de_Software/Tareas_finales/Informe_final_figuras/F05_bpmn_propuesto_04.png)
 \nueva_hoja
-**Figura 16**
+**Figura 8**
 
 *BPMN del proceso propuesto (TO-BE) con el SGCP, tramo 04: preparación, despacho y recepción*
 
 ![BPMN del proceso propuesto (TO-BE) con el SGCP, tramo 04: preparación, despacho y recepción|ancho=6.5](../../02_Ingenieria_de_Software/Tareas_finales/Informe_final_figuras/F05_bpmn_propuesto_05.png)
 \nueva_hoja
-**Figura 17**
+**Figura 9**
 
 *BPMN del proceso propuesto (TO-BE) con el SGCP, tramo 05: saldo, cobranza y seguimiento*
 
 ![BPMN del proceso propuesto (TO-BE) con el SGCP, tramo 05: saldo, cobranza y seguimiento|ancho=6.5](../../02_Ingenieria_de_Software/Tareas_finales/Informe_final_figuras/F05_bpmn_propuesto_06.png)
 \nueva_hoja
-**Figura 18**
+**Figura 10**
 
 *BPMN del proceso propuesto (TO-BE) con el SGCP, tramo 06: reportes y auditoría*
 
 ![BPMN del proceso propuesto (TO-BE) con el SGCP, tramo 06: reportes y auditoría|ancho=6.5](../../02_Ingenieria_de_Software/Tareas_finales/Informe_final_figuras/F05_bpmn_propuesto_07.png)
 \nueva_hoja
 
-**Tabla 8**
+**Tabla 7**
 
 *Actividades del proceso propuesto: lo que hace la persona y lo que hace el SGCP*
 
@@ -386,37 +314,31 @@ El BPMN propuesto muestra el mismo negocio con el SGCP: las tareas de usuario la
 | Repartidor | Registrar la recepción: receptor, peso, conformidad y fotos | App: guardar la captura en el teléfono si no hay señal y enviarla al volver |
 | Repartidor | — | validar clave única y versión; registrar la recepción una sola vez |
 
-### 3.5 Clases y modelo de datos
+### 3.4 Clases
 
-El diagrama de clases tiene las entidades del dominio con las mismas propiedades que la API. El modelo entidad-relación, en notación de Chen, está dividido en siete módulos (acceso, comercial, cobranza, producción, inventario y frío, entregas, pesaje) que van completos en digital.
+El diagrama de clases tiene las entidades del dominio con las mismas propiedades que la API.
 
 \salto
 
-**Figura 19**
+**Figura 11**
 
 *Diagrama de clases del SGCP*
 
 ![Diagrama de clases del SGCP](../../02_Ingenieria_de_Software/Tareas_finales/Informe_final_figuras/F06_clases.png)
 
-**Figura 20**
+\salto
 
-*Modelo entidad-relación: vista general*
-
-![Modelo entidad-relación: vista general](../../02_Ingenieria_de_Software/Tareas_finales/Informe_final_figuras/F07_der_general.png)
-
-*Nota.* Vista general de los siete módulos; cada módulo tiene su diagrama detallado en digital.
-
-### 3.6 Comportamiento: un caso completo
+### 3.5 Comportamiento: un caso completo
 
 Del modelo de comportamiento se incluye la secuencia de CU09 Gestionar pedidos y la máquina de estados comercial del pedido. Los diagramas de los otros catorce casos están en Diagramas_SGCP_Completo.pdf.
 
-**Figura 21**
+**Figura 12**
 
 *Diagrama de secuencia de CU09 Gestionar pedidos*
 
-![Diagrama de secuencia de CU09 Gestionar pedidos](../../02_Ingenieria_de_Software/Tareas_finales/Informe_final_figuras/F08_secuencia_cu09.png)
+![Diagrama de secuencia de CU09 Gestionar pedidos|ancho=4.87](../../02_Ingenieria_de_Software/Tareas_finales/Informe_final_figuras/F08_secuencia_cu09.png)
 
-**Figura 22**
+**Figura 13**
 
 *Estados comerciales del pedido*
 
@@ -424,9 +346,9 @@ Del modelo de comportamiento se incluye la secuencia de CU09 Gestionar pedidos y
 
 ## 4. Patrones de diseño implementados (Entregable 3)
 
-El sistema implementa siete patrones. Todos están en el código de `main` y tienen comprobaciones automáticas.
+El sistema implementa siete patrones. Para cada uno se indica el problema que resuelve, el archivo donde está y un fragmento de su código.
 
-**Tabla 9**
+**Tabla 8**
 
 *Patrones de diseño y el problema que resuelve cada uno*
 
@@ -444,7 +366,7 @@ El sistema implementa siete patrones. Todos están en el código de `main` y tie
 
 **Problema.** Armar el pedido paso a paso desde la cotización aceptada, conservando el precio y el costo acordados para calcular el margen. **Solución.** `Construir()` no deja crear un pedido incompleto (sin cliente, cotización, fecha futura o detalles) y calcula el costo y el margen estimados con los valores congelados al confirmar.
 
-**Figura 23**
+**Figura 14**
 
 *Estructura del patrón Builder aplicada al SGCP*
 
@@ -476,7 +398,7 @@ El sistema implementa siete patrones. Todos están en el código de `main` y tie
 
 **Problema.** Crear el resultado de una orden de producción según sea faeneo (cortes frescos) o fabricación de un derivado, sin un if por tipo. **Solución.** Cada fábrica concreta valida que el producto sea de su familia; el selector elige la fábrica por el tipo de orden.
 
-**Figura 24**
+**Figura 15**
 
 *Estructura del patrón Factory Method aplicada al SGCP*
 
@@ -514,7 +436,7 @@ public class SelectorFabrica(IEnumerable<FabricaResultado> fabricas)
 
 **Problema.** Autorizar el despacho según la condición comercial: contado pagado o crédito vigente con importe suficiente. **Solución.** Agregar una condición nueva es agregar una clase; el despacho no cambia.
 
-**Figura 25**
+**Figura 16**
 
 *Estructura del patrón Strategy aplicada al SGCP*
 
@@ -559,7 +481,7 @@ public class SelectorCondicion(IEnumerable<IEstrategiaCondicion> estrategias)
 
 **Problema.** Guardar cada recepción capturada sin conexión como una orden que se reintenta con la misma clave, sin duplicarse. **Solución.** La orden lleva todo lo necesario para ejecutarse después; la cola la reintenta hasta que el servidor responda.
 
-**Figura 26**
+**Figura 17**
 
 *Estructura del patrón Command aplicada al SGCP*
 
@@ -590,7 +512,7 @@ class ComandoRecepcion(
 
 **Problema.** Controlar los estados de envío de cada captura (pendiente, enviando, confirmada, en conflicto, descartada) sin transiciones inválidas. **Solución.** Cada estado decide qué eventos acepta; un evento no permitido lanza `TransicionInvalida`.
 
-**Figura 27**
+**Figura 18**
 
 *Estructura del patrón State aplicada al SGCP*
 
@@ -636,7 +558,7 @@ object Enviando : EstadoEnvio {
 
 **Problema.** Hablar con un proveedor de facturación en línea sin acoplarse a él; mientras no haya proveedor, el adaptador «no configurado» registra la operación sin comprobante. **Solución.** Cuando se elija un proveedor del SIN, se agrega otro adaptador con la misma interfaz y el resto del sistema no cambia.
 
-**Figura 28**
+**Figura 19**
 
 *Estructura del patrón Adapter aplicada al SGCP*
 
@@ -664,7 +586,7 @@ public sealed class ProveedorFiscalNoConfiguradoAdapter : IProveedorFiscal
 
 **Problema.** Una sola entrada para los reportes, que cruzan clientes, pedidos, pagos, producción y entregas, y respetan el alcance de cada perfil. **Solución.** La matriz dice qué reportes ve cada perfil; el comprador siempre queda limitado a su propio cliente.
 
-**Figura 29**
+**Figura 20**
 
 *Estructura del patrón Facade aplicada al SGCP*
 
@@ -695,7 +617,7 @@ public class ReportesFacade(SgcpContext db, ActorActual actor)
 
 ### 5.1 Tecnologías y herramientas
 
-**Tabla 10**
+**Tabla 9**
 
 *Tecnologías usadas y para qué*
 
@@ -708,14 +630,13 @@ public class ReportesFacade(SgcpContext db, ActorActual actor)
 | PDFsharp y Excel (OpenXML) | Reportes, constancias de entrega y exportaciones |
 | Kotlin, Room y Android Studio | Aplicación del repartidor con captura sin conexión |
 | Git y GitHub | Cuatro repositorios, ramas por tarea, pull requests con merge commit |
-| GitHub Actions | Integración continua de la API contra MySQL y SQL Server |
 | StarUML, Balsamiq y Excel | Diagramas, prototipos y gestión de sprints |
 
 ### 5.2 Validaciones
 
 Toda regla se valida en la API, no solo en la pantalla. Cada rechazo responde con un código estable y un mensaje que dice qué registro y qué hacer; la web lo muestra junto al campo. Algunos ejemplos:
 
-**Tabla 11**
+**Tabla 10**
 
 *Ejemplos de validaciones de negocio*
 
@@ -730,57 +651,13 @@ Toda regla se valida en la API, no solo en la pantalla. Cada rechazo responde co
 | La recepción sin conexión no se registra dos veces | Clave única y versión base de la captura |
 | Un registro con historial no se borra: va a la papelera | `REGISTRO_ELIMINADO` al usarlo de nuevo |
 
-### 5.3 Verificación automática
-
-El proyecto tiene un verificador propio que levanta la API sobre una base real y recorre los casos de uso. El 14 de diciembre de 2026, sobre `main`, la API pasó **418 comprobaciones sin ningún fallo** (acceso, perfiles, cotizaciones, sprints 2 a 4, eliminación y papelera, y clientes REST) y la web **46 comprobaciones** de compatibilidad con la API. La aplicación Android tiene pruebas unitarias de la cola de recepciones y de las transiciones de estado.
-
-### 5.4 El sistema funcionando
-
-Las capturas siguientes son de la web real, levantada con la base de prueba del verificador y datos de ejemplo.
-
-\salto
-
-**Figura 30**
-
-*Resumen del administrador*
-
-![Resumen del administrador|ancho=4.9](../../02_Ingenieria_de_Software/Tareas_finales/Informe_final_figuras/C1_resumen.png)
-
-**Figura 31**
-
-*Cotizaciones con su estado*
-
-![Cotizaciones con su estado|ancho=4.9](../../02_Ingenieria_de_Software/Tareas_finales/Informe_final_figuras/C2_cotizaciones.png)
-
-\salto
-
-**Figura 32**
-
-*Pedido con margen estimado y aviso de emisión fiscal no habilitada*
-
-![Pedido con margen estimado y aviso de emisión fiscal no habilitada|ancho=4.9](../../02_Ingenieria_de_Software/Tareas_finales/Informe_final_figuras/C3_pedido.png)
-
-**Figura 33**
-
-*Saldo del cliente: cargos menos pagos aplicados*
-
-![Saldo del cliente: cargos menos pagos aplicados|ancho=4.9](../../02_Ingenieria_de_Software/Tareas_finales/Informe_final_figuras/C4_cobranza.png)
-
-\salto
-
-**Figura 34**
-
-*Auditoría de las operaciones*
-
-![Auditoría de las operaciones|ancho=4.9](../../02_Ingenieria_de_Software/Tareas_finales/Informe_final_figuras/C5_auditoria.png)
-
 ## 6. Planilla de gestión de sprints (Entregable 4)
 
-El proyecto se gestionó con Scrum y prácticas técnicas de XP (integración continua, pruebas automáticas y revisión por pull request), según el trabajo «Elección de la mejor metodología ágil». La planilla `Gestion_Sprints_SGCP.xlsx` tiene ocho hojas. Sus cifras son fórmulas sobre los datos de GitHub y git al 14 de diciembre de 2026. Las listas completas de pull requests y commits están en el archivo Excel.
+El proyecto se gestionó con Scrum y revisión del código por pull request, según el trabajo «Elección de la mejor metodología ágil». La planilla `Gestion_Sprints_SGCP.xlsx` tiene ocho hojas. Sus cifras son fórmulas sobre los datos de GitHub y git al 14 de diciembre de 2026. Las listas completas de pull requests y commits están en el archivo Excel.
 
 ### 6.1 Resumen de los sprints
 
-**Tabla 12**
+**Tabla 11**
 
 *Sprints del proyecto con su resultado*
 
@@ -790,14 +667,14 @@ El proyecto se gestionó con Scrum y prácticas técnicas de XP (integración co
 | 2 | Saber qué cortes hay y si están aptos antes de comprometerlos | 07/11/2026 | 17/11/2026 | 4 | 5 | 25 % | Terminado |
 | 3 | Conocer el saldo de cada cliente y entregar con evidencia aun sin conexión | 11/11/2026 | 17/11/2026 | 4 | 5 | 50 % | Terminado |
 | 4 | Que el dueño vea márgenes y cobranza, y el comprador sus pedidos | 11/11/2026 | 23/11/2026 | 26 | 39 | 35 % | Terminado |
-| 5 | Cerrar lo observado en la revisión y dejar los accesos por rol definitivos | 23/11/2026 | 14/12/2026 | 57 | 238 | 18 % | Terminado |
-| Total |  | 05/11/2026 | 14/12/2026 | 94 | 307 | 24 % |  |
+| 5 | Cerrar lo observado en la revisión y dejar los accesos por rol definitivos | 23/11/2026 | 14/12/2026 | 67 | 408 | 28 % | Terminado |
+| Total |  | 05/11/2026 | 14/12/2026 | 104 | 477 | 31 % |  |
 
 *Nota.* PR: pull requests fusionados. Revisión cruzada: PR fusionados por un integrante distinto de su autor.
 
 ### 6.2 Planificación: Product Backlog repartido en sprints
 
-**Tabla 13**
+**Tabla 12**
 
 *Planificación de los sprints*
 
@@ -821,7 +698,7 @@ El proyecto se gestionó con Scrum y prácticas técnicas de XP (integración co
 
 Es la hoja «Requerimientos» del formato de proyecto de la materia, con el parámetro de aceptación y la prioridad de cada requerimiento en su sprint.
 
-**Tabla 14**
+**Tabla 13**
 
 *Sprint Backlog: requerimientos por sprint*
 
@@ -854,7 +731,7 @@ Es la hoja «Requerimientos» del formato de proyecto de la materia, con el par�
 
 ### 6.4 Distribución del trabajo
 
-**Tabla 15**
+**Tabla 14**
 
 *Tarea de cada integrante en cada sprint*
 
@@ -876,38 +753,38 @@ Es la hoja «Requerimientos» del formato de proyecto de la materia, con el par�
 | S4-P2 | Angel Sebastian Eguez Mur | Developer | Pantallas de reportes, portal del comprador y constancia | 5 | 4 | Terminado |
 | S4-P3 | Sofia Cuellar Roca | Product Owner | Matriz de reportes por perfil y decisión sobre RF-11 | 6 | 5 | Terminado |
 | S4-P4 | Victor Manuel Manrique Arancivia | Scrum Master | Roles jerárquicos, Swagger, pruebas HTTP, interfaz visual y paquete de entrega | 10 | 6 | Terminado |
-| S5-P1 | Dario Haziel Tambo Parra | Developer | Correcciones de la revisión del Sprint 2, accesos por rol y casos de uso numerados | 190 | 46 | Terminado |
-| S5-P2 | Angel Sebastian Eguez Mur | Developer | Frío por lote o entrega, rechazo y recepción de lotes, anulación de cargos, interfaz de la app | 43 | 6 | Terminado |
+| S5-P1 | Dario Haziel Tambo Parra | Developer | Correcciones de la revisión del Sprint 2, accesos por rol y casos de uso numerados | 193 | 47 | Terminado |
+| S5-P2 | Angel Sebastian Eguez Mur | Developer | Frío por lote o entrega, rechazo y recepción de lotes, anulación de cargos, interfaz de la app | 107 | 13 | Terminado |
 | S5-P3 | Sofia Cuellar Roca | Product Owner | Consulta al docente y validación de lo pendiente | 0 | 0 | Terminado |
-| S5-P4 | Victor Manuel Manrique Arancivia | Scrum Master | Permisos de Finanzas, seguimiento de cobros, respaldo de MySQL y reportes PDF | 5 | 5 | Terminado |
+| S5-P4 | Victor Manuel Manrique Arancivia | Scrum Master | Permisos de Finanzas, seguimiento de cobros, respaldo de MySQL y reportes PDF | 108 | 7 | Terminado |
 
 ### 6.5 Control del avance
 
-**Tabla 16**
+**Tabla 15**
 
 *Commits por integrante y sprint*
 
 | Integrante | Sprint 1 | Sprint 2 | Sprint 3 | Sprint 4 | Sprint 5 | Total |
 |---|---|---|---|---|---|---|
-| Dario Haziel Tambo Parra | 17 | 2 | 0 | 18 | 190 | 227 |
-| Angel Sebastian Eguez Mur | 1 | 1 | 3 | 5 | 43 | 53 |
+| Dario Haziel Tambo Parra | 17 | 2 | 0 | 18 | 193 | 230 |
+| Angel Sebastian Eguez Mur | 1 | 1 | 3 | 5 | 107 | 117 |
 | Sofia Cuellar Roca | 2 | 1 | 1 | 6 | 0 | 10 |
-| Victor Manuel Manrique Arancivia | 0 | 1 | 1 | 10 | 5 | 17 |
-| Total | 20 | 5 | 5 | 39 | 238 | 307 |
+| Victor Manuel Manrique Arancivia | 0 | 1 | 1 | 10 | 108 | 120 |
+| Total | 20 | 5 | 5 | 39 | 408 | 477 |
 
-**Tabla 17**
+**Tabla 16**
 
 *Pull requests fusionados por integrante y sprint*
 
 | Integrante | Sprint 1 | Sprint 2 | Sprint 3 | Sprint 4 | Sprint 5 | Total |
 |---|---|---|---|---|---|---|
-| Dario Haziel Tambo Parra | 0 | 1 | 0 | 11 | 46 | 58 |
-| Angel Sebastian Eguez Mur | 1 | 1 | 2 | 4 | 6 | 14 |
+| Dario Haziel Tambo Parra | 0 | 1 | 0 | 11 | 47 | 59 |
+| Angel Sebastian Eguez Mur | 1 | 1 | 2 | 4 | 13 | 21 |
 | Sofia Cuellar Roca | 2 | 1 | 1 | 5 | 0 | 9 |
-| Victor Manuel Manrique Arancivia | 0 | 1 | 1 | 6 | 5 | 13 |
-| Total | 3 | 4 | 4 | 26 | 57 | 94 |
+| Victor Manuel Manrique Arancivia | 0 | 1 | 1 | 6 | 7 | 15 |
+| Total | 3 | 4 | 4 | 26 | 67 | 104 |
 
-**Figura 35**
+**Figura 21**
 
 *Avance acumulado de commits y pull requests por día*
 
@@ -915,7 +792,7 @@ Es la hoja «Requerimientos» del formato de proyecto de la materia, con el par�
 
 *Nota.* Elaborado con la hoja «5 Control» de la planilla.
 
-**Tabla 18**
+**Tabla 17**
 
 *Incidencias detectadas y acciones correctivas*
 
@@ -934,7 +811,7 @@ Es la hoja «Requerimientos» del formato de proyecto de la materia, con el par�
 
 La tabla sigue cada requerimiento funcional desde la especificación hasta el caso de uso, el sprint en que se construyó, la sección del sistema que lo implementa y cómo se verifica. La justificación de los requerimientos fuera de alcance está en la Tabla 4.
 
-**Tabla 19**
+**Tabla 18**
 
 *Del requerimiento al software*
 
@@ -964,7 +841,7 @@ La tabla sigue cada requerimiento funcional desde la especificación hasta el ca
 
 ## 8. Organización y gestión del equipo
 
-**Tabla 20**
+**Tabla 19**
 
 *Equipo Scrum según la planificación*
 
@@ -975,9 +852,9 @@ La tabla sigue cada requerimiento funcional desde la especificación hasta el ca
 | P3 | Sofia Cuellar Roca | Product Owner | Backlog, criterios de aceptación, guiones y validación |
 | P4 | Victor Manuel Manrique Arancivia | Scrum Master | Planificación, diagramas, pruebas, versión y entrega |
 
-La planificación repartió el trabajo en cuatro partes fijas por sprint. La ejecución real, medida en la planilla, fue distinta: de 307 commits, 227 son de Dario Haziel Tambo Parra, 53 de Angel Sebastian Eguez Mur, 17 de Victor Manuel Manrique Arancivia y 10 de Sofia Cuellar Roca. En el Sprint 5, de corrección, la carga se concentró todavía más. Los commits no miden todo el trabajo (la validación, las reuniones con el cliente y la revisión no dejan commits), pero muestran que el reparto planificado no se sostuvo.
+La planificación repartió el trabajo en cuatro partes fijas por sprint. La ejecución real, medida en la planilla, fue distinta: de 477 commits, 230 son de Dario Haziel Tambo Parra, 117 de Angel Sebastian Eguez Mur, 120 de Victor Manuel Manrique Arancivia y 10 de Sofia Cuellar Roca. En el Sprint 5, de corrección, la carga se concentró todavía más. Los commits no miden todo el trabajo (la validación, las reuniones con el cliente y la revisión no dejan commits), pero muestran que el reparto planificado no se sostuvo.
 
-La regla del equipo dice que el autor no fusiona su propio pull request. Solo 23 de 94 pull requests (24 %) los fusionó otro integrante. En la planilla figura como lección aprendida.
+La regla del equipo dice que el autor no fusiona su propio pull request. Solo 32 de 104 pull requests (31 %) los fusionó otro integrante. En la planilla figura como lección aprendida.
 
 **Lo que aprendimos.** Planificar con partes fijas funciona si cada parte avanza al mismo ritmo; cuando una se atrasa, las demás quedan bloqueadas. La API bloqueaba al resto, y por eso convenía que más de un integrante conociera su código. La revisión cruzada tiene que estar en la Definición de Terminado y controlarse en cada pull request, no al final del sprint.
 
@@ -985,7 +862,7 @@ La regla del equipo dice que el autor no fusiona su propio pull request. Solo 23
 
 1. Los cuatro entregables son vistas del mismo sistema: la especificación dice qué hacer, el diseño cómo se organiza, los patrones resuelven problemas concretos del código y la planilla muestra cómo se gestionó. Cada requerimiento funcional se puede seguir hasta un caso de uso, un sprint y una sección del sistema (Tabla de la sección 7).
 2. El sistema ataca la causa del problema: el pedido nace de una cotización aceptada, el precio queda ligado al costo del día, el margen se calcula al confirmar y el saldo de cada cliente es cargos menos pagos aplicados, siempre a la vista.
-3. La calidad se sostiene con verificación automática: 418 comprobaciones de la API y 46 de la web, sin fallos, más la integración continua contra dos motores de base de datos.
+3. Las reglas se validan en la API y no solo en la pantalla: cada rechazo devuelve un código y un mensaje que dicen qué registro corregir, y la web y la aplicación muestran ese mismo mensaje (sección 5.2).
 4. Como trabajo futuro quedan los requerimientos fuera de alcance (RF-09, RF-16 y RF-21) y la conexión con un proveedor de facturación en línea, que se integra por el Adapter sin cambiar el resto del sistema.
 
 ## Referencias
@@ -1006,7 +883,7 @@ Tambo Parra, D. H., Eguez Mur, A. S., Cuellar Roca, S., & Manrique Arancivia, V.
 
 ## Anexo A. Documentos entregados en digital
 
-**Tabla 21**
+**Tabla 20**
 
 *Archivos completos de los entregables*
 
