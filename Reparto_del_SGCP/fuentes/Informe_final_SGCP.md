@@ -16,32 +16,31 @@ Informe final del proyecto
 @@INDICE|1|3. Diseño del sistema (Entregable 2)|10
 @@INDICE|2|3.1 Casos de uso general|10
 @@INDICE|2|3.2 Arquitectura|12
-@@INDICE|2|3.3 Flujo del proceso propuesto (TO-BE)|14
-@@INDICE|2|3.4 Clases|23
-@@INDICE|2|3.5 Comportamiento: un caso completo|25
-@@INDICE|1|4. Patrones de diseño implementados (Entregable 3)|27
-@@INDICE|2|4.1 Builder|27
-@@INDICE|2|4.2 Factory Method|29
-@@INDICE|2|4.3 Strategy|30
-@@INDICE|2|4.4 Command|31
-@@INDICE|2|4.5 State|32
-@@INDICE|2|4.6 Adapter|34
-@@INDICE|2|4.7 Facade|35
-@@INDICE|1|5. Implementación de la solución|37
-@@INDICE|2|5.1 Tecnologías y herramientas|37
-@@INDICE|2|5.2 Validaciones|37
-@@INDICE|1|6. Planilla de gestión de sprints (Entregable 4)|39
-@@INDICE|2|6.1 Resumen de los sprints|39
-@@INDICE|2|6.2 Planificación: Product Backlog repartido en sprints|39
-@@INDICE|2|6.3 Sprint Backlog del formato de la materia|40
-@@INDICE|2|6.4 Distribución del trabajo|42
-@@INDICE|2|6.5 Control del avance|43
-@@INDICE|1|7. Coherencia entre el diseño y el software|45
-@@INDICE|1|8. Organización y gestión del equipo|47
-@@INDICE|1|9. Conclusiones|50
-@@INDICE|1|Referencias|51
-@@INDICE|1|Anexo A. Documentos entregados en digital|52
-@@INDICE|1|Anexo B. Diagramas del sistema|53
+@@INDICE|2|3.3 Flujo del proceso propuesto (TO-BE)|13
+@@INDICE|2|3.4 Clases|16
+@@INDICE|2|3.5 Comportamiento: un caso completo|18
+@@INDICE|1|4. Patrones de diseño implementados (Entregable 3)|21
+@@INDICE|2|4.1 Builder|21
+@@INDICE|2|4.2 Factory Method|23
+@@INDICE|2|4.3 Strategy|24
+@@INDICE|2|4.4 Command|25
+@@INDICE|2|4.5 State|26
+@@INDICE|2|4.6 Adapter|28
+@@INDICE|2|4.7 Facade|29
+@@INDICE|1|5. Implementación de la solución|31
+@@INDICE|2|5.1 Tecnologías y herramientas|31
+@@INDICE|2|5.2 Validaciones|31
+@@INDICE|1|6. Planilla de gestión de sprints (Entregable 4)|33
+@@INDICE|2|6.1 Resumen de los sprints|33
+@@INDICE|2|6.2 Planificación: Product Backlog repartido en sprints|33
+@@INDICE|2|6.3 Sprint Backlog del formato de la materia|34
+@@INDICE|2|6.4 Distribución del trabajo|36
+@@INDICE|2|6.5 Control del avance|37
+@@INDICE|1|7. Coherencia entre el diseño y el software|39
+@@INDICE|1|8. Organización y gestión del equipo|41
+@@INDICE|1|9. Conclusiones|44
+@@INDICE|1|Referencias|45
+@@INDICE|1|Anexo B. Diagramas del sistema|46
 
 ## 1. Introducción
 
@@ -61,7 +60,7 @@ El objetivo es que registrar un pedido en el SGCP tome menos tiempo que anotarlo
 
 ### 1.3 Contenido del informe
 
-La sección 2 resume la especificación de requerimientos (entregable 1); la 3, el diseño (entregable 2); la 4, los patrones de diseño (entregable 3); la 5, la implementación; la 6, la planilla de sprints (entregable 4); la 7, la relación entre el diseño y el software; y la 8, cómo se organizó el equipo. Los documentos completos se entregan en formato digital y se listan en el Anexo A; el Anexo B reúne todos los diagramas del sistema, uno por hoja.
+La sección 2 resume la especificación de requerimientos (entregable 1); la 3, el diseño (entregable 2); la 4, los patrones de diseño (entregable 3); la 5, la implementación; la 6, la planilla de sprints (entregable 4); la 7, la relación entre el diseño y el software; y la 8, cómo se organizó el equipo. El Anexo B reúne, uno por hoja, los diagramas que no van en la sección 3.
 
 ## 2. Especificación de requerimientos (Entregable 1)
 
@@ -153,19 +152,19 @@ La priorización usa MoSCoW (Clegg y Barker, 1994; Agile Business Consortium, 20
 
 ## 3. Diseño del sistema (Entregable 2)
 
-El modelo de diseño está hecho en StarUML: casos de uso, clases, quince casos con secuencia, actividad, colaboración y objetos, dieciocho máquinas de estados, componentes, despliegue, BPMN y el modelo entidad-relación. El juego completo (84 páginas) está en el archivo Diagramas_SGCP_Completo.pdf. Esta sección incluye los diagramas principales: casos de uso, arquitectura, el proceso propuesto, clases y un caso de uso completo. Todos los diagramas, uno por hoja, están en el Anexo B.
+El modelo de diseño está hecho en StarUML: casos de uso, clases, quince casos con secuencia, actividad, colaboración y objetos, dieciocho máquinas de estados, componentes, despliegue y BPMN. Esta sección incluye, cada uno en su hoja, los diagramas principales: casos de uso, el proceso propuesto en BPMN vertical, clases y un caso de uso completo (secuencia y estados del pedido). Los demás diagramas, también uno por hoja, están en el Anexo B.
 
 ### 3.1 Casos de uso general
 
 El diagrama tiene nueve actores y quince casos de uso, numerados de arriba hacia abajo. Superadministrador, Propietario y Administrador forman una jerarquía: cada nivel hereda los casos del inferior y suma los propios.
 
-\salto
+\nueva_hoja
 
 **Figura 1**
 
 *Diagrama de casos de uso general del SGCP*
 
-![Diagrama de casos de uso general del SGCP](../../02_Ingenieria_de_Software/Tareas_finales/Informe_final_figuras/F01_casos_de_uso.png)
+![Diagrama de casos de uso general del SGCP|ancho=6.5](../../02_Ingenieria_de_Software/Tareas_finales/Informe_final_figuras/anexo/B_01.png)
 
 *Nota.* Los casos de uso y sus actores se detallan en la tabla siguiente.
 
@@ -205,67 +204,20 @@ El SGCP tiene una API central y dos clientes. Las reglas de negocio y los permis
 | SGCPuiweb | ASP.NET Core MVC con vistas Razor | Pantallas de los nueve perfiles; cada menú y botón pide el mismo permiso que exige la API. |
 | SGCPuimovil | Android en Kotlin con Room (SQLite) | Aplicación del repartidor: descarga sus entregas y registra la recepción con evidencia, aun sin conexión. |
 
-**Figura 2**
-
-*Diagrama de componentes*
-
-![Diagrama de componentes](../../02_Ingenieria_de_Software/Tareas_finales/Informe_final_figuras/F02_componentes.png)
-
-**Figura 3**
-
-*Diagrama de despliegue*
-
-![Diagrama de despliegue](../../02_Ingenieria_de_Software/Tareas_finales/Informe_final_figuras/F03_despliegue.png)
+Los diagramas de componentes y de despliegue están en el Anexo B.
 
 ### 3.3 Flujo del proceso propuesto (TO-BE)
 
-El BPMN propuesto muestra el negocio de la chanchería con el SGCP: las tareas de usuario las hace una persona y las tareas de servicio las resuelve el sistema (validar, calcular, guardar y auditar). Indica también dónde actúa cada patrón de diseño (Builder, Strategy, Factory Method y Facade). Tiene siete tramos, del 00 al 06, uno por figura.
+El BPMN propuesto muestra el negocio de la chanchería con el SGCP: las tareas de usuario las hace una persona y las tareas de servicio las resuelve el sistema (validar, calcular, guardar y auditar). Indica también dónde actúa cada patrón de diseño (Builder, Strategy, Factory Method y Facade). Va en su versión vertical; la horizontal está en el Anexo B.
 
-\salto
-
-**Figura 4**
-
-*BPMN del proceso propuesto (TO-BE) con el SGCP, tramo 00: acceso, usuarios y parámetros del negocio*
-
-![BPMN del proceso propuesto (TO-BE) con el SGCP, tramo 00: acceso, usuarios y parámetros del negocio|ancho=6.5](../../02_Ingenieria_de_Software/Tareas_finales/Informe_final_figuras/F05_bpmn_propuesto_01.png)
-
-*Nota.* Cada tramo ocupa una hoja y algunos van girados. Los tramos más anchos se parten en dos mitades: la segunda continúa la primera y repite los nombres de los carriles.
 \nueva_hoja
-**Figura 5**
 
-*BPMN del proceso propuesto (TO-BE) con el SGCP, tramo 01: solicitud, cotización y pedido*
+**Figura 2**
 
-![BPMN del proceso propuesto (TO-BE) con el SGCP, tramo 01: solicitud, cotización y pedido|ancho=4.98](../../02_Ingenieria_de_Software/Tareas_finales/Informe_final_figuras/F05_bpmn_propuesto_02.png)
-\nueva_hoja
-**Figura 6**
+*BPMN del proceso propuesto (TO-BE) con el SGCP, versión vertical*
 
-*BPMN del proceso propuesto (TO-BE) con el SGCP, tramo 02: stock, sanidad y producción*
+![BPMN del proceso propuesto (TO-BE) con el SGCP, versión vertical|ancho=2.06](../../02_Ingenieria_de_Software/Tareas_finales/Informe_final_figuras/anexo/B_07.png)
 
-![BPMN del proceso propuesto (TO-BE) con el SGCP, tramo 02: stock, sanidad y producción|ancho=6.15](../../02_Ingenieria_de_Software/Tareas_finales/Informe_final_figuras/F05_bpmn_propuesto_03.png)
-\nueva_hoja
-**Figura 7**
-
-*BPMN del proceso propuesto (TO-BE) con el SGCP, tramo 03: reserva, condición de pago y seña*
-
-![BPMN del proceso propuesto (TO-BE) con el SGCP, tramo 03: reserva, condición de pago y seña|ancho=5.48](../../02_Ingenieria_de_Software/Tareas_finales/Informe_final_figuras/F05_bpmn_propuesto_04.png)
-\nueva_hoja
-**Figura 8**
-
-*BPMN del proceso propuesto (TO-BE) con el SGCP, tramo 04: preparación, despacho y recepción*
-
-![BPMN del proceso propuesto (TO-BE) con el SGCP, tramo 04: preparación, despacho y recepción|ancho=6.5](../../02_Ingenieria_de_Software/Tareas_finales/Informe_final_figuras/F05_bpmn_propuesto_05.png)
-\nueva_hoja
-**Figura 9**
-
-*BPMN del proceso propuesto (TO-BE) con el SGCP, tramo 05: saldo, cobranza y seguimiento*
-
-![BPMN del proceso propuesto (TO-BE) con el SGCP, tramo 05: saldo, cobranza y seguimiento|ancho=6.5](../../02_Ingenieria_de_Software/Tareas_finales/Informe_final_figuras/F05_bpmn_propuesto_06.png)
-\nueva_hoja
-**Figura 10**
-
-*BPMN del proceso propuesto (TO-BE) con el SGCP, tramo 06: reportes y auditoría*
-
-![BPMN del proceso propuesto (TO-BE) con el SGCP, tramo 06: reportes y auditoría|ancho=6.5](../../02_Ingenieria_de_Software/Tareas_finales/Informe_final_figuras/F05_bpmn_propuesto_07.png)
 \nueva_hoja
 
 **Tabla 7**
@@ -323,31 +275,35 @@ El BPMN propuesto muestra el negocio de la chanchería con el SGCP: las tareas d
 
 El diagrama de clases tiene las entidades del dominio con las mismas propiedades que la API.
 
-\salto
+\nueva_hoja
 
-**Figura 11**
+**Figura 3**
 
 *Diagrama de clases del SGCP*
 
-![Diagrama de clases del SGCP](../../02_Ingenieria_de_Software/Tareas_finales/Informe_final_figuras/F06_clases.png)
+![Diagrama de clases del SGCP|ancho=6.21](../../02_Ingenieria_de_Software/Tareas_finales/Informe_final_figuras/anexo/B_08.png)
 
-\salto
+\nueva_hoja
 
 ### 3.5 Comportamiento: un caso completo
 
-Del modelo de comportamiento se incluye la secuencia de CU09 Gestionar pedidos y la máquina de estados comercial del pedido. Los diagramas de los otros catorce casos están en Diagramas_SGCP_Completo.pdf.
+Del modelo de comportamiento se incluye la secuencia de CU09 Gestionar pedidos y la máquina de estados comercial del pedido. Los diagramas de los otros catorce casos están en el Anexo B.
 
-**Figura 12**
+\nueva_hoja
+
+**Figura 4**
 
 *Diagrama de secuencia de CU09 Gestionar pedidos*
 
-![Diagrama de secuencia de CU09 Gestionar pedidos|ancho=4.87](../../02_Ingenieria_de_Software/Tareas_finales/Informe_final_figuras/F08_secuencia_cu09.png)
+![Diagrama de secuencia de CU09 Gestionar pedidos|ancho=5.82](../../02_Ingenieria_de_Software/Tareas_finales/Informe_final_figuras/anexo/B_32.png)
 
-**Figura 13**
+\nueva_hoja
+
+**Figura 5**
 
 *Estados comerciales del pedido*
 
-![Estados comerciales del pedido](../../02_Ingenieria_de_Software/Tareas_finales/Informe_final_figuras/F09_estados_pedido.png)
+![Estados comerciales del pedido|ancho=1.0](../../02_Ingenieria_de_Software/Tareas_finales/Informe_final_figuras/anexo/B_70.png)
 
 ## 4. Patrones de diseño implementados (Entregable 3)
 
@@ -371,7 +327,7 @@ El sistema implementa siete patrones. Para cada uno se indica el problema que re
 
 **Problema.** Armar el pedido paso a paso desde la cotización aceptada, conservando el precio y el costo acordados para calcular el margen. **Solución.** `Construir()` no deja crear un pedido incompleto (sin cliente, cotización, fecha futura o detalles) y calcula el costo y el margen estimados con los valores congelados al confirmar.
 
-**Figura 14**
+**Figura 6**
 
 *Estructura del patrón Builder aplicada al SGCP*
 
@@ -403,7 +359,7 @@ El sistema implementa siete patrones. Para cada uno se indica el problema que re
 
 **Problema.** Crear el resultado de una orden de producción según sea faeneo (cortes frescos) o fabricación de un derivado, sin un if por tipo. **Solución.** Cada fábrica concreta valida que el producto sea de su familia; el selector elige la fábrica por el tipo de orden.
 
-**Figura 15**
+**Figura 7**
 
 *Estructura del patrón Factory Method aplicada al SGCP*
 
@@ -441,7 +397,7 @@ public class SelectorFabrica(IEnumerable<FabricaResultado> fabricas)
 
 **Problema.** Autorizar el despacho según la condición comercial: contado pagado o crédito vigente con importe suficiente. **Solución.** Agregar una condición nueva es agregar una clase; el despacho no cambia.
 
-**Figura 16**
+**Figura 8**
 
 *Estructura del patrón Strategy aplicada al SGCP*
 
@@ -486,7 +442,7 @@ public class SelectorCondicion(IEnumerable<IEstrategiaCondicion> estrategias)
 
 **Problema.** Guardar cada recepción capturada sin conexión como una orden que se reintenta con la misma clave, sin duplicarse. **Solución.** La orden lleva todo lo necesario para ejecutarse después; la cola la reintenta hasta que el servidor responda.
 
-**Figura 17**
+**Figura 9**
 
 *Estructura del patrón Command aplicada al SGCP*
 
@@ -517,7 +473,7 @@ class ComandoRecepcion(
 
 **Problema.** Controlar los estados de envío de cada captura (pendiente, enviando, confirmada, en conflicto, descartada) sin transiciones inválidas. **Solución.** Cada estado decide qué eventos acepta; un evento no permitido lanza `TransicionInvalida`.
 
-**Figura 18**
+**Figura 10**
 
 *Estructura del patrón State aplicada al SGCP*
 
@@ -563,7 +519,7 @@ object Enviando : EstadoEnvio {
 
 **Problema.** Hablar con un proveedor de facturación en línea sin acoplarse a él; mientras no haya proveedor, el adaptador «no configurado» registra la operación sin comprobante. **Solución.** Cuando se elija un proveedor del SIN, se agrega otro adaptador con la misma interfaz y el resto del sistema no cambia.
 
-**Figura 19**
+**Figura 11**
 
 *Estructura del patrón Adapter aplicada al SGCP*
 
@@ -591,7 +547,7 @@ public sealed class ProveedorFiscalNoConfiguradoAdapter : IProveedorFiscal
 
 **Problema.** Una sola entrada para los reportes, que cruzan clientes, pedidos, pagos, producción y entregas, y respetan el alcance de cada perfil. **Solución.** La matriz dice qué reportes ve cada perfil; el comprador siempre queda limitado a su propio cliente.
 
-**Figura 20**
+**Figura 12**
 
 *Estructura del patrón Facade aplicada al SGCP*
 
@@ -794,7 +750,7 @@ Es la hoja «Requerimientos» del formato de proyecto de la materia, con el par�
 | Victor Manuel Manrique Arancivia | 0 | 1 | 1 | 6 | 7 | 15 |
 | Total | 3 | 4 | 4 | 26 | 67 | 104 |
 
-**Figura 21**
+**Figura 13**
 
 *Avance acumulado de commits y pull requests por día*
 
@@ -906,36 +862,13 @@ Sommerville, I. (2011). *Ingeniería de software* (9.ª ed.). Pearson Educación
 
 Tambo Parra, D. H., Eguez Mur, A. S., Cuellar Roca, S., & Manrique Arancivia, V. M. (2026). *Sistema de Gestión Comercial Porcino* [Repositorios de software y documentación]. GitHub, organización Sistema-de-Gestion-Comercial-Porcino.
 
-## Anexo A. Documentos entregados en digital
-
-**Tabla 21**
-
-*Archivos completos de los entregables*
-
-| Entregable | Archivo | Contenido |
-|---|---|---|
-| 1. ERS | ASA1 - Especificacion de Requerimientos - CRM Chancheria.pdf | 35 páginas: formato completo de la materia, interesados, RF y RNF, MoSCoW, verificación |
-| 2. Diseño | Diagramas_SGCP_Completo.pdf | 84 páginas: todos los diagramas en tamaño legible |
-| 3. Patrones | Patrones_de_Diseno_SGCP.pdf | 70 páginas: patrones creacionales, estructurales y de comportamiento |
-| 4. Sprints | Gestion_Sprints_SGCP.xlsx | Ocho hojas: resumen, planificación, distribución, PR, commits, control, perfil y requerimientos |
-| Metodología | Eleccion_metodologia_agil_SGCP.pdf | Comparación de metodologías ágiles y justificación de Scrum con XP |
-| Código | Repositorios SGCPapi, SGCPuiweb, SGCPuimovil y SGCPdocumentacion | Organización Sistema-de-Gestion-Comercial-Porcino en GitHub |
-
 ## Anexo B. Diagramas del sistema
 
-Este anexo reúne todos los diagramas del sistema, uno por hoja, en este orden: casos de uso, componentes, despliegue, los BPMN del proceso actual y del propuesto (en versión horizontal y vertical), clases y, por cada caso de uso, los diagramas de objetos, secuencia, colaboración y actividades; al final, los diagramas de estados. Los diagramas más anchos van girados. Los archivos originales, en tamaño completo, se entregan en digital (Anexo A).
+Este anexo reúne, uno por hoja, los diagramas que no están en la sección 3, en este orden: componentes, despliegue, los BPMN del proceso actual y del propuesto en versión horizontal, el BPMN del proceso actual en versión vertical y, por cada caso de uso, los diagramas de objetos, secuencia, colaboración y actividades; al final, los diagramas de estados. Los diagramas más anchos van girados.
 
 \nueva_hoja
 
-**Figura 22**
-
-*Diagrama de casos de uso general*
-
-![Diagrama de casos de uso general|ancho=6.5](../../02_Ingenieria_de_Software/Tareas_finales/Informe_final_figuras/anexo/B_01.png)
-
-\nueva_hoja
-
-**Figura 23**
+**Figura 14**
 
 *Diagrama de componentes*
 
@@ -943,7 +876,7 @@ Este anexo reúne todos los diagramas del sistema, uno por hoja, en este orden: 
 
 \nueva_hoja
 
-**Figura 24**
+**Figura 15**
 
 *Diagrama de despliegue*
 
@@ -951,7 +884,7 @@ Este anexo reúne todos los diagramas del sistema, uno por hoja, en este orden: 
 
 \nueva_hoja
 
-**Figura 25**
+**Figura 16**
 
 *BPMN del proceso actual (AS-IS), versión horizontal*
 
@@ -959,7 +892,7 @@ Este anexo reúne todos los diagramas del sistema, uno por hoja, en este orden: 
 
 \nueva_hoja
 
-**Figura 26**
+**Figura 17**
 
 *BPMN del proceso propuesto (TO-BE), versión horizontal*
 
@@ -967,7 +900,7 @@ Este anexo reúne todos los diagramas del sistema, uno por hoja, en este orden: 
 
 \nueva_hoja
 
-**Figura 27**
+**Figura 18**
 
 *BPMN del proceso actual (AS-IS), versión vertical*
 
@@ -975,23 +908,7 @@ Este anexo reúne todos los diagramas del sistema, uno por hoja, en este orden: 
 
 \nueva_hoja
 
-**Figura 28**
-
-*BPMN del proceso propuesto (TO-BE), versión vertical*
-
-![BPMN del proceso propuesto (TO-BE), versión vertical|ancho=2.06](../../02_Ingenieria_de_Software/Tareas_finales/Informe_final_figuras/anexo/B_07.png)
-
-\nueva_hoja
-
-**Figura 29**
-
-*Diagrama de clases*
-
-![Diagrama de clases|ancho=6.21](../../02_Ingenieria_de_Software/Tareas_finales/Informe_final_figuras/anexo/B_08.png)
-
-\nueva_hoja
-
-**Figura 30**
+**Figura 19**
 
 *Diagrama de objetos de CU01: cuenta de comprador y sesión con permisos propios*
 
@@ -999,7 +916,7 @@ Este anexo reúne todos los diagramas del sistema, uno por hoja, en este orden: 
 
 \nueva_hoja
 
-**Figura 31**
+**Figura 20**
 
 *Diagrama de objetos de CU02: cuenta de Propietario creada por el Superadministrador*
 
@@ -1007,7 +924,7 @@ Este anexo reúne todos los diagramas del sistema, uno por hoja, en este orden: 
 
 \nueva_hoja
 
-**Figura 32**
+**Figura 21**
 
 *Diagrama de objetos de CU03: usuario administrado con permisos explícitos*
 
@@ -1015,7 +932,7 @@ Este anexo reúne todos los diagramas del sistema, uno por hoja, en este orden: 
 
 \nueva_hoja
 
-**Figura 33**
+**Figura 22**
 
 *Diagrama de objetos de CU04: rol FINANZAS delegado por el Propietario*
 
@@ -1023,7 +940,7 @@ Este anexo reúne todos los diagramas del sistema, uno por hoja, en este orden: 
 
 \nueva_hoja
 
-**Figura 34**
+**Figura 23**
 
 *Diagrama de objetos de CU05: cliente consultado y su historial comercial*
 
@@ -1031,7 +948,7 @@ Este anexo reúne todos los diagramas del sistema, uno por hoja, en este orden: 
 
 \nueva_hoja
 
-**Figura 35**
+**Figura 24**
 
 *Diagrama de objetos de CU06: catálogo de un corte y un derivado*
 
@@ -1039,7 +956,7 @@ Este anexo reúne todos los diagramas del sistema, uno por hoja, en este orden: 
 
 \nueva_hoja
 
-**Figura 36**
+**Figura 25**
 
 *Diagrama de objetos de CU07: costo y precio vigentes para un corte identificado*
 
@@ -1047,7 +964,7 @@ Este anexo reúne todos los diagramas del sistema, uno por hoja, en este orden: 
 
 \nueva_hoja
 
-**Figura 37**
+**Figura 26**
 
 *Diagrama de objetos de CU08: cotización con corte y derivado seleccionados*
 
@@ -1055,7 +972,7 @@ Este anexo reúne todos los diagramas del sistema, uno por hoja, en este orden: 
 
 \nueva_hoja
 
-**Figura 38**
+**Figura 27**
 
 *Diagrama de objetos de CU09: pedido confirmado con una seña sin resolver*
 
@@ -1063,7 +980,7 @@ Este anexo reúne todos los diagramas del sistema, uno por hoja, en este orden: 
 
 \nueva_hoja
 
-**Figura 39**
+**Figura 28**
 
 *Diagrama de objetos de CU10: resultados reales por corte y derivado, pendientes de ingreso*
 
@@ -1071,7 +988,7 @@ Este anexo reúne todos los diagramas del sistema, uno por hoja, en este orden: 
 
 \nueva_hoja
 
-**Figura 40**
+**Figura 29**
 
 *Diagrama de objetos de CU11: entrada recibida, reserva y disponible*
 
@@ -1079,7 +996,7 @@ Este anexo reúne todos los diagramas del sistema, uno por hoja, en este orden: 
 
 \nueva_hoja
 
-**Figura 41**
+**Figura 30**
 
 *Diagrama de objetos de CU12: seña aplicada y deuda conservada*
 
@@ -1087,7 +1004,7 @@ Este anexo reúne todos los diagramas del sistema, uno por hoja, en este orden: 
 
 \nueva_hoja
 
-**Figura 42**
+**Figura 31**
 
 *Diagrama de objetos de CU13: reparto y recepción sincronizada*
 
@@ -1095,7 +1012,7 @@ Este anexo reúne todos los diagramas del sistema, uno por hoja, en este orden: 
 
 \nueva_hoja
 
-**Figura 43**
+**Figura 32**
 
 *Diagrama de objetos de CU14: datos autorizados que alimentan un reporte*
 
@@ -1103,7 +1020,7 @@ Este anexo reúne todos los diagramas del sistema, uno por hoja, en este orden: 
 
 \nueva_hoja
 
-**Figura 44**
+**Figura 33**
 
 *Diagrama de objetos de CU15: historial de auditoría consultado por el Propietario*
 
@@ -1111,7 +1028,7 @@ Este anexo reúne todos los diagramas del sistema, uno por hoja, en este orden: 
 
 \nueva_hoja
 
-**Figura 45**
+**Figura 34**
 
 *Diagrama de secuencia de CU01 Gestionar acceso*
 
@@ -1119,7 +1036,7 @@ Este anexo reúne todos los diagramas del sistema, uno por hoja, en este orden: 
 
 \nueva_hoja
 
-**Figura 46**
+**Figura 35**
 
 *Diagrama de secuencia de CU02 Administrar cuentas de nivel superior*
 
@@ -1127,7 +1044,7 @@ Este anexo reúne todos los diagramas del sistema, uno por hoja, en este orden: 
 
 \nueva_hoja
 
-**Figura 47**
+**Figura 36**
 
 *Diagrama de secuencia de CU03 Administrar usuarios*
 
@@ -1135,7 +1052,7 @@ Este anexo reúne todos los diagramas del sistema, uno por hoja, en este orden: 
 
 \nueva_hoja
 
-**Figura 48**
+**Figura 37**
 
 *Diagrama de secuencia de CU04 Delegar rol de Finanzas*
 
@@ -1143,7 +1060,7 @@ Este anexo reúne todos los diagramas del sistema, uno por hoja, en este orden: 
 
 \nueva_hoja
 
-**Figura 49**
+**Figura 38**
 
 *Diagrama de secuencia de CU05 Gestionar clientes*
 
@@ -1151,7 +1068,7 @@ Este anexo reúne todos los diagramas del sistema, uno por hoja, en este orden: 
 
 \nueva_hoja
 
-**Figura 50**
+**Figura 39**
 
 *Diagrama de secuencia de CU06 Gestionar productos*
 
@@ -1159,7 +1076,7 @@ Este anexo reúne todos los diagramas del sistema, uno por hoja, en este orden: 
 
 \nueva_hoja
 
-**Figura 51**
+**Figura 40**
 
 *Diagrama de secuencia de CU07 Gestión de costos*
 
@@ -1167,7 +1084,7 @@ Este anexo reúne todos los diagramas del sistema, uno por hoja, en este orden: 
 
 \nueva_hoja
 
-**Figura 52**
+**Figura 41**
 
 *Diagrama de secuencia de CU08 Gestión de cotizaciones*
 
@@ -1175,15 +1092,7 @@ Este anexo reúne todos los diagramas del sistema, uno por hoja, en este orden: 
 
 \nueva_hoja
 
-**Figura 53**
-
-*Diagrama de secuencia de CU09 Gestionar pedidos*
-
-![Diagrama de secuencia de CU09 Gestionar pedidos|ancho=5.82](../../02_Ingenieria_de_Software/Tareas_finales/Informe_final_figuras/anexo/B_32.png)
-
-\nueva_hoja
-
-**Figura 54**
+**Figura 42**
 
 *Diagrama de secuencia de CU10 Gestionar producción*
 
@@ -1191,7 +1100,7 @@ Este anexo reúne todos los diagramas del sistema, uno por hoja, en este orden: 
 
 \nueva_hoja
 
-**Figura 55**
+**Figura 43**
 
 *Diagrama de secuencia de CU11 Gestionar inventario*
 
@@ -1199,7 +1108,7 @@ Este anexo reúne todos los diagramas del sistema, uno por hoja, en este orden: 
 
 \nueva_hoja
 
-**Figura 56**
+**Figura 44**
 
 *Diagrama de secuencia de CU12 Gestionar pagos y cobranza*
 
@@ -1207,7 +1116,7 @@ Este anexo reúne todos los diagramas del sistema, uno por hoja, en este orden: 
 
 \nueva_hoja
 
-**Figura 57**
+**Figura 45**
 
 *Diagrama de secuencia de CU13 Gestionar transporte y entregas*
 
@@ -1215,7 +1124,7 @@ Este anexo reúne todos los diagramas del sistema, uno por hoja, en este orden: 
 
 \nueva_hoja
 
-**Figura 58**
+**Figura 46**
 
 *Diagrama de secuencia de CU14 Gestionar reportes*
 
@@ -1223,7 +1132,7 @@ Este anexo reúne todos los diagramas del sistema, uno por hoja, en este orden: 
 
 \nueva_hoja
 
-**Figura 59**
+**Figura 47**
 
 *Diagrama de secuencia de CU15 Consultar auditoría*
 
@@ -1231,7 +1140,7 @@ Este anexo reúne todos los diagramas del sistema, uno por hoja, en este orden: 
 
 \nueva_hoja
 
-**Figura 60**
+**Figura 48**
 
 *Diagrama de colaboración de CU01 Gestionar acceso*
 
@@ -1239,7 +1148,7 @@ Este anexo reúne todos los diagramas del sistema, uno por hoja, en este orden: 
 
 \nueva_hoja
 
-**Figura 61**
+**Figura 49**
 
 *Diagrama de colaboración de CU02 Administrar cuentas de nivel superior*
 
@@ -1247,7 +1156,7 @@ Este anexo reúne todos los diagramas del sistema, uno por hoja, en este orden: 
 
 \nueva_hoja
 
-**Figura 62**
+**Figura 50**
 
 *Diagrama de colaboración de CU03 Administrar usuarios*
 
@@ -1255,7 +1164,7 @@ Este anexo reúne todos los diagramas del sistema, uno por hoja, en este orden: 
 
 \nueva_hoja
 
-**Figura 63**
+**Figura 51**
 
 *Diagrama de colaboración de CU04 Delegar rol de Finanzas*
 
@@ -1263,7 +1172,7 @@ Este anexo reúne todos los diagramas del sistema, uno por hoja, en este orden: 
 
 \nueva_hoja
 
-**Figura 64**
+**Figura 52**
 
 *Diagrama de colaboración de CU05 Gestionar clientes*
 
@@ -1271,7 +1180,7 @@ Este anexo reúne todos los diagramas del sistema, uno por hoja, en este orden: 
 
 \nueva_hoja
 
-**Figura 65**
+**Figura 53**
 
 *Diagrama de colaboración de CU06 Gestionar productos*
 
@@ -1279,7 +1188,7 @@ Este anexo reúne todos los diagramas del sistema, uno por hoja, en este orden: 
 
 \nueva_hoja
 
-**Figura 66**
+**Figura 54**
 
 *Diagrama de colaboración de CU07 Gestión de costos*
 
@@ -1287,7 +1196,7 @@ Este anexo reúne todos los diagramas del sistema, uno por hoja, en este orden: 
 
 \nueva_hoja
 
-**Figura 67**
+**Figura 55**
 
 *Diagrama de colaboración de CU08 Gestión de cotizaciones*
 
@@ -1295,7 +1204,7 @@ Este anexo reúne todos los diagramas del sistema, uno por hoja, en este orden: 
 
 \nueva_hoja
 
-**Figura 68**
+**Figura 56**
 
 *Diagrama de colaboración de CU09 Gestionar pedidos*
 
@@ -1303,7 +1212,7 @@ Este anexo reúne todos los diagramas del sistema, uno por hoja, en este orden: 
 
 \nueva_hoja
 
-**Figura 69**
+**Figura 57**
 
 *Diagrama de colaboración de CU10 Gestionar producción*
 
@@ -1311,7 +1220,7 @@ Este anexo reúne todos los diagramas del sistema, uno por hoja, en este orden: 
 
 \nueva_hoja
 
-**Figura 70**
+**Figura 58**
 
 *Diagrama de colaboración de CU11 Gestionar inventario*
 
@@ -1319,7 +1228,7 @@ Este anexo reúne todos los diagramas del sistema, uno por hoja, en este orden: 
 
 \nueva_hoja
 
-**Figura 71**
+**Figura 59**
 
 *Diagrama de colaboración de CU12 Gestionar pagos y cobranza*
 
@@ -1327,7 +1236,7 @@ Este anexo reúne todos los diagramas del sistema, uno por hoja, en este orden: 
 
 \nueva_hoja
 
-**Figura 72**
+**Figura 60**
 
 *Diagrama de colaboración de CU13 Gestionar transporte y entregas*
 
@@ -1335,7 +1244,7 @@ Este anexo reúne todos los diagramas del sistema, uno por hoja, en este orden: 
 
 \nueva_hoja
 
-**Figura 73**
+**Figura 61**
 
 *Diagrama de colaboración de CU14 Gestionar reportes*
 
@@ -1343,7 +1252,7 @@ Este anexo reúne todos los diagramas del sistema, uno por hoja, en este orden: 
 
 \nueva_hoja
 
-**Figura 74**
+**Figura 62**
 
 *Diagrama de colaboración de CU15 Consultar auditoría*
 
@@ -1351,7 +1260,7 @@ Este anexo reúne todos los diagramas del sistema, uno por hoja, en este orden: 
 
 \nueva_hoja
 
-**Figura 75**
+**Figura 63**
 
 *Diagrama de actividades de CU01 Gestionar acceso*
 
@@ -1359,7 +1268,7 @@ Este anexo reúne todos los diagramas del sistema, uno por hoja, en este orden: 
 
 \nueva_hoja
 
-**Figura 76**
+**Figura 64**
 
 *Diagrama de actividades de CU02 Administrar cuentas de nivel superior*
 
@@ -1367,7 +1276,7 @@ Este anexo reúne todos los diagramas del sistema, uno por hoja, en este orden: 
 
 \nueva_hoja
 
-**Figura 77**
+**Figura 65**
 
 *Diagrama de actividades de CU03 Administrar usuarios*
 
@@ -1375,7 +1284,7 @@ Este anexo reúne todos los diagramas del sistema, uno por hoja, en este orden: 
 
 \nueva_hoja
 
-**Figura 78**
+**Figura 66**
 
 *Diagrama de actividades de CU04 Delegar rol de Finanzas*
 
@@ -1383,7 +1292,7 @@ Este anexo reúne todos los diagramas del sistema, uno por hoja, en este orden: 
 
 \nueva_hoja
 
-**Figura 79**
+**Figura 67**
 
 *Diagrama de actividades de CU05 Gestionar clientes*
 
@@ -1391,7 +1300,7 @@ Este anexo reúne todos los diagramas del sistema, uno por hoja, en este orden: 
 
 \nueva_hoja
 
-**Figura 80**
+**Figura 68**
 
 *Diagrama de actividades de CU06 Gestionar productos*
 
@@ -1399,7 +1308,7 @@ Este anexo reúne todos los diagramas del sistema, uno por hoja, en este orden: 
 
 \nueva_hoja
 
-**Figura 81**
+**Figura 69**
 
 *Diagrama de actividades de CU07 Gestión de costos*
 
@@ -1407,7 +1316,7 @@ Este anexo reúne todos los diagramas del sistema, uno por hoja, en este orden: 
 
 \nueva_hoja
 
-**Figura 82**
+**Figura 70**
 
 *Diagrama de actividades de CU08 Gestión de cotizaciones*
 
@@ -1415,7 +1324,7 @@ Este anexo reúne todos los diagramas del sistema, uno por hoja, en este orden: 
 
 \nueva_hoja
 
-**Figura 83**
+**Figura 71**
 
 *Diagrama de actividades de CU09 Gestionar pedidos*
 
@@ -1423,7 +1332,7 @@ Este anexo reúne todos los diagramas del sistema, uno por hoja, en este orden: 
 
 \nueva_hoja
 
-**Figura 84**
+**Figura 72**
 
 *Diagrama de actividades de CU10 Gestionar producción*
 
@@ -1431,7 +1340,7 @@ Este anexo reúne todos los diagramas del sistema, uno por hoja, en este orden: 
 
 \nueva_hoja
 
-**Figura 85**
+**Figura 73**
 
 *Diagrama de actividades de CU11 Gestionar inventario*
 
@@ -1439,7 +1348,7 @@ Este anexo reúne todos los diagramas del sistema, uno por hoja, en este orden: 
 
 \nueva_hoja
 
-**Figura 86**
+**Figura 74**
 
 *Diagrama de actividades de CU12 Gestionar pagos y cobranza*
 
@@ -1447,7 +1356,7 @@ Este anexo reúne todos los diagramas del sistema, uno por hoja, en este orden: 
 
 \nueva_hoja
 
-**Figura 87**
+**Figura 75**
 
 *Diagrama de actividades de CU13 Gestionar transporte y entregas*
 
@@ -1455,7 +1364,7 @@ Este anexo reúne todos los diagramas del sistema, uno por hoja, en este orden: 
 
 \nueva_hoja
 
-**Figura 88**
+**Figura 76**
 
 *Diagrama de actividades de CU14 Gestionar reportes*
 
@@ -1463,7 +1372,7 @@ Este anexo reúne todos los diagramas del sistema, uno por hoja, en este orden: 
 
 \nueva_hoja
 
-**Figura 89**
+**Figura 77**
 
 *Diagrama de actividades de CU15 Consultar auditoría*
 
@@ -1471,7 +1380,7 @@ Este anexo reúne todos los diagramas del sistema, uno por hoja, en este orden: 
 
 \nueva_hoja
 
-**Figura 90**
+**Figura 78**
 
 *Diagrama de estados de Cotizacion (estado)*
 
@@ -1479,15 +1388,7 @@ Este anexo reúne todos los diagramas del sistema, uno por hoja, en este orden: 
 
 \nueva_hoja
 
-**Figura 91**
-
-*Diagrama de estados de Pedido (estadoComercial)*
-
-![Diagrama de estados de Pedido (estadoComercial)|ancho=1.0](../../02_Ingenieria_de_Software/Tareas_finales/Informe_final_figuras/anexo/B_70.png)
-
-\nueva_hoja
-
-**Figura 92**
+**Figura 79**
 
 *Diagrama de estados de Pedido (estadoPreparacion)*
 
@@ -1495,7 +1396,7 @@ Este anexo reúne todos los diagramas del sistema, uno por hoja, en este orden: 
 
 \nueva_hoja
 
-**Figura 93**
+**Figura 80**
 
 *Diagrama de estados de DetallePedido (estado)*
 
@@ -1503,7 +1404,7 @@ Este anexo reúne todos los diagramas del sistema, uno por hoja, en este orden: 
 
 \nueva_hoja
 
-**Figura 94**
+**Figura 81**
 
 *Diagrama de estados de Reserva (estado)*
 
@@ -1511,7 +1412,7 @@ Este anexo reúne todos los diagramas del sistema, uno por hoja, en este orden: 
 
 \nueva_hoja
 
-**Figura 95**
+**Figura 82**
 
 *Diagrama de estados de OrdenProduccion (estado)*
 
@@ -1519,7 +1420,7 @@ Este anexo reúne todos los diagramas del sistema, uno por hoja, en este orden: 
 
 \nueva_hoja
 
-**Figura 96**
+**Figura 83**
 
 *Diagrama de estados de Animal (estado)*
 
@@ -1527,7 +1428,7 @@ Este anexo reúne todos los diagramas del sistema, uno por hoja, en este orden: 
 
 \nueva_hoja
 
-**Figura 97**
+**Figura 84**
 
 *Diagrama de estados de Lote (estado)*
 
@@ -1535,7 +1436,7 @@ Este anexo reúne todos los diagramas del sistema, uno por hoja, en este orden: 
 
 \nueva_hoja
 
-**Figura 98**
+**Figura 85**
 
 *Diagrama de estados de Incidencia (resuelta)*
 
@@ -1543,7 +1444,7 @@ Este anexo reúne todos los diagramas del sistema, uno por hoja, en este orden: 
 
 \nueva_hoja
 
-**Figura 99**
+**Figura 86**
 
 *Diagrama de estados de Pago (anulado)*
 
@@ -1551,7 +1452,7 @@ Este anexo reúne todos los diagramas del sistema, uno por hoja, en este orden: 
 
 \nueva_hoja
 
-**Figura 100**
+**Figura 87**
 
 *Diagrama de estados de CondicionPago (activa)*
 
@@ -1559,7 +1460,7 @@ Este anexo reúne todos los diagramas del sistema, uno por hoja, en este orden: 
 
 \nueva_hoja
 
-**Figura 101**
+**Figura 88**
 
 *Diagrama de estados de SeguimientoCobro (estado)*
 
@@ -1567,7 +1468,7 @@ Este anexo reúne todos los diagramas del sistema, uno por hoja, en este orden: 
 
 \nueva_hoja
 
-**Figura 102**
+**Figura 89**
 
 *Diagrama de estados de Entrega (estado)*
 
@@ -1575,7 +1476,7 @@ Este anexo reúne todos los diagramas del sistema, uno por hoja, en este orden: 
 
 \nueva_hoja
 
-**Figura 103**
+**Figura 90**
 
 *Diagrama de estados de Ruta (estado)*
 
@@ -1583,7 +1484,7 @@ Este anexo reúne todos los diagramas del sistema, uno por hoja, en este orden: 
 
 \nueva_hoja
 
-**Figura 104**
+**Figura 91**
 
 *Diagrama de estados de ComprobanteFiscal (estado)*
 
@@ -1591,7 +1492,7 @@ Este anexo reúne todos los diagramas del sistema, uno por hoja, en este orden: 
 
 \nueva_hoja
 
-**Figura 105**
+**Figura 92**
 
 *Diagrama de estados de Recepcion (estado)*
 
@@ -1599,7 +1500,7 @@ Este anexo reúne todos los diagramas del sistema, uno por hoja, en este orden: 
 
 \nueva_hoja
 
-**Figura 106**
+**Figura 93**
 
 *Diagrama de estados de Usuario (estado)*
 
@@ -1607,7 +1508,7 @@ Este anexo reúne todos los diagramas del sistema, uno por hoja, en este orden: 
 
 \nueva_hoja
 
-**Figura 107**
+**Figura 94**
 
 *Diagrama de estados de ResultadoProduccion (estado)*
 
