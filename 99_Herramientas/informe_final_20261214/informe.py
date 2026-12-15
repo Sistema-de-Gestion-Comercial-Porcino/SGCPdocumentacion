@@ -171,8 +171,7 @@ def documento(paginas=None):
     a("### 1.3 Contenido del informe\n")
     a("La sección 2 resume la especificación de requerimientos (entregable 1); la 3, el diseño (entregable 2); la 4, los "
       "patrones de diseño (entregable 3); la 5, la implementación; la 6, la planilla de sprints (entregable 4); la 7, la "
-      "relación entre el diseño y el software; y la 8, cómo se organizó el equipo. Los documentos completos se entregan en "
-      "formato digital y se listan en el Anexo A; el Anexo B reúne todos los diagramas del sistema, uno por hoja.\n")
+      "relación entre el diseño y el software; y la 8, cómo se organizó el equipo. El Anexo B reúne, uno por hoja, los diagramas que no van en la sección 3.\n")
 
     # 2 ERS
     a("## 2. Especificación de requerimientos (Entregable 1)\n")
@@ -213,14 +212,14 @@ def documento(paginas=None):
     # 3 Diseño
     a("## 3. Diseño del sistema (Entregable 2)\n")
     a("El modelo de diseño está hecho en StarUML: casos de uso, clases, quince casos con secuencia, actividad, colaboración y "
-      "objetos, dieciocho máquinas de estados, componentes, despliegue, BPMN y el modelo entidad-relación. El juego completo "
-      "(84 páginas) está en el archivo Diagramas_SGCP_Completo.pdf. Esta sección incluye los diagramas principales: casos "
-      "de uso, arquitectura, el proceso propuesto, clases y un caso de uso completo. Todos los diagramas, uno por hoja, están en el Anexo B.\n")
+      "objetos, dieciocho máquinas de estados, componentes, despliegue y BPMN. Esta sección incluye, cada uno en su hoja, "
+      "los diagramas principales: casos de uso, el proceso propuesto en BPMN vertical, clases y un caso de uso completo "
+      "(secuencia y estados del pedido). Los demás diagramas, también uno por hoja, están en el Anexo B.\n")
     a("### 3.1 Casos de uso general\n")
     a("El diagrama tiene nueve actores y quince casos de uso, numerados de arriba hacia abajo. Superadministrador, "
       "Propietario y Administrador forman una jerarquía: cada nivel hereda los casos del inferior y suma los propios.\n")
-    a("\\salto\n")
-    a(figura("Diagrama de casos de uso general del SGCP", "F01_casos_de_uso.png", "Los casos de uso y sus actores se detallan en la tabla siguiente."))
+    a("\\nueva_hoja\n")
+    a(figura("Diagrama de casos de uso general del SGCP", "anexo/B_01.png", alto=7.4, nota="Los casos de uso y sus actores se detallan en la tabla siguiente."))
     a(tabla("Casos de uso, actores, requisitos y sección del sistema que los implementa",
             ["CU", "Caso de uso", "Actores directos", "RF", "Sección de la web o Android"],
             [[c, n, act, rfs, WEB.get(c, "—")] for c, n, act, rfs in CU]))
@@ -231,14 +230,14 @@ def documento(paginas=None):
         ("SGCPapi", "ASP.NET Core 10, Entity Framework Core; MySQL y SQL Server", "Modelo de datos, reglas de negocio, permisos por rol con JWT, auditoría y reportes en PDF y Excel."),
         ("SGCPuiweb", "ASP.NET Core MVC con vistas Razor", "Pantallas de los nueve perfiles; cada menú y botón pide el mismo permiso que exige la API."),
         ("SGCPuimovil", "Android en Kotlin con Room (SQLite)", "Aplicación del repartidor: descarga sus entregas y registra la recepción con evidencia, aun sin conexión.")]))
-    a(figura("Diagrama de componentes", "F02_componentes.png"))
-    a(figura("Diagrama de despliegue", "F03_despliegue.png"))
+    a("Los diagramas de componentes y de despliegue están en el Anexo B.\n")
     a("### 3.3 Flujo del proceso propuesto (TO-BE)\n")
     a("El BPMN propuesto muestra el negocio de la chanchería con el SGCP: las tareas de usuario las hace una persona y las tareas de "
       "servicio las resuelve el sistema (validar, calcular, guardar y auditar). Indica también dónde actúa cada patrón de "
-      "diseño (Builder, Strategy, Factory Method y Facade). Tiene siete tramos, del 00 al 06, uno por figura.\n")
-    a("\\salto\n")
-    a(figuras_bpmn("BPMN_Propuesto", "BPMN del proceso propuesto (TO-BE) con el SGCP", "F05_bpmn_propuesto"))
+      "diseño (Builder, Strategy, Factory Method y Facade). Va en su versión vertical; la horizontal está en el Anexo B.\n")
+    a("\\nueva_hoja\n")
+    a(figura("BPMN del proceso propuesto (TO-BE) con el SGCP, versión vertical", "anexo/B_07.png", alto=7.4))
+    a("\\nueva_hoja\n")
     pares, actual = [], None
     for c, tipo, n in pasos_bpmn("BPMN_Propuesto"):
         if tipo == "User" or not pares or pares[-1][0] != c or pares[-1][2]:
@@ -250,14 +249,16 @@ def documento(paginas=None):
             [[c, u or "—", s.replace("En SGCP: ", "").replace("En SGCP (app): ", "App: ") or "—"] for c, u, s in pares]))
     a("### 3.4 Clases\n")
     a("El diagrama de clases tiene las entidades del dominio con las mismas propiedades que la API.\n")
-    a("\\salto\n")
-    a(figura("Diagrama de clases del SGCP", "F06_clases.png"))
-    a("\\salto\n")
+    a("\\nueva_hoja\n")
+    a(figura("Diagrama de clases del SGCP", "anexo/B_08.png", alto=7.4))
+    a("\\nueva_hoja\n")
     a("### 3.5 Comportamiento: un caso completo\n")
     a("Del modelo de comportamiento se incluye la secuencia de CU09 Gestionar pedidos y la máquina de estados comercial "
-      "del pedido. Los diagramas de los otros catorce casos están en Diagramas_SGCP_Completo.pdf.\n")
-    a(figura("Diagrama de secuencia de CU09 Gestionar pedidos", "F08_secuencia_cu09.png", alto=6.2))
-    a(figura("Estados comerciales del pedido", "F09_estados_pedido.png"))
+      "del pedido. Los diagramas de los otros catorce casos están en el Anexo B.\n")
+    a("\\nueva_hoja\n")
+    a(figura("Diagrama de secuencia de CU09 Gestionar pedidos", "anexo/B_32.png", alto=7.4))
+    a("\\nueva_hoja\n")
+    a(figura("Estados comerciales del pedido", "anexo/B_70.png", alto=7.4))
 
     # 4 Patrones
     a("## 4. Patrones de diseño implementados (Entregable 3)\n")
@@ -476,21 +477,14 @@ def documento(paginas=None):
         a(r + "\n")
 
     # Anexo
-    a("## Anexo A. Documentos entregados en digital\n")
-    a(tabla("Archivos completos de los entregables", ["Entregable", "Archivo", "Contenido"], [
-        ("1. ERS", "ASA1 - Especificacion de Requerimientos - CRM Chancheria.pdf", "35 páginas: formato completo de la materia, interesados, RF y RNF, MoSCoW, verificación"),
-        ("2. Diseño", "Diagramas_SGCP_Completo.pdf", "84 páginas: todos los diagramas en tamaño legible"),
-        ("3. Patrones", "Patrones_de_Diseno_SGCP.pdf", "70 páginas: patrones creacionales, estructurales y de comportamiento"),
-        ("4. Sprints", "Gestion_Sprints_SGCP.xlsx", "Ocho hojas: resumen, planificación, distribución, PR, commits, control, perfil y requerimientos"),
-        ("Metodología", "Eleccion_metodologia_agil_SGCP.pdf", "Comparación de metodologías ágiles y justificación de Scrum con XP"),
-        ("Código", "Repositorios SGCPapi, SGCPuiweb, SGCPuimovil y SGCPdocumentacion", "Organización Sistema-de-Gestion-Comercial-Porcino en GitHub")]))
-
     a("## Anexo B. Diagramas del sistema\n")
-    a("Este anexo reúne todos los diagramas del sistema, uno por hoja, en este orden: casos de uso, componentes, "
-      "despliegue, los BPMN del proceso actual y del propuesto (en versión horizontal y vertical), clases y, por cada caso "
-      "de uso, los diagramas de objetos, secuencia, colaboración y actividades; al final, los diagramas de estados. Los "
-      "diagramas más anchos van girados. Los archivos originales, en tamaño completo, se entregan en digital (Anexo A).\n")
+    a("Este anexo reúne, uno por hoja, los diagramas que no están en la sección 3, en este orden: componentes, despliegue, "
+      "los BPMN del proceso actual y del propuesto en versión horizontal, el BPMN del proceso actual en versión vertical y, "
+      "por cada caso de uso, los diagramas de objetos, secuencia, colaboración y actividades; al final, los diagramas de "
+      "estados. Los diagramas más anchos van girados.\n")
+    en_seccion_3 = {"anexo/B_01.png", "anexo/B_07.png", "anexo/B_08.png", "anexo/B_32.png", "anexo/B_70.png"}
     for archivo, titulo in json.load(open(FINALES / FIG / "anexo" / "anexo_b.json", encoding="utf-8")):
+        if archivo in en_seccion_3: continue
         a("\\nueva_hoja\n")
         a(figura(titulo, archivo, alto=7.4))
     texto = "\n".join(md)
