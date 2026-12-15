@@ -24,7 +24,7 @@ FINALES = RAIZ / "02_Ingenieria_de_Software" / "Tareas_finales"
 FIG = "Informe_final_figuras"
 SALIDA_MD = RAIZ / "Reparto_del_SGCP" / "fuentes" / "Informe_final_SGCP.md"
 SALIDA_DOCX = FINALES / "Proyecto_integrador_final_SGCP.docx"
-FECHA = "14 de diciembre de 2026"
+FECHA = "15 de diciembre de 2026"
 
 # ---------------------------------------------------------------- datos
 def hojas_excel():
@@ -113,6 +113,21 @@ def figura(titulo, archivo, nota=None, ancho=None, alto=None):
     if nota: out.append(f"*Nota.* {nota}\n")
     return "\n".join(out)
 
+def figuras_bpmn(nombre, titulo, archivo):
+    """Una figura por tramo del BPMN, con los títulos que dejó preparar_figuras.py en <archivo>.json."""
+    tramos = json.load(open(FINALES / FIG / f"{archivo}.json", encoding="utf-8"))
+    nota = ("Cada tramo ocupa una hoja y algunos van girados. Los tramos más anchos se parten en dos mitades: la segunda "
+            "continúa la primera y repite los nombres de los carriles.")
+    out = []
+    for i, t in enumerate(tramos, 1):
+        num, nom = re.match(r"(\d+)\s*·\s*(.+)", t).groups()
+        if i > 1: out.append("\\nueva_hoja\n")     # cada tramo en su hoja
+        # Alto máximo para que título de dos líneas, imagen y nota quepan en la misma hoja (9 pulgadas útiles).
+        out.append(figura(f"{titulo}, tramo {num}: {nom.lower()}", f"{archivo}_{i:02d}.png", nota if i == 1 else None,
+                          alto=7.0 if i == 1 else 7.6))
+    out.append("\\nueva_hoja\n")     # la tabla de actividades que sigue empieza en hoja nueva
+    return "".join(out)
+
 def pct(x):
     try: return f"{float(x.replace('%', '').replace(',', '.')):.0f} %"
     except ValueError: return x
@@ -133,27 +148,30 @@ def documento(paginas=None):
 
     # 1
     a("## 1. Introducción\n")
-    a("Este informe presenta el Sistema de Gestión Comercial Porcino (SGCP), un CRM de ventas para una chanchería de Santa "
-      "Cruz de la Sierra que compra canales y medias canales, las desposta en cortes y los vende a carnicerías de mercado, "
-      "chicharronerías, restaurantes, pensiones, revendedores y consumidores finales. Reúne en un solo documento los cuatro "
-      "entregables del Proyecto integrador: la especificación de requerimientos, el modelo de diseño, los patrones de diseño "
-      "implementados y la planilla de gestión de los sprints, y muestra que los cuatro corresponden al mismo sistema.\n")
+    a("Este informe presenta el Sistema de Gestión Comercial Porcino (SGCP), que desarrollamos para una chanchería de "
+      "Santa Cruz de la Sierra. El negocio compra cerdos ya faenados, enteros o por mitades, los corta en piezas para la "
+      "venta y los vende a carnicerías de mercado, chicharronerías, restaurantes, pensiones, revendedores y consumidores "
+      "finales. El SGCP ordena esa venta de principio a fin: cotizaciones, pedidos, producción, inventario, entregas y "
+      "cobranza.\n")
+    a("El informe reúne los cuatro entregables del Proyecto integrador: la especificación de requerimientos, el modelo de "
+      "diseño, los patrones de diseño implementados y la planilla de gestión de los sprints. Los cuatro describen el mismo "
+      "sistema, y la sección 7 muestra cómo se conectan.\n")
     a("### 1.1 Problema\n")
-    a("La venta ocurre dentro del canal personal del dueño, por WhatsApp o por llamada. El precio se acuerda de memoria, "
-      "separado del costo de reposición del día, y lo despachado se anota en un cuaderno por orden de salida, no por cliente: "
-      "el saldo de cada cliente solo se conoce cuando el propio cliente lo reconoce. En Santa Cruz el margen entre mayorista "
-      "y consumidor es de 13,3 Bs/kg, el más alto del país, y el precio en gancho varió cerca de 26 % en seis semanas de 2025: "
-      "equivocarse en el precio o en el saldo cuesta dinero.\n")
+    a("Hoy el dueño vende por WhatsApp o por teléfono. El precio se acuerda de memoria, sin compararlo con lo que le costó "
+      "el producto ese día, y lo que sale se anota en un cuaderno en el orden en que se despacha, no por cliente. Por eso no "
+      "se sabe cuánto debe cada cliente hasta que el propio cliente lo confirma.\n")
+    a("Equivocarse en el precio o en el saldo cuesta dinero. En Santa Cruz, la diferencia entre el precio mayorista y el "
+      "precio al consumidor es de 13,3 Bs/kg, la más alta del país, y el precio en gancho (el precio por kilo del cerdo ya "
+      "faenado, que se entrega colgado de un gancho) varió cerca de 26 % en seis semanas de 2025.\n")
     a("### 1.2 Objetivo y condición de diseño\n")
-    a("El objetivo del producto es que cargar un pedido tome menos tiempo que anotarlo en el cuaderno, con el precio ligado "
-      "al costo del día y el saldo de cada cliente a la vista. La condición central del diseño es la del documento del caso: "
-      "*si cargar un pedido toma más tiempo que anotarlo, el sistema no se usa*. El riesgo principal es de adopción, no "
-      "tecnológico, y por eso cada decisión de este informe se mide contra ese criterio.\n")
+    a("El objetivo es que registrar un pedido en el SGCP tome menos tiempo que anotarlo en el cuaderno, que el dueño vea "
+      "cuánto gana con el precio que pone y que el saldo de cada cliente esté siempre a la vista. El documento del caso lo resume "
+      "así: *si cargar un pedido toma más tiempo que anotarlo, el sistema no se usa*. El mayor riesgo del proyecto, entonces, "
+      "es que el negocio no adopte el sistema, y las decisiones de diseño de este informe se tomaron con ese criterio.\n")
     a("### 1.3 Contenido del informe\n")
-    a("La sección 2 resume la especificación (entregable 1); la 3, el diseño (entregable 2); la 4, los patrones "
-      "(entregable 3); la 5, la implementación; la 6, la planilla de sprints (entregable 4); la 7, la coherencia entre diseño "
-      "y software; y la 8, la organización del equipo. Los documentos completos, que suman unas 190 páginas, se entregan en "
-      "formato digital y se listan en el Anexo A.\n")
+    a("La sección 2 resume la especificación de requerimientos (entregable 1); la 3, el diseño (entregable 2); la 4, los "
+      "patrones de diseño (entregable 3); la 5, la implementación; la 6, la planilla de sprints (entregable 4); la 7, la "
+      "relación entre el diseño y el software; y la 8, cómo se organizó el equipo. El Anexo B reúne, uno por hoja, los diagramas que no van en la sección 3.\n")
 
     # 2 ERS
     a("## 2. Especificación de requerimientos (Entregable 1)\n")
@@ -194,42 +212,32 @@ def documento(paginas=None):
     # 3 Diseño
     a("## 3. Diseño del sistema (Entregable 2)\n")
     a("El modelo de diseño está hecho en StarUML: casos de uso, clases, quince casos con secuencia, actividad, colaboración y "
-      "objetos, dieciocho máquinas de estados, componentes, despliegue, BPMN y el modelo entidad-relación. El juego completo "
-      "(84 páginas) está en el archivo Diagramas_SGCP_Completo.pdf. En esta sección van los diagramas generales, cada uno "
-      "con una tabla que detalla su contenido.\n")
-    a("### 3.1 Arquitectura\n")
+      "objetos, dieciocho máquinas de estados, componentes, despliegue y BPMN. Esta sección incluye, cada uno en su hoja, "
+      "los diagramas principales: casos de uso, el proceso propuesto en BPMN vertical, clases y un caso de uso completo "
+      "(secuencia y estados del pedido). Los demás diagramas, también uno por hoja, están en el Anexo B.\n")
+    a("### 3.1 Casos de uso general\n")
+    a("El diagrama tiene nueve actores y quince casos de uso, numerados de arriba hacia abajo. Superadministrador, "
+      "Propietario y Administrador forman una jerarquía: cada nivel hereda los casos del inferior y suma los propios.\n")
+    a("\\nueva_hoja\n")
+    a(figura("Diagrama de casos de uso general del SGCP", "anexo/B_01.png", alto=7.4, nota="Los casos de uso y sus actores se detallan en la tabla siguiente."))
+    a(tabla("Casos de uso, actores, requisitos y sección del sistema que los implementa",
+            ["CU", "Caso de uso", "Actores directos", "RF", "Sección de la web o Android"],
+            [[c, n, act, rfs, WEB.get(c, "—")] for c, n, act, rfs in CU]))
+    a("### 3.2 Arquitectura\n")
     a("El SGCP tiene una API central y dos clientes. Las reglas de negocio y los permisos están en la API; la web y la "
       "aplicación Android la consumen.\n")
     a(tabla("Componentes del sistema", ["Componente", "Tecnología", "Responsabilidad"], [
         ("SGCPapi", "ASP.NET Core 10, Entity Framework Core; MySQL y SQL Server", "Modelo de datos, reglas de negocio, permisos por rol con JWT, auditoría y reportes en PDF y Excel."),
         ("SGCPuiweb", "ASP.NET Core MVC con vistas Razor", "Pantallas de los nueve perfiles; cada menú y botón pide el mismo permiso que exige la API."),
-        ("SGCPuimovil", "Android en Kotlin con Room (SQLite)", "Aplicación del repartidor: descarga sus entregas y registra la recepción con evidencia, aun sin conexión."),
-        ("Integración continua", "GitHub Actions", "Cada pull request de la API compila y corre el verificador contra MySQL y SQL Server.")]))
-    a(figura("Diagrama de componentes", "F02_componentes.png"))
-    a(figura("Diagrama de despliegue", "F03_despliegue.png"))
-    a("### 3.2 Casos de uso general\n")
-    a("El diagrama tiene nueve actores y quince casos de uso, numerados de arriba hacia abajo. Superadministrador, "
-      "Propietario y Administrador forman una jerarquía: cada nivel hereda los casos del inferior y suma los propios.\n")
-    a("\\salto\n")
-    a(figura("Diagrama de casos de uso general del SGCP", "F01_casos_de_uso.png", "Los casos de uso y sus actores se detallan en la tabla siguiente."))
-    a(tabla("Casos de uso, actores, requisitos y sección del sistema que los implementa",
-            ["CU", "Caso de uso", "Actores directos", "RF", "Sección de la web o Android"],
-            [[c, n, act, rfs, WEB.get(c, "—")] for c, n, act, rfs in CU]))
-    a("### 3.3 Flujo del proceso actual (AS-IS)\n")
-    a("El BPMN del proceso actual muestra cómo trabaja hoy la chanchería, sin sistema: todo es tarea manual y el registro es "
-      "el cuaderno.\n")
-    a("\\salto\n")
-    a(figura("BPMN del proceso actual (AS-IS)", "F04_bpmn_actual.png", "La figura va girada para aprovechar la hoja. Sus actividades, por responsable, están en la tabla siguiente."))
-    asis = defaultdict(list)
-    for c, _, n in pasos_bpmn("BPMN_Actual"): asis[c].append(n)
-    a(tabla("Actividades del proceso actual por responsable", ["Responsable", "Actividades (todas manuales)"],
-            [[c, "; ".join(f"{i}) {x}" for i, x in enumerate(v, 1))] for c, v in asis.items()]))
-    a("### 3.4 Flujo del proceso propuesto (TO-BE)\n")
-    a("El BPMN propuesto muestra el mismo negocio con el SGCP: las tareas de usuario las hace una persona y las tareas de "
+        ("SGCPuimovil", "Android en Kotlin con Room (SQLite)", "Aplicación del repartidor: descarga sus entregas y registra la recepción con evidencia, aun sin conexión.")]))
+    a("Los diagramas de componentes y de despliegue están en el Anexo B.\n")
+    a("### 3.3 Flujo del proceso propuesto (TO-BE)\n")
+    a("El BPMN propuesto muestra el negocio de la chanchería con el SGCP: las tareas de usuario las hace una persona y las tareas de "
       "servicio las resuelve el sistema (validar, calcular, guardar y auditar). Indica también dónde actúa cada patrón de "
-      "diseño (Builder, Strategy, Factory Method y Facade).\n")
-    a("\\salto\n")
-    a(figura("BPMN del proceso propuesto (TO-BE) con el SGCP", "F05_bpmn_propuesto.png", "Las actividades, por responsable, están en la tabla siguiente."))
+      "diseño (Builder, Strategy, Factory Method y Facade). Va en su versión vertical; la horizontal está en el Anexo B.\n")
+    a("\\nueva_hoja\n")
+    a(figura("BPMN del proceso propuesto (TO-BE) con el SGCP, versión vertical", "anexo/B_07.png", alto=7.4))
+    a("\\nueva_hoja\n")
     pares, actual = [], None
     for c, tipo, n in pasos_bpmn("BPMN_Propuesto"):
         if tipo == "User" or not pares or pares[-1][0] != c or pares[-1][2]:
@@ -239,31 +247,31 @@ def documento(paginas=None):
     a(tabla("Actividades del proceso propuesto: lo que hace la persona y lo que hace el SGCP",
             ["Responsable", "Lo hace la persona", "Lo hace el SGCP"],
             [[c, u or "—", s.replace("En SGCP: ", "").replace("En SGCP (app): ", "App: ") or "—"] for c, u, s in pares]))
-    a("### 3.5 Clases y modelo de datos\n")
-    a("El diagrama de clases tiene las entidades del dominio con las mismas propiedades que la API. El modelo "
-      "entidad-relación, en notación de Chen, está dividido en siete módulos (acceso, comercial, cobranza, producción, "
-      "inventario y frío, entregas, pesaje) que van completos en digital.\n")
-    a("\\salto\n")
-    a(figura("Diagrama de clases del SGCP", "F06_clases.png"))
-    a(figura("Modelo entidad-relación: vista general", "F07_der_general.png", "Vista general de los siete módulos; cada módulo tiene su diagrama detallado en digital."))
-    a("### 3.6 Comportamiento: un caso completo\n")
+    a("### 3.4 Clases\n")
+    a("El diagrama de clases tiene las entidades del dominio con las mismas propiedades que la API.\n")
+    a("\\nueva_hoja\n")
+    a(figura("Diagrama de clases del SGCP", "anexo/B_08.png", alto=7.4))
+    a("\\nueva_hoja\n")
+    a("### 3.5 Comportamiento: un caso completo\n")
     a("Del modelo de comportamiento se incluye la secuencia de CU09 Gestionar pedidos y la máquina de estados comercial "
-      "del pedido. Los diagramas de los otros catorce casos están en Diagramas_SGCP_Completo.pdf.\n")
-    a(figura("Diagrama de secuencia de CU09 Gestionar pedidos", "F08_secuencia_cu09.png"))
-    a(figura("Estados comerciales del pedido", "F09_estados_pedido.png"))
+      "del pedido. Los diagramas de los otros catorce casos están en el Anexo B.\n")
+    a("\\nueva_hoja\n")
+    a(figura("Diagrama de secuencia de CU09 Gestionar pedidos", "anexo/B_32.png", alto=7.4))
+    a("\\nueva_hoja\n")
+    a(figura("Estados comerciales del pedido", "anexo/B_70.png", alto=7.4))
 
     # 4 Patrones
     a("## 4. Patrones de diseño implementados (Entregable 3)\n")
-    a("El sistema implementa siete patrones. Todos están en el código de `main` y tienen comprobaciones automáticas.\n")
+    a("El sistema implementa siete patrones. Para cada uno se indica el problema que resuelve, el archivo donde está y un fragmento de su código.\n")
     PATRONES = [
         ("Builder", "Creacional", "Armar el pedido paso a paso desde la cotización aceptada, conservando el precio y el costo acordados para calcular el margen.",
-         "SGCPapi", "src/SGCP.Api/Patrones/Comercial/PedidoBuilder.cs", 34, 50, "P1_builder.png", 1,
+         "SGCPapi", "src/SGCP.Api/Patrones/Comercial/PedidoBuilder.cs", 42, 58, "P1_builder.png", 1,
          "`Construir()` no deja crear un pedido incompleto (sin cliente, cotización, fecha futura o detalles) y calcula el costo y el margen estimados con los valores congelados al confirmar."),
         ("Factory Method", "Creacional", "Crear el resultado de una orden de producción según sea faeneo (cortes frescos) o fabricación de un derivado, sin un if por tipo.",
-         "SGCPapi", "src/SGCP.Api/Patrones/Produccion/FabricaResultado.cs", 43, 64, "P2_factory_method.png", 2,
+         "SGCPapi", "src/SGCP.Api/Patrones/Produccion/FabricaResultado.cs", 55, 77, "P2_factory_method.png", 2,
          "Cada fábrica concreta valida que el producto sea de su familia; el selector elige la fábrica por el tipo de orden."),
         ("Strategy", "Comportamiento", "Autorizar el despacho según la condición comercial: contado pagado o crédito vigente con importe suficiente.",
-         "SGCPapi", "src/SGCP.Api/Patrones/Comercial/CondicionesDespacho.cs", 16, 41, "P3_strategy.png", 3,
+         "SGCPapi", "src/SGCP.Api/Patrones/Comercial/CondicionesDespacho.cs", 16, 45, "P3_strategy.png", 3,
          "Agregar una condición nueva es agregar una clase; el despacho no cambia."),
         ("Command", "Comportamiento", "Guardar cada recepción capturada sin conexión como una orden que se reintenta con la misma clave, sin duplicarse.",
          "SGCPuimovil", "app/src/main/java/bo/edu/univalle/sgcp/ComandoEnvio.kt", 60, 75, "P4_command.png", 3,
@@ -301,7 +309,6 @@ def documento(paginas=None):
         ("PDFsharp y Excel (OpenXML)", "Reportes, constancias de entrega y exportaciones"),
         ("Kotlin, Room y Android Studio", "Aplicación del repartidor con captura sin conexión"),
         ("Git y GitHub", "Cuatro repositorios, ramas por tarea, pull requests con merge commit"),
-        ("GitHub Actions", "Integración continua de la API contra MySQL y SQL Server"),
         ("StarUML, Balsamiq y Excel", "Diagramas, prototipos y gestión de sprints")]))
     a("### 5.2 Validaciones\n")
     a("Toda regla se valida en la API, no solo en la pantalla. Cada rechazo responde con un código estable y un mensaje que "
@@ -314,27 +321,23 @@ def documento(paginas=None):
         ("Cinco contraseñas fallidas bloquean la cuenta", "Bloqueo de cuenta (RF-12)"),
         ("Un perfil no ve reportes ajenos; el comprador solo los suyos", "`REPORTE_NO_PERMITIDO`, `SIN_PERMISO`"),
         ("La recepción sin conexión no se registra dos veces", "Clave única y versión base de la captura"),
-        ("Un registro con historial no se borra: va a la papelera", "`REGISTRO_ELIMINADO` al usarlo de nuevo")]))
-    a("### 5.3 Verificación automática\n")
-    a("El proyecto tiene un verificador propio que levanta la API sobre una base real y recorre los casos de uso. El 14 de "
-      "diciembre de 2026, sobre `main`, la API pasó **418 comprobaciones sin ningún fallo** (acceso, perfiles, cotizaciones, "
-      "sprints 2 a 4, eliminación y papelera, y clientes REST) y la web **46 comprobaciones** de compatibilidad con la API. "
-      "La aplicación Android tiene pruebas unitarias de la cola de recepciones y de las transiciones de estado.\n")
-    a("### 5.4 El sistema funcionando\n")
-    a("Las capturas siguientes son de la web real, levantada con la base de prueba del verificador y datos de ejemplo.\n")
-    for k, (titulo, img) in enumerate([("Resumen del administrador", "C1_resumen.png"), ("Cotizaciones con su estado", "C2_cotizaciones.png"),
-                        ("Pedido con margen estimado y aviso de emisión fiscal no habilitada", "C3_pedido.png"),
-                        ("Saldo del cliente: cargos menos pagos aplicados", "C4_cobranza.png"),
-                        ("Auditoría de las operaciones", "C5_auditoria.png")]):
-        if k % 2 == 0: a("\\salto\n")
-        a(figura(titulo, img, ancho=4.9))
+        ("Un registro con historial no se borra: va a la papelera", "`REGISTRO_ELIMINADO` al usarlo de nuevo"),
+        ("Lo pesado de los lotes de un animal no supera su peso de ingreso", "`PESO_SUPERA_ANIMAL`")]))
+    a("La última regla responde a cómo se trabaja el chancho: de un animal de 100 kg nunca salen 100 kg de cortes, porque "
+      "hay hueso y merma. El sistema suma lo pesado de los lotes de su orden de faeneo y rechaza el pesaje que pasaría de "
+      "ese peso; la diferencia que queda es la merma.\n")
+    a("Además, cada producto vendido se puede seguir hasta el chancho del que salió: el pedido reserva existencias de un "
+      "lote, el lote nace de una orden de producción y la orden de faeneo registra el animal, que solo entra a faeneo con "
+      "su control sanitario aprobado. En Almacén, cada existencia muestra su lote y su orden de origen, y el detalle de la "
+      "orden enlaza a la ficha del animal. Para que esto se cumpla también en la cámara, cada lote se guarda en su propia "
+      "bandeja con su etiqueta.\n")
 
     # 6 Planilla
     a("## 6. Planilla de gestión de sprints (Entregable 4)\n")
-    a("El proyecto se gestionó con Scrum y prácticas técnicas de XP (integración continua, pruebas automáticas y revisión "
-      "por pull request), según el trabajo «Elección de la mejor metodología ágil». La planilla `Gestion_Sprints_SGCP.xlsx` "
-      "tiene ocho hojas. Sus cifras son fórmulas sobre los datos de GitHub y "
-      f"git al {FECHA}. Las listas completas de pull requests y commits están en el archivo Excel.\n")
+    a("Gestionamos el proyecto con Scrum, en cinco sprints, como se decidió en el trabajo «Elección de la mejor "
+      "metodología ágil». Cada cambio entró al código por un pull request. La planilla `Gestion_Sprints_SGCP.xlsx` tiene "
+      f"ocho hojas y sus cifras salen de GitHub y git al {FECHA}; las listas completas de pull requests y commits están "
+      "en el archivo Excel.\n")
     R = H["Resumen"]
     i = next(k for k, r in enumerate(R) if r and r[0] == "Sprint")
     sprints = [r for r in R[i + 1:i + 7] if r and r[0]]
@@ -405,34 +408,62 @@ def documento(paginas=None):
     # 8 Equipo
     a("## 8. Organización y gestión del equipo\n")
     E = R[next(k for k, r in enumerate(R) if r and r[0] == "Parte") + 1:][:4]
-    a(tabla("Equipo Scrum según la planificación", ["Parte", "Integrante", "Rol Scrum", "Terreno"], [[r[0], r[2], r[3], r[1]] for r in E]))
-    cab, cuerpo = bloque("5.1")
-    total = {r[0]: r[-1] for r in cuerpo}
+    a("Nos organizamos en cuatro partes, cada una con un integrante responsable y un rol de Scrum.\n")
+    a(tabla("Equipo Scrum según la planificación", ["Parte", "Integrante", "Rol Scrum", "Área de trabajo"], [[r[0], r[2], r[3], r[1]] for r in E]))
+    # Commits de cada integrante por repositorio, de la hoja «4 Commits».
+    K = H["4 Commits"]
+    k0 = next(k for k, r in enumerate(K) if r and r[0] == "Repositorio")
+    cuenta = defaultdict(lambda: defaultdict(int))
+    for r in K[k0 + 1:]:
+        if len(r) > 5 and r[0].startswith("SGCP"): cuenta[r[5]][r[0]] += 1
+    aportes = [
+        ("Dario Haziel Tambo Parra", "Developer",
+         "API de producción, pagos y entregas; SQL Server como segundo motor; accesos por rol definitivos; eliminación de "
+         "registros y papelera en la API y la web; reservas e incidencias en la web; acceso del repartidor en la app. "
+         "Documentación: especificación, casos de uso, diagramas, DER, tareas finales e informe."),
+        ("Angel Sebastian Eguez Mur", "Developer",
+         "Pantallas web de producción, inventario, cobranza, transporte, entregas, reportes y portal del comprador; control "
+         "de frío y buscador en las listas. App Android con captura sin conexión. En la API: clientes REST, cámaras y "
+         "lugares de almacén, pesaje por unidad y mensajes de error de la orden de producción."),
+        ("Sofia Cuellar Roca", "Product Owner",
+         "Criterios de aceptación y guiones de prueba de los sprints 2 y 3, validación de los sprints 1 a 4 contra la API, matriz de "
+         "reportes por perfil y decisión sobre RF-11. En la API: seguimiento de cobros para Finanzas y reglas de órdenes "
+         "anuladas e incidencias."),
+        ("Victor Manuel Manrique Arancivia", "Scrum Master",
+         "Informes de estado de los sprints 2 y 3. En la API: roles jerárquicos y permisos, reportes por perfil y su diseño en "
+         "PDF, documentación Swagger, solicitudes de cotización del comprador, respaldo de MySQL, errores con detalle, "
+         "tablero comercial y devoluciones de señas. En la web: diseño visual, vistas por perfil, seguimiento de cobros y "
+         "tablero.")]
+    a("Además de cumplir su rol, cada integrante programó y documentó en los repositorios. La tabla siguiente resume el "
+      "aporte de cada uno, con sus commits en cada repositorio.\n")
+    a(tabla("Aporte de cada integrante a los repositorios", ["Integrante", "Rol", "Commits (API / web / Android / documentación)", "Aportes principales"],
+            [[n, rol, f"{sum(cuenta[n].values())} ({cuenta[n]['SGCPapi']} / {cuenta[n]['SGCPuiweb']} / {cuenta[n]['SGCPuimovil']} / {cuenta[n]['SGCPdocumentacion']})", t]
+             for n, rol, t in aportes],
+            "Commits en main de los cuatro repositorios, sin commits de fusión. Las reuniones con el cliente, la validación y "
+            "la revisión no dejan commits; por eso la Product Owner tiene pocos, aunque preparó y validó los sprints 1 a 4."))
     rev = next(r for r in C if r and r[0].startswith("PR con revisión cruzada"))
-    a("La planificación repartió el trabajo en cuatro partes fijas por sprint. La ejecución real, medida en la planilla, "
-      f"fue distinta: de {total.get('Total')} commits, {total.get('Dario Haziel Tambo Parra')} son de Dario Haziel Tambo Parra, "
-      f"{total.get('Angel Sebastian Eguez Mur')} de Angel Sebastian Eguez Mur, {total.get('Victor Manuel Manrique Arancivia')} de "
-      f"Victor Manuel Manrique Arancivia y {total.get('Sofia Cuellar Roca')} de Sofia Cuellar Roca. En el Sprint 5, de "
-      "corrección, la carga se concentró todavía más. Los commits no miden todo el trabajo (la validación, las reuniones con "
-      "el cliente y la revisión no dejan commits), pero muestran que el reparto planificado no se sostuvo.\n")
-    a(f"La regla del equipo dice que el autor no fusiona su propio pull request. Solo {rev[1]} de {rev[3]} pull requests "
-      f"({pct(rev[4])}) los fusionó otro integrante. En la planilla figura como lección aprendida.\n")
-    a("**Lo que aprendimos.** Planificar con partes fijas funciona si cada parte avanza al mismo ritmo; cuando una se "
-      "atrasa, las demás quedan bloqueadas. La API bloqueaba al resto, y por eso convenía que más de un integrante "
-      "conociera su código. La revisión cruzada tiene que estar en la Definición de Terminado y controlarse en cada pull "
-      "request, no al final del sprint.\n")
+    a(f"Acordamos que cada pull request lo fusione un integrante distinto de su autor. Lo cumplimos en {rev[1]} de los "
+      f"{rev[3]} pull requests fusionados ({pct(rev[4])}); los demás los fusionó su propio autor. En la planilla quedó "
+      "registrado como lección aprendida.\n")
+    a("**Lo que aprendimos.** Repartir el trabajo en partes fijas funciona mientras todas avancen al mismo ritmo. La web y "
+      "la aplicación dependen de la API, así que cuando la API se atrasaba, las otras partes esperaban; nos ayudó que varios "
+      "integrantes trabajaran también en la API. La revisión cruzada conviene controlarla en cada pull request y no al "
+      "final del sprint.\n")
 
     # 9 Conclusiones
     a("## 9. Conclusiones\n")
     a("1. Los cuatro entregables son vistas del mismo sistema: la especificación dice qué hacer, el diseño cómo se organiza, "
       "los patrones resuelven problemas concretos del código y la planilla muestra cómo se gestionó. Cada requerimiento "
-      "funcional se puede seguir hasta un caso de uso, un sprint y una sección del sistema (Tabla de la sección 7).")
-    a("2. El sistema ataca la causa del problema: el pedido nace de una cotización aceptada, el precio queda ligado al costo "
-      "del día, el margen se calcula al confirmar y el saldo de cada cliente es cargos menos pagos aplicados, siempre a la vista.")
-    a("3. La calidad se sostiene con verificación automática: 418 comprobaciones de la API y 46 de la web, sin fallos, más la "
-      "integración continua contra dos motores de base de datos.")
+      "funcional se puede seguir hasta un caso de uso, un sprint y una sección del sistema (sección 7).")
+    a("2. El sistema ataca la causa del problema: el pedido nace de una cotización aceptada, el dueño fija el precio y el "
+      "sistema lo compara con el costo registrado para mostrar el margen al confirmar, y el saldo de cada cliente es cargos menos pagos aplicados, siempre a la vista.")
+    a("3. Las reglas se validan en la API y no solo en la pantalla: cada rechazo devuelve un código y un mensaje que dicen "
+      "qué registro corregir, y la web y la aplicación muestran ese mismo mensaje (sección 5.2).")
     a("4. Como trabajo futuro quedan los requerimientos fuera de alcance (RF-09, RF-16 y RF-21) y la conexión con un "
-      "proveedor de facturación en línea, que se integra por el Adapter sin cambiar el resto del sistema.\n")
+      "proveedor de facturación en línea, que se integra por el Adapter sin cambiar el resto del sistema. En la entrevista, "
+      "el cliente nos dijo que, cuando anota la compra, anota el costo total de cada chancho. Registrar ese costo al dar de "
+      "alta el animal es la siguiente mejora: como cada venta ya se puede seguir hasta su animal, el sistema podría mostrar "
+      "cuánto se ganó con cada chancho.\n")
 
     # Referencias
     a("## Referencias\n")
@@ -446,15 +477,16 @@ def documento(paginas=None):
         a(r + "\n")
 
     # Anexo
-    a("## Anexo A. Documentos entregados en digital\n")
-    a(tabla("Archivos completos de los entregables", ["Entregable", "Archivo", "Contenido"], [
-        ("1. ERS", "ASA1 - Especificacion de Requerimientos - CRM Chancheria.pdf", "35 páginas: formato completo de la materia, interesados, RF y RNF, MoSCoW, verificación"),
-        ("2. Diseño", "Diagramas_SGCP_Completo.pdf", "84 páginas: todos los diagramas en tamaño legible"),
-        ("3. Patrones", "Patrones_de_Diseno_SGCP.pdf", "70 páginas: patrones creacionales, estructurales y de comportamiento"),
-        ("4. Sprints", "Gestion_Sprints_SGCP.xlsx", "Ocho hojas: resumen, planificación, distribución, PR, commits, control, perfil y requerimientos"),
-        ("Metodología", "Eleccion_metodologia_agil_SGCP.pdf", "Comparación de metodologías ágiles y justificación de Scrum con XP"),
-        ("Código", "Repositorios SGCPapi, SGCPuiweb, SGCPuimovil y SGCPdocumentacion", "Organización Sistema-de-Gestion-Comercial-Porcino en GitHub")]))
-
+    a("## Anexo B. Diagramas del sistema\n")
+    a("Este anexo reúne, uno por hoja, los diagramas que no están en la sección 3, en este orden: componentes, despliegue, "
+      "los BPMN del proceso actual y del propuesto en versión horizontal, el BPMN del proceso actual en versión vertical y, "
+      "por cada caso de uso, los diagramas de objetos, secuencia, colaboración y actividades; al final, los diagramas de "
+      "estados. Los diagramas más anchos van girados.\n")
+    en_seccion_3 = {"anexo/B_01.png", "anexo/B_07.png", "anexo/B_08.png", "anexo/B_32.png", "anexo/B_70.png"}
+    for archivo, titulo in json.load(open(FINALES / FIG / "anexo" / "anexo_b.json", encoding="utf-8")):
+        if archivo in en_seccion_3: continue
+        a("\\nueva_hoja\n")
+        a(figura(titulo, archivo, alto=7.4))
     texto = "\n".join(md)
     entradas = [(2 if l.startswith("### ") else 1, l.lstrip("# ").strip()) for l in texto.splitlines()
                 if l.startswith(("## ", "### ")) and l.strip() != "## Índice"]

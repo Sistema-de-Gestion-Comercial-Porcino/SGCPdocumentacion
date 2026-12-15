@@ -14,52 +14,53 @@ Informe final del proyecto
 @@INDICE|2|2.3 Requerimientos no funcionales|8
 @@INDICE|2|2.4 Priorización MoSCoW|8
 @@INDICE|1|3. Diseño del sistema (Entregable 2)|10
-@@INDICE|2|3.1 Arquitectura|10
-@@INDICE|2|3.2 Casos de uso general|12
-@@INDICE|2|3.3 Flujo del proceso actual (AS-IS)|14
-@@INDICE|2|3.4 Flujo del proceso propuesto (TO-BE)|16
-@@INDICE|2|3.5 Clases y modelo de datos|19
-@@INDICE|2|3.6 Comportamiento: un caso completo|22
-@@INDICE|1|4. Patrones de diseño implementados (Entregable 3)|25
-@@INDICE|2|4.1 Builder|25
-@@INDICE|2|4.2 Factory Method|27
-@@INDICE|2|4.3 Strategy|28
-@@INDICE|2|4.4 Command|29
-@@INDICE|2|4.5 State|30
-@@INDICE|2|4.6 Adapter|32
-@@INDICE|2|4.7 Facade|33
-@@INDICE|1|5. Implementación de la solución|35
-@@INDICE|2|5.1 Tecnologías y herramientas|35
-@@INDICE|2|5.2 Validaciones|35
-@@INDICE|2|5.3 Verificación automática|36
-@@INDICE|2|5.4 El sistema funcionando|36
-@@INDICE|1|6. Planilla de gestión de sprints (Entregable 4)|40
-@@INDICE|2|6.1 Resumen de los sprints|40
-@@INDICE|2|6.2 Planificación: Product Backlog repartido en sprints|40
-@@INDICE|2|6.3 Sprint Backlog del formato de la materia|41
-@@INDICE|2|6.4 Distribución del trabajo|43
-@@INDICE|2|6.5 Control del avance|44
-@@INDICE|1|7. Coherencia entre el diseño y el software|46
-@@INDICE|1|8. Organización y gestión del equipo|48
-@@INDICE|1|9. Conclusiones|49
-@@INDICE|1|Referencias|50
-@@INDICE|1|Anexo A. Documentos entregados en digital|51
+@@INDICE|2|3.1 Casos de uso general|10
+@@INDICE|2|3.2 Arquitectura|12
+@@INDICE|2|3.3 Flujo del proceso propuesto (TO-BE)|13
+@@INDICE|2|3.4 Clases|16
+@@INDICE|2|3.5 Comportamiento: un caso completo|18
+@@INDICE|1|4. Patrones de diseño implementados (Entregable 3)|21
+@@INDICE|2|4.1 Builder|21
+@@INDICE|2|4.2 Factory Method|23
+@@INDICE|2|4.3 Strategy|24
+@@INDICE|2|4.4 Command|25
+@@INDICE|2|4.5 State|26
+@@INDICE|2|4.6 Adapter|28
+@@INDICE|2|4.7 Facade|29
+@@INDICE|1|5. Implementación de la solución|31
+@@INDICE|2|5.1 Tecnologías y herramientas|31
+@@INDICE|2|5.2 Validaciones|31
+@@INDICE|1|6. Planilla de gestión de sprints (Entregable 4)|33
+@@INDICE|2|6.1 Resumen de los sprints|33
+@@INDICE|2|6.2 Planificación: Product Backlog repartido en sprints|33
+@@INDICE|2|6.3 Sprint Backlog del formato de la materia|34
+@@INDICE|2|6.4 Distribución del trabajo|36
+@@INDICE|2|6.5 Control del avance|37
+@@INDICE|1|7. Coherencia entre el diseño y el software|39
+@@INDICE|1|8. Organización y gestión del equipo|41
+@@INDICE|1|9. Conclusiones|44
+@@INDICE|1|Referencias|45
+@@INDICE|1|Anexo B. Diagramas del sistema|46
 
 ## 1. Introducción
 
-Este informe presenta el Sistema de Gestión Comercial Porcino (SGCP), un CRM de ventas para una chanchería de Santa Cruz de la Sierra que compra canales y medias canales, las desposta en cortes y los vende a carnicerías de mercado, chicharronerías, restaurantes, pensiones, revendedores y consumidores finales. Reúne en un solo documento los cuatro entregables del Proyecto integrador: la especificación de requerimientos, el modelo de diseño, los patrones de diseño implementados y la planilla de gestión de los sprints, y muestra que los cuatro corresponden al mismo sistema.
+Este informe presenta el Sistema de Gestión Comercial Porcino (SGCP), que desarrollamos para una chanchería de Santa Cruz de la Sierra. El negocio compra cerdos ya faenados, enteros o por mitades, los corta en piezas para la venta y los vende a carnicerías de mercado, chicharronerías, restaurantes, pensiones, revendedores y consumidores finales. El SGCP ordena esa venta de principio a fin: cotizaciones, pedidos, producción, inventario, entregas y cobranza.
+
+El informe reúne los cuatro entregables del Proyecto integrador: la especificación de requerimientos, el modelo de diseño, los patrones de diseño implementados y la planilla de gestión de los sprints. Los cuatro describen el mismo sistema, y la sección 7 muestra cómo se conectan.
 
 ### 1.1 Problema
 
-La venta ocurre dentro del canal personal del dueño, por WhatsApp o por llamada. El precio se acuerda de memoria, separado del costo de reposición del día, y lo despachado se anota en un cuaderno por orden de salida, no por cliente: el saldo de cada cliente solo se conoce cuando el propio cliente lo reconoce. En Santa Cruz el margen entre mayorista y consumidor es de 13,3 Bs/kg, el más alto del país, y el precio en gancho varió cerca de 26 % en seis semanas de 2025: equivocarse en el precio o en el saldo cuesta dinero.
+Hoy el dueño vende por WhatsApp o por teléfono. El precio se acuerda de memoria, sin compararlo con lo que le costó el producto ese día, y lo que sale se anota en un cuaderno en el orden en que se despacha, no por cliente. Por eso no se sabe cuánto debe cada cliente hasta que el propio cliente lo confirma.
+
+Equivocarse en el precio o en el saldo cuesta dinero. En Santa Cruz, la diferencia entre el precio mayorista y el precio al consumidor es de 13,3 Bs/kg, la más alta del país, y el precio en gancho (el precio por kilo del cerdo ya faenado, que se entrega colgado de un gancho) varió cerca de 26 % en seis semanas de 2025.
 
 ### 1.2 Objetivo y condición de diseño
 
-El objetivo del producto es que cargar un pedido tome menos tiempo que anotarlo en el cuaderno, con el precio ligado al costo del día y el saldo de cada cliente a la vista. La condición central del diseño es la del documento del caso: *si cargar un pedido toma más tiempo que anotarlo, el sistema no se usa*. El riesgo principal es de adopción, no tecnológico, y por eso cada decisión de este informe se mide contra ese criterio.
+El objetivo es que registrar un pedido en el SGCP tome menos tiempo que anotarlo en el cuaderno, que el dueño vea cuánto gana con el precio que pone y que el saldo de cada cliente esté siempre a la vista. El documento del caso lo resume así: *si cargar un pedido toma más tiempo que anotarlo, el sistema no se usa*. El mayor riesgo del proyecto, entonces, es que el negocio no adopte el sistema, y las decisiones de diseño de este informe se tomaron con ese criterio.
 
 ### 1.3 Contenido del informe
 
-La sección 2 resume la especificación (entregable 1); la 3, el diseño (entregable 2); la 4, los patrones (entregable 3); la 5, la implementación; la 6, la planilla de sprints (entregable 4); la 7, la coherencia entre diseño y software; y la 8, la organización del equipo. Los documentos completos, que suman unas 190 páginas, se entregan en formato digital y se listan en el Anexo A.
+La sección 2 resume la especificación de requerimientos (entregable 1); la 3, el diseño (entregable 2); la 4, los patrones de diseño (entregable 3); la 5, la implementación; la 6, la planilla de sprints (entregable 4); la 7, la relación entre el diseño y el software; y la 8, cómo se organizó el equipo. El Anexo B reúne, uno por hoja, los diagramas que no van en la sección 3.
 
 ## 2. Especificación de requerimientos (Entregable 1)
 
@@ -151,50 +152,23 @@ La priorización usa MoSCoW (Clegg y Barker, 1994; Agile Business Consortium, 20
 
 ## 3. Diseño del sistema (Entregable 2)
 
-El modelo de diseño está hecho en StarUML: casos de uso, clases, quince casos con secuencia, actividad, colaboración y objetos, dieciocho máquinas de estados, componentes, despliegue, BPMN y el modelo entidad-relación. El juego completo (84 páginas) está en el archivo Diagramas_SGCP_Completo.pdf. En esta sección van los diagramas generales, cada uno con una tabla que detalla su contenido.
+El modelo de diseño está hecho en StarUML: casos de uso, clases, quince casos con secuencia, actividad, colaboración y objetos, dieciocho máquinas de estados, componentes, despliegue y BPMN. Esta sección incluye, cada uno en su hoja, los diagramas principales: casos de uso, el proceso propuesto en BPMN vertical, clases y un caso de uso completo (secuencia y estados del pedido). Los demás diagramas, también uno por hoja, están en el Anexo B.
 
-### 3.1 Arquitectura
-
-El SGCP tiene una API central y dos clientes. Las reglas de negocio y los permisos están en la API; la web y la aplicación Android la consumen.
-
-**Tabla 5**
-
-*Componentes del sistema*
-
-| Componente | Tecnología | Responsabilidad |
-|---|---|---|
-| SGCPapi | ASP.NET Core 10, Entity Framework Core; MySQL y SQL Server | Modelo de datos, reglas de negocio, permisos por rol con JWT, auditoría y reportes en PDF y Excel. |
-| SGCPuiweb | ASP.NET Core MVC con vistas Razor | Pantallas de los nueve perfiles; cada menú y botón pide el mismo permiso que exige la API. |
-| SGCPuimovil | Android en Kotlin con Room (SQLite) | Aplicación del repartidor: descarga sus entregas y registra la recepción con evidencia, aun sin conexión. |
-| Integración continua | GitHub Actions | Cada pull request de la API compila y corre el verificador contra MySQL y SQL Server. |
-
-**Figura 1**
-
-*Diagrama de componentes*
-
-![Diagrama de componentes](../../02_Ingenieria_de_Software/Tareas_finales/Informe_final_figuras/F02_componentes.png)
-
-**Figura 2**
-
-*Diagrama de despliegue*
-
-![Diagrama de despliegue](../../02_Ingenieria_de_Software/Tareas_finales/Informe_final_figuras/F03_despliegue.png)
-
-### 3.2 Casos de uso general
+### 3.1 Casos de uso general
 
 El diagrama tiene nueve actores y quince casos de uso, numerados de arriba hacia abajo. Superadministrador, Propietario y Administrador forman una jerarquía: cada nivel hereda los casos del inferior y suma los propios.
 
-\salto
+\nueva_hoja
 
-**Figura 3**
+**Figura 1**
 
 *Diagrama de casos de uso general del SGCP*
 
-![Diagrama de casos de uso general del SGCP](../../02_Ingenieria_de_Software/Tareas_finales/Informe_final_figuras/F01_casos_de_uso.png)
+![Diagrama de casos de uso general del SGCP|ancho=6.5](../../02_Ingenieria_de_Software/Tareas_finales/Informe_final_figuras/anexo/B_01.png)
 
 *Nota.* Los casos de uso y sus actores se detallan en la tabla siguiente.
 
-**Tabla 6**
+**Tabla 5**
 
 *Casos de uso, actores, requisitos y sección del sistema que los implementa*
 
@@ -216,46 +190,37 @@ El diagrama tiene nueve actores y quince casos de uso, numerados de arriba hacia
 | CU14 | Gestionar reportes | Administrador, Ventas, Finanzas, Comprador, Producción, Almacén, Responsable de entrega | RF15 | Reportes · Mis reportes · Constancia de entrega |
 | CU15 | Consultar auditoría | Propietario | RF13 | Auditoría |
 
-### 3.3 Flujo del proceso actual (AS-IS)
+### 3.2 Arquitectura
 
-El BPMN del proceso actual muestra cómo trabaja hoy la chanchería, sin sistema: todo es tarea manual y el registro es el cuaderno.
+El SGCP tiene una API central y dos clientes. Las reglas de negocio y los permisos están en la API; la web y la aplicación Android la consumen.
 
-\salto
+**Tabla 6**
 
-**Figura 4**
+*Componentes del sistema*
 
-*BPMN del proceso actual (AS-IS)*
+| Componente | Tecnología | Responsabilidad |
+|---|---|---|
+| SGCPapi | ASP.NET Core 10, Entity Framework Core; MySQL y SQL Server | Modelo de datos, reglas de negocio, permisos por rol con JWT, auditoría y reportes en PDF y Excel. |
+| SGCPuiweb | ASP.NET Core MVC con vistas Razor | Pantallas de los nueve perfiles; cada menú y botón pide el mismo permiso que exige la API. |
+| SGCPuimovil | Android en Kotlin con Room (SQLite) | Aplicación del repartidor: descarga sus entregas y registra la recepción con evidencia, aun sin conexión. |
 
-![BPMN del proceso actual (AS-IS)](../../02_Ingenieria_de_Software/Tareas_finales/Informe_final_figuras/F04_bpmn_actual.png)
+Los diagramas de componentes y de despliegue están en el Anexo B.
 
-*Nota.* La figura va girada para aprovechar la hoja. Sus actividades, por responsable, están en la tabla siguiente.
+### 3.3 Flujo del proceso propuesto (TO-BE)
+
+El BPMN propuesto muestra el negocio de la chanchería con el SGCP: las tareas de usuario las hace una persona y las tareas de servicio las resuelve el sistema (validar, calcular, guardar y auditar). Indica también dónde actúa cada patrón de diseño (Builder, Strategy, Factory Method y Facade). Va en su versión vertical; la horizontal está en el Anexo B.
+
+\nueva_hoja
+
+**Figura 2**
+
+*BPMN del proceso propuesto (TO-BE) con el SGCP, versión vertical*
+
+![BPMN del proceso propuesto (TO-BE) con el SGCP, versión vertical|ancho=2.06](../../02_Ingenieria_de_Software/Tareas_finales/Informe_final_figuras/anexo/B_07.png)
+
+\nueva_hoja
 
 **Tabla 7**
-
-*Actividades del proceso actual por responsable*
-
-| Responsable | Actividades (todas manuales) |
-|---|---|
-| Ventas / cobranza | 1) Revisar costos y definir precios; 2) Ajustar costo o precio; 3) Anotar lista vigente; 4) Recibir solicitud y ofrecer precio / condiciones; 5) Anotar pedido aceptado y fecha; 6) Anotar rechazo; no crear pedido; 7) Ajustar y volver a cotizar; 8) Anotar seña a cuenta; 9) Proponer fecha viable al cliente; 10) Comunicar incidencia y acordar solución y efecto de seña; 11) Registrar sustitución / fecha y revisar reservas; 12) Cancelar; liberar reservas y resolver seña según acuerdo; 13) Calcular productos; añadir solo servicio acordado y prestado; 14) Recibir saldo al contado, considerando seña; 15) Autorizar crédito y vencimiento; resolver servicio por separado; 16) Anotar dinero recibido por concepto; actualizar saldo; 17) Mantener pendiente; esperar pago o acuerdo autorizado; 18) Emitir comprobante según práctica aplicable; 19) Anotar condición del comprobante; 20) Revisar cargos, seña y pagos aplicados; 21) Registrar pedido y saldo cerrados; 22) Conservar deuda y vencimiento; entrega cerrada; 23) Contactar cliente y anotar gestión; 24) Anotar abono y recalcular saldo; 25) Acordar próxima fecha de seguimiento |
-| Almacén | 1) Revisar stock apto del detalle; 2) Separar producto para el pedido; 3) Verificar todos los detalles, cantidades y aptitud; 4) Abastecer y recibir insumos; esperar disponibilidad; 5) Bloquear animal / lote; anotar motivo e incidencia; 6) Verificar producto, tipo de corte / derivado, lote, cantidad y aptitud; 7) Anotar entrada física y existencia; 8) Anotar retraso al vencer la fecha; informar faltante; 9) Retener lote rechazado y registrar incidencia |
-| Producción | 1) Revisar preparación o recepción necesaria; 2) Programar preparación y esperar turno acordado; 3) Identificar animal y registrar control sanitario humano; 4) Faenar / despostar; anotar cortes obtenidos y sus pesos; 5) Fabricar el derivado solicitado con insumos disponibles; 6) Identificar derivado obtenido, producto y lote; 7) Registrar fin real; entregar lotes a Almacén |
-| Responsable de entrega | 1) Preparar retiro y hoja de despacho; 2) Coordinar ruta, transporte y responsable; 3) Verificar conservación y cadena de frío; 4) Entregar; verificar peso y receptor; 5) Anotar observación y acordar corrección; 6) Anotar entrega y constancia de recepción |
-
-### 3.4 Flujo del proceso propuesto (TO-BE)
-
-El BPMN propuesto muestra el mismo negocio con el SGCP: las tareas de usuario las hace una persona y las tareas de servicio las resuelve el sistema (validar, calcular, guardar y auditar). Indica también dónde actúa cada patrón de diseño (Builder, Strategy, Factory Method y Facade).
-
-\salto
-
-**Figura 5**
-
-*BPMN del proceso propuesto (TO-BE) con el SGCP*
-
-![BPMN del proceso propuesto (TO-BE) con el SGCP](../../02_Ingenieria_de_Software/Tareas_finales/Informe_final_figuras/F05_bpmn_propuesto.png)
-
-*Nota.* Las actividades, por responsable, están en la tabla siguiente.
-
-**Tabla 8**
 
 *Actividades del proceso propuesto: lo que hace la persona y lo que hace el SGCP*
 
@@ -306,47 +271,45 @@ El BPMN propuesto muestra el mismo negocio con el SGCP: las tareas de usuario la
 | Repartidor | Registrar la recepción: receptor, peso, conformidad y fotos | App: guardar la captura en el teléfono si no hay señal y enviarla al volver |
 | Repartidor | — | validar clave única y versión; registrar la recepción una sola vez |
 
-### 3.5 Clases y modelo de datos
+### 3.4 Clases
 
-El diagrama de clases tiene las entidades del dominio con las mismas propiedades que la API. El modelo entidad-relación, en notación de Chen, está dividido en siete módulos (acceso, comercial, cobranza, producción, inventario y frío, entregas, pesaje) que van completos en digital.
+El diagrama de clases tiene las entidades del dominio con las mismas propiedades que la API.
 
-\salto
+\nueva_hoja
 
-**Figura 6**
+**Figura 3**
 
 *Diagrama de clases del SGCP*
 
-![Diagrama de clases del SGCP](../../02_Ingenieria_de_Software/Tareas_finales/Informe_final_figuras/F06_clases.png)
+![Diagrama de clases del SGCP|ancho=6.21](../../02_Ingenieria_de_Software/Tareas_finales/Informe_final_figuras/anexo/B_08.png)
 
-**Figura 7**
+\nueva_hoja
 
-*Modelo entidad-relación: vista general*
+### 3.5 Comportamiento: un caso completo
 
-![Modelo entidad-relación: vista general](../../02_Ingenieria_de_Software/Tareas_finales/Informe_final_figuras/F07_der_general.png)
+Del modelo de comportamiento se incluye la secuencia de CU09 Gestionar pedidos y la máquina de estados comercial del pedido. Los diagramas de los otros catorce casos están en el Anexo B.
 
-*Nota.* Vista general de los siete módulos; cada módulo tiene su diagrama detallado en digital.
+\nueva_hoja
 
-### 3.6 Comportamiento: un caso completo
-
-Del modelo de comportamiento se incluye la secuencia de CU09 Gestionar pedidos y la máquina de estados comercial del pedido. Los diagramas de los otros catorce casos están en Diagramas_SGCP_Completo.pdf.
-
-**Figura 8**
+**Figura 4**
 
 *Diagrama de secuencia de CU09 Gestionar pedidos*
 
-![Diagrama de secuencia de CU09 Gestionar pedidos](../../02_Ingenieria_de_Software/Tareas_finales/Informe_final_figuras/F08_secuencia_cu09.png)
+![Diagrama de secuencia de CU09 Gestionar pedidos|ancho=5.82](../../02_Ingenieria_de_Software/Tareas_finales/Informe_final_figuras/anexo/B_32.png)
 
-**Figura 9**
+\nueva_hoja
+
+**Figura 5**
 
 *Estados comerciales del pedido*
 
-![Estados comerciales del pedido](../../02_Ingenieria_de_Software/Tareas_finales/Informe_final_figuras/F09_estados_pedido.png)
+![Estados comerciales del pedido|ancho=1.0](../../02_Ingenieria_de_Software/Tareas_finales/Informe_final_figuras/anexo/B_70.png)
 
 ## 4. Patrones de diseño implementados (Entregable 3)
 
-El sistema implementa siete patrones. Todos están en el código de `main` y tienen comprobaciones automáticas.
+El sistema implementa siete patrones. Para cada uno se indica el problema que resuelve, el archivo donde está y un fragmento de su código.
 
-**Tabla 9**
+**Tabla 8**
 
 *Patrones de diseño y el problema que resuelve cada uno*
 
@@ -364,13 +327,13 @@ El sistema implementa siete patrones. Todos están en el código de `main` y tie
 
 **Problema.** Armar el pedido paso a paso desde la cotización aceptada, conservando el precio y el costo acordados para calcular el margen. **Solución.** `Construir()` no deja crear un pedido incompleto (sin cliente, cotización, fecha futura o detalles) y calcula el costo y el margen estimados con los valores congelados al confirmar.
 
-**Figura 10**
+**Figura 6**
 
 *Estructura del patrón Builder aplicada al SGCP*
 
 ![Estructura del patrón Builder aplicada al SGCP|ancho=4.99](../../02_Ingenieria_de_Software/Tareas_finales/Informe_final_figuras/P1_builder.png)
 
-*Fragmento de código* (C#, SGCPapi `src/SGCP.Api/Patrones/Comercial/PedidoBuilder.cs`, líneas 34 a 50):
+*Fragmento de código* (C#, SGCPapi `src/SGCP.Api/Patrones/Comercial/PedidoBuilder.cs`, líneas 42 a 58):
 
 ```
     public Pedido Construir()
@@ -381,7 +344,7 @@ El sistema implementa siete patrones. Todos están en el código de `main` y tie
             || pedido.CotizacionId == Guid.Empty
             || string.IsNullOrWhiteSpace(pedido.Codigo)
             || pedido.FechaComprometida <= DateTime.UtcNow)
-            throw new ReglaException("PEDIDO_INCOMPLETO", "Revisa el cliente, cotización, fecha y detalles.", 400);
+            throw new ReglaException("PEDIDO_INCOMPLETO", "Revisa el cliente, cotización, fecha y detalles.", 400).ConDetalle("FechaComprometida", null, "Pedido " + pedido.Codigo);
         construido = true;
         pedido.Fecha = DateTime.UtcNow;
         pedido.EstadoComercial = EstadoComercial.CONFIRMADO;
@@ -396,13 +359,13 @@ El sistema implementa siete patrones. Todos están en el código de `main` y tie
 
 **Problema.** Crear el resultado de una orden de producción según sea faeneo (cortes frescos) o fabricación de un derivado, sin un if por tipo. **Solución.** Cada fábrica concreta valida que el producto sea de su familia; el selector elige la fábrica por el tipo de orden.
 
-**Figura 11**
+**Figura 7**
 
 *Estructura del patrón Factory Method aplicada al SGCP*
 
 ![Estructura del patrón Factory Method aplicada al SGCP|ancho=5.43](../../02_Ingenieria_de_Software/Tareas_finales/Informe_final_figuras/P2_factory_method.png)
 
-*Fragmento de código* (C#, SGCPapi `src/SGCP.Api/Patrones/Produccion/FabricaResultado.cs`, líneas 43 a 64):
+*Fragmento de código* (C#, SGCPapi `src/SGCP.Api/Patrones/Produccion/FabricaResultado.cs`, líneas 55 a 77):
 
 ```
 public class FabricaFaeneo : FabricaResultado
@@ -426,20 +389,21 @@ public class SelectorFabrica(IEnumerable<FabricaResultado> fabricas)
 {
     private readonly IReadOnlyDictionary<TipoOrdenProduccion, FabricaResultado> disponibles = fabricas.ToDictionary(x => x.Tipo);
     public FabricaResultado Para(TipoOrdenProduccion tipo) => disponibles.TryGetValue(tipo, out var fabrica)
-        ? fabrica : throw new ReglaException("TIPO_NO_IMPLEMENTADO", "Tipo de producción no disponible.", 400);
+        ? fabrica : throw new ReglaException("TIPO_NO_IMPLEMENTADO", $"El tipo de producción {tipo} no está disponible.", 400);
+}
 ```
 
 ### 4.3 Strategy
 
 **Problema.** Autorizar el despacho según la condición comercial: contado pagado o crédito vigente con importe suficiente. **Solución.** Agregar una condición nueva es agregar una clase; el despacho no cambia.
 
-**Figura 12**
+**Figura 8**
 
 *Estructura del patrón Strategy aplicada al SGCP*
 
 ![Estructura del patrón Strategy aplicada al SGCP|ancho=5.5](../../02_Ingenieria_de_Software/Tareas_finales/Informe_final_figuras/P3_strategy.png)
 
-*Fragmento de código* (C#, SGCPapi `src/SGCP.Api/Patrones/Comercial/CondicionesDespacho.cs`, líneas 16 a 41):
+*Fragmento de código* (C#, SGCPapi `src/SGCP.Api/Patrones/Comercial/CondicionesDespacho.cs`, líneas 16 a 45):
 
 ```
 public class CondicionContado : IEstrategiaCondicion
@@ -448,7 +412,7 @@ public class CondicionContado : IEstrategiaCondicion
     public void Validar(CondicionPago condicion, decimal saldo)
     {
         if (saldo > 0)
-            throw new ReglaException("PAGO_PENDIENTE", "El despacho al contado requiere el pago completo.");
+            throw new ReglaException("PAGO_PENDIENTE", "El despacho al contado requiere el pago completo.").ConDetalle("CondicionPago", saldo, "Condición de pago del pedido seleccionado");
     }
 }
 
@@ -457,8 +421,12 @@ public class CondicionCredito : IEstrategiaCondicion
     public FormaPago Modalidad => FormaPago.CREDITO_ACORDADO;
     public void Validar(CondicionPago condicion, decimal saldo)
     {
-        if (condicion.Vencimiento is null || condicion.Vencimiento <= DateTime.UtcNow || condicion.ImporteAutorizado < saldo)
-            throw new ReglaException("CREDITO_NO_AUTORIZADO", "Se requiere crédito vigente con importe suficiente y vencimiento acordado.");
+        if (condicion.Vencimiento is null || condicion.Vencimiento <= DateTime.UtcNow)
+            throw new ReglaException("CREDITO_NO_AUTORIZADO", "El crédito del pedido no tiene un vencimiento vigente. Acuerda y registra un vencimiento antes de despachar.")
+                .ConDetalle("Vencimiento", condicion.Vencimiento, "Condición de pago del pedido seleccionado");
+        if (condicion.ImporteAutorizado < saldo)
+            throw new ReglaException("CREDITO_NO_AUTORIZADO", $"El saldo del pedido ({saldo:0.00}) supera el crédito autorizado ({condicion.ImporteAutorizado:0.00}). Revisa el acuerdo o registra el pago faltante.")
+                .ConDetalle("ImporteAutorizado", condicion.ImporteAutorizado, "Condición de pago del pedido seleccionado");
     }
 }
 
@@ -466,7 +434,7 @@ public class SelectorCondicion(IEnumerable<IEstrategiaCondicion> estrategias)
 {
     private readonly IReadOnlyDictionary<FormaPago, IEstrategiaCondicion> disponibles = estrategias.ToDictionary(x => x.Modalidad);
     public IEstrategiaCondicion Para(FormaPago forma) => disponibles.TryGetValue(forma, out var estrategia)
-        ? estrategia : throw new ReglaException("CONDICION_NO_DISPONIBLE", "La condición de pago no está implementada.");
+        ? estrategia : throw new ReglaException("CONDICION_NO_DISPONIBLE", "La condición de pago no está implementada.").ConDetalle("CondicionPago", null, "Condición de pago del pedido seleccionado");
 }
 ```
 
@@ -474,7 +442,7 @@ public class SelectorCondicion(IEnumerable<IEstrategiaCondicion> estrategias)
 
 **Problema.** Guardar cada recepción capturada sin conexión como una orden que se reintenta con la misma clave, sin duplicarse. **Solución.** La orden lleva todo lo necesario para ejecutarse después; la cola la reintenta hasta que el servidor responda.
 
-**Figura 13**
+**Figura 9**
 
 *Estructura del patrón Command aplicada al SGCP*
 
@@ -505,7 +473,7 @@ class ComandoRecepcion(
 
 **Problema.** Controlar los estados de envío de cada captura (pendiente, enviando, confirmada, en conflicto, descartada) sin transiciones inválidas. **Solución.** Cada estado decide qué eventos acepta; un evento no permitido lanza `TransicionInvalida`.
 
-**Figura 14**
+**Figura 10**
 
 *Estructura del patrón State aplicada al SGCP*
 
@@ -551,7 +519,7 @@ object Enviando : EstadoEnvio {
 
 **Problema.** Hablar con un proveedor de facturación en línea sin acoplarse a él; mientras no haya proveedor, el adaptador «no configurado» registra la operación sin comprobante. **Solución.** Cuando se elija un proveedor del SIN, se agrega otro adaptador con la misma interfaz y el resto del sistema no cambia.
 
-**Figura 15**
+**Figura 11**
 
 *Estructura del patrón Adapter aplicada al SGCP*
 
@@ -579,7 +547,7 @@ public sealed class ProveedorFiscalNoConfiguradoAdapter : IProveedorFiscal
 
 **Problema.** Una sola entrada para los reportes, que cruzan clientes, pedidos, pagos, producción y entregas, y respetan el alcance de cada perfil. **Solución.** La matriz dice qué reportes ve cada perfil; el comprador siempre queda limitado a su propio cliente.
 
-**Figura 16**
+**Figura 12**
 
 *Estructura del patrón Facade aplicada al SGCP*
 
@@ -610,7 +578,7 @@ public class ReportesFacade(SgcpContext db, ActorActual actor)
 
 ### 5.1 Tecnologías y herramientas
 
-**Tabla 10**
+**Tabla 9**
 
 *Tecnologías usadas y para qué*
 
@@ -623,14 +591,13 @@ public class ReportesFacade(SgcpContext db, ActorActual actor)
 | PDFsharp y Excel (OpenXML) | Reportes, constancias de entrega y exportaciones |
 | Kotlin, Room y Android Studio | Aplicación del repartidor con captura sin conexión |
 | Git y GitHub | Cuatro repositorios, ramas por tarea, pull requests con merge commit |
-| GitHub Actions | Integración continua de la API contra MySQL y SQL Server |
 | StarUML, Balsamiq y Excel | Diagramas, prototipos y gestión de sprints |
 
 ### 5.2 Validaciones
 
 Toda regla se valida en la API, no solo en la pantalla. Cada rechazo responde con un código estable y un mensaje que dice qué registro y qué hacer; la web lo muestra junto al campo. Algunos ejemplos:
 
-**Tabla 11**
+**Tabla 10**
 
 *Ejemplos de validaciones de negocio*
 
@@ -644,58 +611,19 @@ Toda regla se valida en la API, no solo en la pantalla. Cada rechazo responde co
 | Un perfil no ve reportes ajenos; el comprador solo los suyos | `REPORTE_NO_PERMITIDO`, `SIN_PERMISO` |
 | La recepción sin conexión no se registra dos veces | Clave única y versión base de la captura |
 | Un registro con historial no se borra: va a la papelera | `REGISTRO_ELIMINADO` al usarlo de nuevo |
+| Lo pesado de los lotes de un animal no supera su peso de ingreso | `PESO_SUPERA_ANIMAL` |
 
-### 5.3 Verificación automática
+La última regla responde a cómo se trabaja el chancho: de un animal de 100 kg nunca salen 100 kg de cortes, porque hay hueso y merma. El sistema suma lo pesado de los lotes de su orden de faeneo y rechaza el pesaje que pasaría de ese peso; la diferencia que queda es la merma.
 
-El proyecto tiene un verificador propio que levanta la API sobre una base real y recorre los casos de uso. El 14 de diciembre de 2026, sobre `main`, la API pasó **418 comprobaciones sin ningún fallo** (acceso, perfiles, cotizaciones, sprints 2 a 4, eliminación y papelera, y clientes REST) y la web **46 comprobaciones** de compatibilidad con la API. La aplicación Android tiene pruebas unitarias de la cola de recepciones y de las transiciones de estado.
-
-### 5.4 El sistema funcionando
-
-Las capturas siguientes son de la web real, levantada con la base de prueba del verificador y datos de ejemplo.
-
-\salto
-
-**Figura 17**
-
-*Resumen del administrador*
-
-![Resumen del administrador|ancho=4.9](../../02_Ingenieria_de_Software/Tareas_finales/Informe_final_figuras/C1_resumen.png)
-
-**Figura 18**
-
-*Cotizaciones con su estado*
-
-![Cotizaciones con su estado|ancho=4.9](../../02_Ingenieria_de_Software/Tareas_finales/Informe_final_figuras/C2_cotizaciones.png)
-
-\salto
-
-**Figura 19**
-
-*Pedido con margen estimado y aviso de emisión fiscal no habilitada*
-
-![Pedido con margen estimado y aviso de emisión fiscal no habilitada|ancho=4.9](../../02_Ingenieria_de_Software/Tareas_finales/Informe_final_figuras/C3_pedido.png)
-
-**Figura 20**
-
-*Saldo del cliente: cargos menos pagos aplicados*
-
-![Saldo del cliente: cargos menos pagos aplicados|ancho=4.9](../../02_Ingenieria_de_Software/Tareas_finales/Informe_final_figuras/C4_cobranza.png)
-
-\salto
-
-**Figura 21**
-
-*Auditoría de las operaciones*
-
-![Auditoría de las operaciones|ancho=4.9](../../02_Ingenieria_de_Software/Tareas_finales/Informe_final_figuras/C5_auditoria.png)
+Además, cada producto vendido se puede seguir hasta el chancho del que salió: el pedido reserva existencias de un lote, el lote nace de una orden de producción y la orden de faeneo registra el animal, que solo entra a faeneo con su control sanitario aprobado. En Almacén, cada existencia muestra su lote y su orden de origen, y el detalle de la orden enlaza a la ficha del animal. Para que esto se cumpla también en la cámara, cada lote se guarda en su propia bandeja con su etiqueta.
 
 ## 6. Planilla de gestión de sprints (Entregable 4)
 
-El proyecto se gestionó con Scrum y prácticas técnicas de XP (integración continua, pruebas automáticas y revisión por pull request), según el trabajo «Elección de la mejor metodología ágil». La planilla `Gestion_Sprints_SGCP.xlsx` tiene ocho hojas. Sus cifras son fórmulas sobre los datos de GitHub y git al 14 de diciembre de 2026. Las listas completas de pull requests y commits están en el archivo Excel.
+Gestionamos el proyecto con Scrum, en cinco sprints, como se decidió en el trabajo «Elección de la mejor metodología ágil». Cada cambio entró al código por un pull request. La planilla `Gestion_Sprints_SGCP.xlsx` tiene ocho hojas y sus cifras salen de GitHub y git al 15 de diciembre de 2026; las listas completas de pull requests y commits están en el archivo Excel.
 
 ### 6.1 Resumen de los sprints
 
-**Tabla 12**
+**Tabla 11**
 
 *Sprints del proyecto con su resultado*
 
@@ -705,14 +633,14 @@ El proyecto se gestionó con Scrum y prácticas técnicas de XP (integración co
 | 2 | Saber qué cortes hay y si están aptos antes de comprometerlos | 07/11/2026 | 17/11/2026 | 4 | 5 | 25 % | Terminado |
 | 3 | Conocer el saldo de cada cliente y entregar con evidencia aun sin conexión | 11/11/2026 | 17/11/2026 | 4 | 5 | 50 % | Terminado |
 | 4 | Que el dueño vea márgenes y cobranza, y el comprador sus pedidos | 11/11/2026 | 23/11/2026 | 26 | 39 | 35 % | Terminado |
-| 5 | Cerrar lo observado en la revisión y dejar los accesos por rol definitivos | 23/11/2026 | 14/12/2026 | 57 | 238 | 18 % | Terminado |
-| Total |  | 05/11/2026 | 14/12/2026 | 94 | 307 | 24 % |  |
+| 5 | Cerrar lo observado en la revisión y dejar los accesos por rol definitivos | 23/11/2026 | 14/12/2026 | 67 | 408 | 28 % | Terminado |
+| Total |  | 05/11/2026 | 14/12/2026 | 104 | 477 | 31 % |  |
 
 *Nota.* PR: pull requests fusionados. Revisión cruzada: PR fusionados por un integrante distinto de su autor.
 
 ### 6.2 Planificación: Product Backlog repartido en sprints
 
-**Tabla 13**
+**Tabla 12**
 
 *Planificación de los sprints*
 
@@ -736,7 +664,7 @@ El proyecto se gestionó con Scrum y prácticas técnicas de XP (integración co
 
 Es la hoja «Requerimientos» del formato de proyecto de la materia, con el parámetro de aceptación y la prioridad de cada requerimiento en su sprint.
 
-**Tabla 14**
+**Tabla 13**
 
 *Sprint Backlog: requerimientos por sprint*
 
@@ -769,7 +697,7 @@ Es la hoja «Requerimientos» del formato de proyecto de la materia, con el par�
 
 ### 6.4 Distribución del trabajo
 
-**Tabla 15**
+**Tabla 14**
 
 *Tarea de cada integrante en cada sprint*
 
@@ -791,38 +719,38 @@ Es la hoja «Requerimientos» del formato de proyecto de la materia, con el par�
 | S4-P2 | Angel Sebastian Eguez Mur | Developer | Pantallas de reportes, portal del comprador y constancia | 5 | 4 | Terminado |
 | S4-P3 | Sofia Cuellar Roca | Product Owner | Matriz de reportes por perfil y decisión sobre RF-11 | 6 | 5 | Terminado |
 | S4-P4 | Victor Manuel Manrique Arancivia | Scrum Master | Roles jerárquicos, Swagger, pruebas HTTP, interfaz visual y paquete de entrega | 10 | 6 | Terminado |
-| S5-P1 | Dario Haziel Tambo Parra | Developer | Correcciones de la revisión del Sprint 2, accesos por rol y casos de uso numerados | 190 | 46 | Terminado |
-| S5-P2 | Angel Sebastian Eguez Mur | Developer | Frío por lote o entrega, rechazo y recepción de lotes, anulación de cargos, interfaz de la app | 43 | 6 | Terminado |
+| S5-P1 | Dario Haziel Tambo Parra | Developer | Correcciones de la revisión del Sprint 2, accesos por rol y casos de uso numerados | 193 | 47 | Terminado |
+| S5-P2 | Angel Sebastian Eguez Mur | Developer | Frío por lote o entrega, rechazo y recepción de lotes, anulación de cargos, interfaz de la app | 107 | 13 | Terminado |
 | S5-P3 | Sofia Cuellar Roca | Product Owner | Consulta al docente y validación de lo pendiente | 0 | 0 | Terminado |
-| S5-P4 | Victor Manuel Manrique Arancivia | Scrum Master | Permisos de Finanzas, seguimiento de cobros, respaldo de MySQL y reportes PDF | 5 | 5 | Terminado |
+| S5-P4 | Victor Manuel Manrique Arancivia | Scrum Master | Permisos de Finanzas, seguimiento de cobros, respaldo de MySQL y reportes PDF | 108 | 7 | Terminado |
 
 ### 6.5 Control del avance
 
-**Tabla 16**
+**Tabla 15**
 
 *Commits por integrante y sprint*
 
 | Integrante | Sprint 1 | Sprint 2 | Sprint 3 | Sprint 4 | Sprint 5 | Total |
 |---|---|---|---|---|---|---|
-| Dario Haziel Tambo Parra | 17 | 2 | 0 | 18 | 190 | 227 |
-| Angel Sebastian Eguez Mur | 1 | 1 | 3 | 5 | 43 | 53 |
+| Dario Haziel Tambo Parra | 17 | 2 | 0 | 18 | 193 | 230 |
+| Angel Sebastian Eguez Mur | 1 | 1 | 3 | 5 | 107 | 117 |
 | Sofia Cuellar Roca | 2 | 1 | 1 | 6 | 0 | 10 |
-| Victor Manuel Manrique Arancivia | 0 | 1 | 1 | 10 | 5 | 17 |
-| Total | 20 | 5 | 5 | 39 | 238 | 307 |
+| Victor Manuel Manrique Arancivia | 0 | 1 | 1 | 10 | 108 | 120 |
+| Total | 20 | 5 | 5 | 39 | 408 | 477 |
 
-**Tabla 17**
+**Tabla 16**
 
 *Pull requests fusionados por integrante y sprint*
 
 | Integrante | Sprint 1 | Sprint 2 | Sprint 3 | Sprint 4 | Sprint 5 | Total |
 |---|---|---|---|---|---|---|
-| Dario Haziel Tambo Parra | 0 | 1 | 0 | 11 | 46 | 58 |
-| Angel Sebastian Eguez Mur | 1 | 1 | 2 | 4 | 6 | 14 |
+| Dario Haziel Tambo Parra | 0 | 1 | 0 | 11 | 47 | 59 |
+| Angel Sebastian Eguez Mur | 1 | 1 | 2 | 4 | 13 | 21 |
 | Sofia Cuellar Roca | 2 | 1 | 1 | 5 | 0 | 9 |
-| Victor Manuel Manrique Arancivia | 0 | 1 | 1 | 6 | 5 | 13 |
-| Total | 3 | 4 | 4 | 26 | 57 | 94 |
+| Victor Manuel Manrique Arancivia | 0 | 1 | 1 | 6 | 7 | 15 |
+| Total | 3 | 4 | 4 | 26 | 67 | 104 |
 
-**Figura 22**
+**Figura 13**
 
 *Avance acumulado de commits y pull requests por día*
 
@@ -830,7 +758,7 @@ Es la hoja «Requerimientos» del formato de proyecto de la materia, con el par�
 
 *Nota.* Elaborado con la hoja «5 Control» de la planilla.
 
-**Tabla 18**
+**Tabla 17**
 
 *Incidencias detectadas y acciones correctivas*
 
@@ -849,7 +777,7 @@ Es la hoja «Requerimientos» del formato de proyecto de la materia, con el par�
 
 La tabla sigue cada requerimiento funcional desde la especificación hasta el caso de uso, el sprint en que se construyó, la sección del sistema que lo implementa y cómo se verifica. La justificación de los requerimientos fuera de alcance está en la Tabla 4.
 
-**Tabla 19**
+**Tabla 18**
 
 *Del requerimiento al software*
 
@@ -879,29 +807,44 @@ La tabla sigue cada requerimiento funcional desde la especificación hasta el ca
 
 ## 8. Organización y gestión del equipo
 
-**Tabla 20**
+Nos organizamos en cuatro partes, cada una con un integrante responsable y un rol de Scrum.
+
+**Tabla 19**
 
 *Equipo Scrum según la planificación*
 
-| Parte | Integrante | Rol Scrum | Terreno |
+| Parte | Integrante | Rol Scrum | Área de trabajo |
 |---|---|---|---|
 | P1 | Dario Haziel Tambo Parra | Developer | SGCPapi: modelo de datos, reglas, permisos y endpoints |
 | P2 | Angel Sebastian Eguez Mur | Developer | SGCPuiweb y SGCPuimovil: web MVC y app Android |
 | P3 | Sofia Cuellar Roca | Product Owner | Backlog, criterios de aceptación, guiones y validación |
 | P4 | Victor Manuel Manrique Arancivia | Scrum Master | Planificación, diagramas, pruebas, versión y entrega |
 
-La planificación repartió el trabajo en cuatro partes fijas por sprint. La ejecución real, medida en la planilla, fue distinta: de 307 commits, 227 son de Dario Haziel Tambo Parra, 53 de Angel Sebastian Eguez Mur, 17 de Victor Manuel Manrique Arancivia y 10 de Sofia Cuellar Roca. En el Sprint 5, de corrección, la carga se concentró todavía más. Los commits no miden todo el trabajo (la validación, las reuniones con el cliente y la revisión no dejan commits), pero muestran que el reparto planificado no se sostuvo.
+Además de cumplir su rol, cada integrante programó y documentó en los repositorios. La tabla siguiente resume el aporte de cada uno, con sus commits en cada repositorio.
 
-La regla del equipo dice que el autor no fusiona su propio pull request. Solo 23 de 94 pull requests (24 %) los fusionó otro integrante. En la planilla figura como lección aprendida.
+**Tabla 20**
 
-**Lo que aprendimos.** Planificar con partes fijas funciona si cada parte avanza al mismo ritmo; cuando una se atrasa, las demás quedan bloqueadas. La API bloqueaba al resto, y por eso convenía que más de un integrante conociera su código. La revisión cruzada tiene que estar en la Definición de Terminado y controlarse en cada pull request, no al final del sprint.
+*Aporte de cada integrante a los repositorios*
+
+| Integrante | Rol | Commits (API / web / Android / documentación) | Aportes principales |
+|---|---|---|---|
+| Dario Haziel Tambo Parra | Developer | 230 (99 / 77 / 7 / 47) | API de producción, pagos y entregas; SQL Server como segundo motor; accesos por rol definitivos; eliminación de registros y papelera en la API y la web; reservas e incidencias en la web; acceso del repartidor en la app. Documentación: especificación, casos de uso, diagramas, DER, tareas finales e informe. |
+| Angel Sebastian Eguez Mur | Developer | 117 (40 / 69 / 5 / 3) | Pantallas web de producción, inventario, cobranza, transporte, entregas, reportes y portal del comprador; control de frío y buscador en las listas. App Android con captura sin conexión. En la API: clientes REST, cámaras y lugares de almacén, pesaje por unidad y mensajes de error de la orden de producción. |
+| Sofia Cuellar Roca | Product Owner | 10 (4 / 0 / 0 / 6) | Criterios de aceptación y guiones de prueba de los sprints 2 y 3, validación de los sprints 1 a 4 contra la API, matriz de reportes por perfil y decisión sobre RF-11. En la API: seguimiento de cobros para Finanzas y reglas de órdenes anuladas e incidencias. |
+| Victor Manuel Manrique Arancivia | Scrum Master | 120 (99 / 19 / 0 / 2) | Informes de estado de los sprints 2 y 3. En la API: roles jerárquicos y permisos, reportes por perfil y su diseño en PDF, documentación Swagger, solicitudes de cotización del comprador, respaldo de MySQL, errores con detalle, tablero comercial y devoluciones de señas. En la web: diseño visual, vistas por perfil, seguimiento de cobros y tablero. |
+
+*Nota.* Commits en main de los cuatro repositorios, sin commits de fusión. Las reuniones con el cliente, la validación y la revisión no dejan commits; por eso la Product Owner tiene pocos, aunque preparó y validó los sprints 1 a 4.
+
+Acordamos que cada pull request lo fusione un integrante distinto de su autor. Lo cumplimos en 32 de los 104 pull requests fusionados (31 %); los demás los fusionó su propio autor. En la planilla quedó registrado como lección aprendida.
+
+**Lo que aprendimos.** Repartir el trabajo en partes fijas funciona mientras todas avancen al mismo ritmo. La web y la aplicación dependen de la API, así que cuando la API se atrasaba, las otras partes esperaban; nos ayudó que varios integrantes trabajaran también en la API. La revisión cruzada conviene controlarla en cada pull request y no al final del sprint.
 
 ## 9. Conclusiones
 
-1. Los cuatro entregables son vistas del mismo sistema: la especificación dice qué hacer, el diseño cómo se organiza, los patrones resuelven problemas concretos del código y la planilla muestra cómo se gestionó. Cada requerimiento funcional se puede seguir hasta un caso de uso, un sprint y una sección del sistema (Tabla de la sección 7).
-2. El sistema ataca la causa del problema: el pedido nace de una cotización aceptada, el precio queda ligado al costo del día, el margen se calcula al confirmar y el saldo de cada cliente es cargos menos pagos aplicados, siempre a la vista.
-3. La calidad se sostiene con verificación automática: 418 comprobaciones de la API y 46 de la web, sin fallos, más la integración continua contra dos motores de base de datos.
-4. Como trabajo futuro quedan los requerimientos fuera de alcance (RF-09, RF-16 y RF-21) y la conexión con un proveedor de facturación en línea, que se integra por el Adapter sin cambiar el resto del sistema.
+1. Los cuatro entregables son vistas del mismo sistema: la especificación dice qué hacer, el diseño cómo se organiza, los patrones resuelven problemas concretos del código y la planilla muestra cómo se gestionó. Cada requerimiento funcional se puede seguir hasta un caso de uso, un sprint y una sección del sistema (sección 7).
+2. El sistema ataca la causa del problema: el pedido nace de una cotización aceptada, el dueño fija el precio y el sistema lo compara con el costo registrado para mostrar el margen al confirmar, y el saldo de cada cliente es cargos menos pagos aplicados, siempre a la vista.
+3. Las reglas se validan en la API y no solo en la pantalla: cada rechazo devuelve un código y un mensaje que dicen qué registro corregir, y la web y la aplicación muestran ese mismo mensaje (sección 5.2).
+4. Como trabajo futuro quedan los requerimientos fuera de alcance (RF-09, RF-16 y RF-21) y la conexión con un proveedor de facturación en línea, que se integra por el Adapter sin cambiar el resto del sistema. En la entrevista, el cliente nos dijo que, cuando anota la compra, anota el costo total de cada chancho. Registrar ese costo al dar de alta el animal es la siguiente mejora: como cada venta ya se puede seguir hasta su animal, el sistema podría mostrar cuánto se ganó con cada chancho.
 
 ## Referencias
 
@@ -919,17 +862,654 @@ Sommerville, I. (2011). *Ingeniería de software* (9.ª ed.). Pearson Educación
 
 Tambo Parra, D. H., Eguez Mur, A. S., Cuellar Roca, S., & Manrique Arancivia, V. M. (2026). *Sistema de Gestión Comercial Porcino* [Repositorios de software y documentación]. GitHub, organización Sistema-de-Gestion-Comercial-Porcino.
 
-## Anexo A. Documentos entregados en digital
+## Anexo B. Diagramas del sistema
 
-**Tabla 21**
+Este anexo reúne, uno por hoja, los diagramas que no están en la sección 3, en este orden: componentes, despliegue, los BPMN del proceso actual y del propuesto en versión horizontal, el BPMN del proceso actual en versión vertical y, por cada caso de uso, los diagramas de objetos, secuencia, colaboración y actividades; al final, los diagramas de estados. Los diagramas más anchos van girados.
 
-*Archivos completos de los entregables*
+\nueva_hoja
 
-| Entregable | Archivo | Contenido |
-|---|---|---|
-| 1. ERS | ASA1 - Especificacion de Requerimientos - CRM Chancheria.pdf | 35 páginas: formato completo de la materia, interesados, RF y RNF, MoSCoW, verificación |
-| 2. Diseño | Diagramas_SGCP_Completo.pdf | 84 páginas: todos los diagramas en tamaño legible |
-| 3. Patrones | Patrones_de_Diseno_SGCP.pdf | 70 páginas: patrones creacionales, estructurales y de comportamiento |
-| 4. Sprints | Gestion_Sprints_SGCP.xlsx | Ocho hojas: resumen, planificación, distribución, PR, commits, control, perfil y requerimientos |
-| Metodología | Eleccion_metodologia_agil_SGCP.pdf | Comparación de metodologías ágiles y justificación de Scrum con XP |
-| Código | Repositorios SGCPapi, SGCPuiweb, SGCPuimovil y SGCPdocumentacion | Organización Sistema-de-Gestion-Comercial-Porcino en GitHub |
+**Figura 14**
+
+*Diagrama de componentes*
+
+![Diagrama de componentes|ancho=5.44](../../02_Ingenieria_de_Software/Tareas_finales/Informe_final_figuras/anexo/B_02.png)
+
+\nueva_hoja
+
+**Figura 15**
+
+*Diagrama de despliegue*
+
+![Diagrama de despliegue|ancho=6.5](../../02_Ingenieria_de_Software/Tareas_finales/Informe_final_figuras/anexo/B_03.png)
+
+\nueva_hoja
+
+**Figura 16**
+
+*BPMN del proceso actual (AS-IS), versión horizontal*
+
+![BPMN del proceso actual (AS-IS), versión horizontal|ancho=2.07](../../02_Ingenieria_de_Software/Tareas_finales/Informe_final_figuras/anexo/B_04.png)
+
+\nueva_hoja
+
+**Figura 17**
+
+*BPMN del proceso propuesto (TO-BE), versión horizontal*
+
+![BPMN del proceso propuesto (TO-BE), versión horizontal|ancho=6.13](../../02_Ingenieria_de_Software/Tareas_finales/Informe_final_figuras/anexo/B_05.png)
+
+\nueva_hoja
+
+**Figura 18**
+
+*BPMN del proceso actual (AS-IS), versión vertical*
+
+![BPMN del proceso actual (AS-IS), versión vertical|ancho=1.53](../../02_Ingenieria_de_Software/Tareas_finales/Informe_final_figuras/anexo/B_06.png)
+
+\nueva_hoja
+
+**Figura 19**
+
+*Diagrama de objetos de CU01: cuenta de comprador y sesión con permisos propios*
+
+![Diagrama de objetos de CU01: cuenta de comprador y sesión con permisos propios|ancho=3.92](../../02_Ingenieria_de_Software/Tareas_finales/Informe_final_figuras/anexo/B_09.png)
+
+\nueva_hoja
+
+**Figura 20**
+
+*Diagrama de objetos de CU02: cuenta de Propietario creada por el Superadministrador*
+
+![Diagrama de objetos de CU02: cuenta de Propietario creada por el Superadministrador|ancho=3.99](../../02_Ingenieria_de_Software/Tareas_finales/Informe_final_figuras/anexo/B_10.png)
+
+\nueva_hoja
+
+**Figura 21**
+
+*Diagrama de objetos de CU03: usuario administrado con permisos explícitos*
+
+![Diagrama de objetos de CU03: usuario administrado con permisos explícitos|ancho=3.92](../../02_Ingenieria_de_Software/Tareas_finales/Informe_final_figuras/anexo/B_11.png)
+
+\nueva_hoja
+
+**Figura 22**
+
+*Diagrama de objetos de CU04: rol FINANZAS delegado por el Propietario*
+
+![Diagrama de objetos de CU04: rol FINANZAS delegado por el Propietario|ancho=3.99](../../02_Ingenieria_de_Software/Tareas_finales/Informe_final_figuras/anexo/B_12.png)
+
+\nueva_hoja
+
+**Figura 23**
+
+*Diagrama de objetos de CU05: cliente consultado y su historial comercial*
+
+![Diagrama de objetos de CU05: cliente consultado y su historial comercial|ancho=2.31](../../02_Ingenieria_de_Software/Tareas_finales/Informe_final_figuras/anexo/B_13.png)
+
+\nueva_hoja
+
+**Figura 24**
+
+*Diagrama de objetos de CU06: catálogo de un corte y un derivado*
+
+![Diagrama de objetos de CU06: catálogo de un corte y un derivado|ancho=3.92](../../02_Ingenieria_de_Software/Tareas_finales/Informe_final_figuras/anexo/B_14.png)
+
+\nueva_hoja
+
+**Figura 25**
+
+*Diagrama de objetos de CU07: costo y precio vigentes para un corte identificado*
+
+![Diagrama de objetos de CU07: costo y precio vigentes para un corte identificado|ancho=3.92](../../02_Ingenieria_de_Software/Tareas_finales/Informe_final_figuras/anexo/B_15.png)
+
+\nueva_hoja
+
+**Figura 26**
+
+*Diagrama de objetos de CU08: cotización con corte y derivado seleccionados*
+
+![Diagrama de objetos de CU08: cotización con corte y derivado seleccionados|ancho=5.46](../../02_Ingenieria_de_Software/Tareas_finales/Informe_final_figuras/anexo/B_16.png)
+
+\nueva_hoja
+
+**Figura 27**
+
+*Diagrama de objetos de CU09: pedido confirmado con una seña sin resolver*
+
+![Diagrama de objetos de CU09: pedido confirmado con una seña sin resolver|ancho=3.92](../../02_Ingenieria_de_Software/Tareas_finales/Informe_final_figuras/anexo/B_17.png)
+
+\nueva_hoja
+
+**Figura 28**
+
+*Diagrama de objetos de CU10: resultados reales por corte y derivado, pendientes de ingreso*
+
+![Diagrama de objetos de CU10: resultados reales por corte y derivado, pendientes de ingreso|ancho=5.57](../../02_Ingenieria_de_Software/Tareas_finales/Informe_final_figuras/anexo/B_18.png)
+
+\nueva_hoja
+
+**Figura 29**
+
+*Diagrama de objetos de CU11: entrada recibida, reserva y disponible*
+
+![Diagrama de objetos de CU11: entrada recibida, reserva y disponible|ancho=5.51](../../02_Ingenieria_de_Software/Tareas_finales/Informe_final_figuras/anexo/B_19.png)
+
+\nueva_hoja
+
+**Figura 30**
+
+*Diagrama de objetos de CU12: seña aplicada y deuda conservada*
+
+![Diagrama de objetos de CU12: seña aplicada y deuda conservada|ancho=3.85](../../02_Ingenieria_de_Software/Tareas_finales/Informe_final_figuras/anexo/B_20.png)
+
+\nueva_hoja
+
+**Figura 31**
+
+*Diagrama de objetos de CU13: reparto y recepción sincronizada*
+
+![Diagrama de objetos de CU13: reparto y recepción sincronizada|ancho=3.92](../../02_Ingenieria_de_Software/Tareas_finales/Informe_final_figuras/anexo/B_21.png)
+
+\nueva_hoja
+
+**Figura 32**
+
+*Diagrama de objetos de CU14: datos autorizados que alimentan un reporte*
+
+![Diagrama de objetos de CU14: datos autorizados que alimentan un reporte|ancho=3.92](../../02_Ingenieria_de_Software/Tareas_finales/Informe_final_figuras/anexo/B_22.png)
+
+\nueva_hoja
+
+**Figura 33**
+
+*Diagrama de objetos de CU15: historial de auditoría consultado por el Propietario*
+
+![Diagrama de objetos de CU15: historial de auditoría consultado por el Propietario|ancho=3.95](../../02_Ingenieria_de_Software/Tareas_finales/Informe_final_figuras/anexo/B_23.png)
+
+\nueva_hoja
+
+**Figura 34**
+
+*Diagrama de secuencia de CU01 Gestionar acceso*
+
+![Diagrama de secuencia de CU01 Gestionar acceso|ancho=5.82](../../02_Ingenieria_de_Software/Tareas_finales/Informe_final_figuras/anexo/B_24.png)
+
+\nueva_hoja
+
+**Figura 35**
+
+*Diagrama de secuencia de CU02 Administrar cuentas de nivel superior*
+
+![Diagrama de secuencia de CU02 Administrar cuentas de nivel superior|ancho=5.82](../../02_Ingenieria_de_Software/Tareas_finales/Informe_final_figuras/anexo/B_25.png)
+
+\nueva_hoja
+
+**Figura 36**
+
+*Diagrama de secuencia de CU03 Administrar usuarios*
+
+![Diagrama de secuencia de CU03 Administrar usuarios|ancho=5.82](../../02_Ingenieria_de_Software/Tareas_finales/Informe_final_figuras/anexo/B_26.png)
+
+\nueva_hoja
+
+**Figura 37**
+
+*Diagrama de secuencia de CU04 Delegar rol de Finanzas*
+
+![Diagrama de secuencia de CU04 Delegar rol de Finanzas|ancho=6.5](../../02_Ingenieria_de_Software/Tareas_finales/Informe_final_figuras/anexo/B_27.png)
+
+\nueva_hoja
+
+**Figura 38**
+
+*Diagrama de secuencia de CU05 Gestionar clientes*
+
+![Diagrama de secuencia de CU05 Gestionar clientes|ancho=6.19](../../02_Ingenieria_de_Software/Tareas_finales/Informe_final_figuras/anexo/B_28.png)
+
+\nueva_hoja
+
+**Figura 39**
+
+*Diagrama de secuencia de CU06 Gestionar productos*
+
+![Diagrama de secuencia de CU06 Gestionar productos|ancho=6.0](../../02_Ingenieria_de_Software/Tareas_finales/Informe_final_figuras/anexo/B_29.png)
+
+\nueva_hoja
+
+**Figura 40**
+
+*Diagrama de secuencia de CU07 Gestión de costos*
+
+![Diagrama de secuencia de CU07 Gestión de costos|ancho=6.5](../../02_Ingenieria_de_Software/Tareas_finales/Informe_final_figuras/anexo/B_30.png)
+
+\nueva_hoja
+
+**Figura 41**
+
+*Diagrama de secuencia de CU08 Gestión de cotizaciones*
+
+![Diagrama de secuencia de CU08 Gestión de cotizaciones|ancho=5.2](../../02_Ingenieria_de_Software/Tareas_finales/Informe_final_figuras/anexo/B_31.png)
+
+\nueva_hoja
+
+**Figura 42**
+
+*Diagrama de secuencia de CU10 Gestionar producción*
+
+![Diagrama de secuencia de CU10 Gestionar producción|ancho=3.43](../../02_Ingenieria_de_Software/Tareas_finales/Informe_final_figuras/anexo/B_33.png)
+
+\nueva_hoja
+
+**Figura 43**
+
+*Diagrama de secuencia de CU11 Gestionar inventario*
+
+![Diagrama de secuencia de CU11 Gestionar inventario|ancho=4.94](../../02_Ingenieria_de_Software/Tareas_finales/Informe_final_figuras/anexo/B_34.png)
+
+\nueva_hoja
+
+**Figura 44**
+
+*Diagrama de secuencia de CU12 Gestionar pagos y cobranza*
+
+![Diagrama de secuencia de CU12 Gestionar pagos y cobranza|ancho=4.44](../../02_Ingenieria_de_Software/Tareas_finales/Informe_final_figuras/anexo/B_35.png)
+
+\nueva_hoja
+
+**Figura 45**
+
+*Diagrama de secuencia de CU13 Gestionar transporte y entregas*
+
+![Diagrama de secuencia de CU13 Gestionar transporte y entregas|ancho=3.99](../../02_Ingenieria_de_Software/Tareas_finales/Informe_final_figuras/anexo/B_36.png)
+
+\nueva_hoja
+
+**Figura 46**
+
+*Diagrama de secuencia de CU14 Gestionar reportes*
+
+![Diagrama de secuencia de CU14 Gestionar reportes|ancho=6.5](../../02_Ingenieria_de_Software/Tareas_finales/Informe_final_figuras/anexo/B_37.png)
+
+\nueva_hoja
+
+**Figura 47**
+
+*Diagrama de secuencia de CU15 Consultar auditoría*
+
+![Diagrama de secuencia de CU15 Consultar auditoría|ancho=6.5](../../02_Ingenieria_de_Software/Tareas_finales/Informe_final_figuras/anexo/B_38.png)
+
+\nueva_hoja
+
+**Figura 48**
+
+*Diagrama de colaboración de CU01 Gestionar acceso*
+
+![Diagrama de colaboración de CU01 Gestionar acceso|ancho=4.84](../../02_Ingenieria_de_Software/Tareas_finales/Informe_final_figuras/anexo/B_39.png)
+
+\nueva_hoja
+
+**Figura 49**
+
+*Diagrama de colaboración de CU02 Administrar cuentas de nivel superior*
+
+![Diagrama de colaboración de CU02 Administrar cuentas de nivel superior|ancho=4.84](../../02_Ingenieria_de_Software/Tareas_finales/Informe_final_figuras/anexo/B_40.png)
+
+\nueva_hoja
+
+**Figura 50**
+
+*Diagrama de colaboración de CU03 Administrar usuarios*
+
+![Diagrama de colaboración de CU03 Administrar usuarios|ancho=4.84](../../02_Ingenieria_de_Software/Tareas_finales/Informe_final_figuras/anexo/B_41.png)
+
+\nueva_hoja
+
+**Figura 51**
+
+*Diagrama de colaboración de CU04 Delegar rol de Finanzas*
+
+![Diagrama de colaboración de CU04 Delegar rol de Finanzas|ancho=5.59](../../02_Ingenieria_de_Software/Tareas_finales/Informe_final_figuras/anexo/B_42.png)
+
+\nueva_hoja
+
+**Figura 52**
+
+*Diagrama de colaboración de CU05 Gestionar clientes*
+
+![Diagrama de colaboración de CU05 Gestionar clientes|ancho=5.14](../../02_Ingenieria_de_Software/Tareas_finales/Informe_final_figuras/anexo/B_43.png)
+
+\nueva_hoja
+
+**Figura 53**
+
+*Diagrama de colaboración de CU06 Gestionar productos*
+
+![Diagrama de colaboración de CU06 Gestionar productos|ancho=4.98](../../02_Ingenieria_de_Software/Tareas_finales/Informe_final_figuras/anexo/B_44.png)
+
+\nueva_hoja
+
+**Figura 54**
+
+*Diagrama de colaboración de CU07 Gestión de costos*
+
+![Diagrama de colaboración de CU07 Gestión de costos|ancho=5.58](../../02_Ingenieria_de_Software/Tareas_finales/Informe_final_figuras/anexo/B_45.png)
+
+\nueva_hoja
+
+**Figura 55**
+
+*Diagrama de colaboración de CU08 Gestión de cotizaciones*
+
+![Diagrama de colaboración de CU08 Gestión de cotizaciones|ancho=4.5](../../02_Ingenieria_de_Software/Tareas_finales/Informe_final_figuras/anexo/B_46.png)
+
+\nueva_hoja
+
+**Figura 56**
+
+*Diagrama de colaboración de CU09 Gestionar pedidos*
+
+![Diagrama de colaboración de CU09 Gestionar pedidos|ancho=4.84](../../02_Ingenieria_de_Software/Tareas_finales/Informe_final_figuras/anexo/B_47.png)
+
+\nueva_hoja
+
+**Figura 57**
+
+*Diagrama de colaboración de CU10 Gestionar producción*
+
+![Diagrama de colaboración de CU10 Gestionar producción|ancho=3.96](../../02_Ingenieria_de_Software/Tareas_finales/Informe_final_figuras/anexo/B_48.png)
+
+\nueva_hoja
+
+**Figura 58**
+
+*Diagrama de colaboración de CU11 Gestionar inventario*
+
+![Diagrama de colaboración de CU11 Gestionar inventario|ancho=4.78](../../02_Ingenieria_de_Software/Tareas_finales/Informe_final_figuras/anexo/B_49.png)
+
+\nueva_hoja
+
+**Figura 59**
+
+*Diagrama de colaboración de CU12 Gestionar pagos y cobranza*
+
+![Diagrama de colaboración de CU12 Gestionar pagos y cobranza|ancho=4.61](../../02_Ingenieria_de_Software/Tareas_finales/Informe_final_figuras/anexo/B_50.png)
+
+\nueva_hoja
+
+**Figura 60**
+
+*Diagrama de colaboración de CU13 Gestionar transporte y entregas*
+
+![Diagrama de colaboración de CU13 Gestionar transporte y entregas|ancho=4.24](../../02_Ingenieria_de_Software/Tareas_finales/Informe_final_figuras/anexo/B_51.png)
+
+\nueva_hoja
+
+**Figura 61**
+
+*Diagrama de colaboración de CU14 Gestionar reportes*
+
+![Diagrama de colaboración de CU14 Gestionar reportes|ancho=5.4](../../02_Ingenieria_de_Software/Tareas_finales/Informe_final_figuras/anexo/B_52.png)
+
+\nueva_hoja
+
+**Figura 62**
+
+*Diagrama de colaboración de CU15 Consultar auditoría*
+
+![Diagrama de colaboración de CU15 Consultar auditoría|ancho=5.4](../../02_Ingenieria_de_Software/Tareas_finales/Informe_final_figuras/anexo/B_53.png)
+
+\nueva_hoja
+
+**Figura 63**
+
+*Diagrama de actividades de CU01 Gestionar acceso*
+
+![Diagrama de actividades de CU01 Gestionar acceso|ancho=6.09](../../02_Ingenieria_de_Software/Tareas_finales/Informe_final_figuras/anexo/B_54.png)
+
+\nueva_hoja
+
+**Figura 64**
+
+*Diagrama de actividades de CU02 Administrar cuentas de nivel superior*
+
+![Diagrama de actividades de CU02 Administrar cuentas de nivel superior|ancho=6.09](../../02_Ingenieria_de_Software/Tareas_finales/Informe_final_figuras/anexo/B_55.png)
+
+\nueva_hoja
+
+**Figura 65**
+
+*Diagrama de actividades de CU03 Administrar usuarios*
+
+![Diagrama de actividades de CU03 Administrar usuarios|ancho=6.09](../../02_Ingenieria_de_Software/Tareas_finales/Informe_final_figuras/anexo/B_56.png)
+
+\nueva_hoja
+
+**Figura 66**
+
+*Diagrama de actividades de CU04 Delegar rol de Finanzas*
+
+![Diagrama de actividades de CU04 Delegar rol de Finanzas|ancho=5.29](../../02_Ingenieria_de_Software/Tareas_finales/Informe_final_figuras/anexo/B_57.png)
+
+\nueva_hoja
+
+**Figura 67**
+
+*Diagrama de actividades de CU05 Gestionar clientes*
+
+![Diagrama de actividades de CU05 Gestionar clientes|ancho=6.09](../../02_Ingenieria_de_Software/Tareas_finales/Informe_final_figuras/anexo/B_58.png)
+
+\nueva_hoja
+
+**Figura 68**
+
+*Diagrama de actividades de CU06 Gestionar productos*
+
+![Diagrama de actividades de CU06 Gestionar productos|ancho=6.09](../../02_Ingenieria_de_Software/Tareas_finales/Informe_final_figuras/anexo/B_59.png)
+
+\nueva_hoja
+
+**Figura 69**
+
+*Diagrama de actividades de CU07 Gestión de costos*
+
+![Diagrama de actividades de CU07 Gestión de costos|ancho=5.29](../../02_Ingenieria_de_Software/Tareas_finales/Informe_final_figuras/anexo/B_60.png)
+
+\nueva_hoja
+
+**Figura 70**
+
+*Diagrama de actividades de CU08 Gestión de cotizaciones*
+
+![Diagrama de actividades de CU08 Gestión de cotizaciones|ancho=6.09](../../02_Ingenieria_de_Software/Tareas_finales/Informe_final_figuras/anexo/B_61.png)
+
+\nueva_hoja
+
+**Figura 71**
+
+*Diagrama de actividades de CU09 Gestionar pedidos*
+
+![Diagrama de actividades de CU09 Gestionar pedidos|ancho=6.09](../../02_Ingenieria_de_Software/Tareas_finales/Informe_final_figuras/anexo/B_62.png)
+
+\nueva_hoja
+
+**Figura 72**
+
+*Diagrama de actividades de CU10 Gestionar producción*
+
+![Diagrama de actividades de CU10 Gestionar producción|ancho=4.62](../../02_Ingenieria_de_Software/Tareas_finales/Informe_final_figuras/anexo/B_63.png)
+
+\nueva_hoja
+
+**Figura 73**
+
+*Diagrama de actividades de CU11 Gestionar inventario*
+
+![Diagrama de actividades de CU11 Gestionar inventario|ancho=6.09](../../02_Ingenieria_de_Software/Tareas_finales/Informe_final_figuras/anexo/B_64.png)
+
+\nueva_hoja
+
+**Figura 74**
+
+*Diagrama de actividades de CU12 Gestionar pagos y cobranza*
+
+![Diagrama de actividades de CU12 Gestionar pagos y cobranza|ancho=5.26](../../02_Ingenieria_de_Software/Tareas_finales/Informe_final_figuras/anexo/B_65.png)
+
+\nueva_hoja
+
+**Figura 75**
+
+*Diagrama de actividades de CU13 Gestionar transporte y entregas*
+
+![Diagrama de actividades de CU13 Gestionar transporte y entregas|ancho=5.26](../../02_Ingenieria_de_Software/Tareas_finales/Informe_final_figuras/anexo/B_66.png)
+
+\nueva_hoja
+
+**Figura 76**
+
+*Diagrama de actividades de CU14 Gestionar reportes*
+
+![Diagrama de actividades de CU14 Gestionar reportes|ancho=5.29](../../02_Ingenieria_de_Software/Tareas_finales/Informe_final_figuras/anexo/B_67.png)
+
+\nueva_hoja
+
+**Figura 77**
+
+*Diagrama de actividades de CU15 Consultar auditoría*
+
+![Diagrama de actividades de CU15 Consultar auditoría|ancho=5.29](../../02_Ingenieria_de_Software/Tareas_finales/Informe_final_figuras/anexo/B_68.png)
+
+\nueva_hoja
+
+**Figura 78**
+
+*Diagrama de estados de Cotizacion (estado)*
+
+![Diagrama de estados de Cotizacion (estado)|ancho=2.79](../../02_Ingenieria_de_Software/Tareas_finales/Informe_final_figuras/anexo/B_69.png)
+
+\nueva_hoja
+
+**Figura 79**
+
+*Diagrama de estados de Pedido (estadoPreparacion)*
+
+![Diagrama de estados de Pedido (estadoPreparacion)|ancho=2.81](../../02_Ingenieria_de_Software/Tareas_finales/Informe_final_figuras/anexo/B_71.png)
+
+\nueva_hoja
+
+**Figura 80**
+
+*Diagrama de estados de DetallePedido (estado)*
+
+![Diagrama de estados de DetallePedido (estado)|ancho=2.04](../../02_Ingenieria_de_Software/Tareas_finales/Informe_final_figuras/anexo/B_72.png)
+
+\nueva_hoja
+
+**Figura 81**
+
+*Diagrama de estados de Reserva (estado)*
+
+![Diagrama de estados de Reserva (estado)|ancho=2.8](../../02_Ingenieria_de_Software/Tareas_finales/Informe_final_figuras/anexo/B_73.png)
+
+\nueva_hoja
+
+**Figura 82**
+
+*Diagrama de estados de OrdenProduccion (estado)*
+
+![Diagrama de estados de OrdenProduccion (estado)|ancho=3.46](../../02_Ingenieria_de_Software/Tareas_finales/Informe_final_figuras/anexo/B_74.png)
+
+\nueva_hoja
+
+**Figura 83**
+
+*Diagrama de estados de Animal (estado)*
+
+![Diagrama de estados de Animal (estado)|ancho=2.04](../../02_Ingenieria_de_Software/Tareas_finales/Informe_final_figuras/anexo/B_75.png)
+
+\nueva_hoja
+
+**Figura 84**
+
+*Diagrama de estados de Lote (estado)*
+
+![Diagrama de estados de Lote (estado)|ancho=1.27](../../02_Ingenieria_de_Software/Tareas_finales/Informe_final_figuras/anexo/B_76.png)
+
+\nueva_hoja
+
+**Figura 85**
+
+*Diagrama de estados de Incidencia (resuelta)*
+
+![Diagrama de estados de Incidencia (resuelta)|ancho=2.92](../../02_Ingenieria_de_Software/Tareas_finales/Informe_final_figuras/anexo/B_77.png)
+
+\nueva_hoja
+
+**Figura 86**
+
+*Diagrama de estados de Pago (anulado)*
+
+![Diagrama de estados de Pago (anulado)|ancho=1.0](../../02_Ingenieria_de_Software/Tareas_finales/Informe_final_figuras/anexo/B_78.png)
+
+\nueva_hoja
+
+**Figura 87**
+
+*Diagrama de estados de CondicionPago (activa)*
+
+![Diagrama de estados de CondicionPago (activa)|ancho=1.0](../../02_Ingenieria_de_Software/Tareas_finales/Informe_final_figuras/anexo/B_79.png)
+
+\nueva_hoja
+
+**Figura 88**
+
+*Diagrama de estados de SeguimientoCobro (estado)*
+
+![Diagrama de estados de SeguimientoCobro (estado)|ancho=2.89](../../02_Ingenieria_de_Software/Tareas_finales/Informe_final_figuras/anexo/B_80.png)
+
+\nueva_hoja
+
+**Figura 89**
+
+*Diagrama de estados de Entrega (estado)*
+
+![Diagrama de estados de Entrega (estado)|ancho=2.56](../../02_Ingenieria_de_Software/Tareas_finales/Informe_final_figuras/anexo/B_81.png)
+
+\nueva_hoja
+
+**Figura 90**
+
+*Diagrama de estados de Ruta (estado)*
+
+![Diagrama de estados de Ruta (estado)|ancho=2.18](../../02_Ingenieria_de_Software/Tareas_finales/Informe_final_figuras/anexo/B_82.png)
+
+\nueva_hoja
+
+**Figura 91**
+
+*Diagrama de estados de ComprobanteFiscal (estado)*
+
+![Diagrama de estados de ComprobanteFiscal (estado)|ancho=1.52](../../02_Ingenieria_de_Software/Tareas_finales/Informe_final_figuras/anexo/B_83.png)
+
+\nueva_hoja
+
+**Figura 92**
+
+*Diagrama de estados de Recepcion (estado)*
+
+![Diagrama de estados de Recepcion (estado)|ancho=2.18](../../02_Ingenieria_de_Software/Tareas_finales/Informe_final_figuras/anexo/B_84.png)
+
+\nueva_hoja
+
+**Figura 93**
+
+*Diagrama de estados de Usuario (estado)*
+
+![Diagrama de estados de Usuario (estado)|ancho=2.8](../../02_Ingenieria_de_Software/Tareas_finales/Informe_final_figuras/anexo/B_85.png)
+
+\nueva_hoja
+
+**Figura 94**
+
+*Diagrama de estados de ResultadoProduccion (estado)*
+
+![Diagrama de estados de ResultadoProduccion (estado)|ancho=2.8](../../02_Ingenieria_de_Software/Tareas_finales/Informe_final_figuras/anexo/B_86.png)
