@@ -146,7 +146,44 @@ def captura(origen, nombre, arriba=84):
     im.save(SALIDA / f"{nombre}.png", optimize=True)
     print(f"{nombre:<28} captura {im.size}")
 
+def primera_linea(pdf):
+    texto = subprocess.run(["pdftotext", "-l", "1", str(pdf), "-"], capture_output=True, text=True).stdout
+    return next(l.strip() for l in texto.splitlines() if l.strip())
+
+def anexo_b():
+    """Anexo B: todos los diagramas (menos el DER), uno por hoja carta, recortados, girados si así quedan más grandes.
+    Deja anexo/B_NN.png y anexo/anexo_b.json con [archivo, título] en el orden del anexo."""
+    (SALIDA / "anexo").mkdir(exist_ok=True)
+    def cu(pdf):            # «CU03 · Administrar usuarios» → «CU03 Administrar usuarios»
+        return primera_linea(pdf).replace(" · ", " ", 1)
+    lista = [(PDF / "01_Casos_de_Uso" / "Casos_de_Uso_SGCP.pdf", "Diagrama de casos de uso general"),
+             (PDF / "07_Componentes" / "Componentes_SGCP.pdf", "Diagrama de componentes"),
+             (PDF / "08_Despliegue" / "Despliegue_SGCP.pdf", "Diagrama de despliegue"),
+             (PDF / "10_BPMN_Horizontal" / "BPMN_Actual.pdf", "BPMN del proceso actual (AS-IS), versión horizontal"),
+             (PDF / "10_BPMN_Horizontal" / "BPMN_Propuesto.pdf", "BPMN del proceso propuesto (TO-BE), versión horizontal"),
+             (RAIZ / "01_Proyecto_de_Sistemas" / "BPM_Vertical" / "Modelo_Actual.pdf", "BPMN del proceso actual (AS-IS), versión vertical"),
+             (RAIZ / "01_Proyecto_de_Sistemas" / "BPM_Vertical" / "Modelo_Propuesto.pdf", "BPMN del proceso propuesto (TO-BE), versión vertical"),
+             (PDF / "03_Clases" / "Clases_SGCP.pdf", "Diagrama de clases")]
+    for carpeta, tipo in [("09_Objetos", "objetos"), ("02_Secuencias", "secuencia"), ("06_Colaboracion", "colaboración"),
+                          ("04_Actividades", "actividades")]:
+        for f in sorted((PDF / carpeta).glob("CU*.pdf")):
+            if tipo == "objetos":
+                numero, escenario = primera_linea(f).split(" · ", 1)
+                lista.append((f, f"Diagrama de objetos de {numero}: {escenario[0].lower() + escenario[1:]}"))
+            else:
+                lista.append((f, f"Diagrama de {tipo} de {cu(f)}"))
+    for f in sorted((PDF / "05_Estados").glob("*.pdf")):
+        clase, campo = re.match(r"(\w+) · (\w+)", primera_linea(f)).groups()
+        lista.append((f, f"Diagrama de estados de {clase} ({campo})"))
+    indice = []
+    for i, (pdf, titulo) in enumerate(lista, 1):
+        desde_pdf(pdf, f"anexo/B_{i:02d}", alto=7.7, letra_pt=10.5)
+        indice.append([f"anexo/B_{i:02d}.png", titulo])
+    json.dump(indice, open(SALIDA / "anexo" / "anexo_b.json", "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+
 if __name__ == "__main__":
+    if "--solo-anexo" in sys.argv:
+        anexo_b(); sys.exit()
     desde_pdf(PDF / "01_Casos_de_Uso" / "Casos_de_Uso_SGCP.pdf", "F01_casos_de_uso", letra_pt=12.6)
     desde_pdf(PDF / "07_Componentes" / "Componentes_SGCP.pdf", "F02_componentes", alto=4.0)
     desde_pdf(PDF / "08_Despliegue" / "Despliegue_SGCP.pdf", "F03_despliegue", alto=4.0)
@@ -166,3 +203,4 @@ if __name__ == "__main__":
                            ("05_pedido_detalle.png", "C3_pedido"), ("03_cobranza.png", "C4_cobranza"),
                            ("06_auditoria.png", "C5_auditoria")]:
         captura(CAPTURAS / origen, nombre)
+    anexo_b()

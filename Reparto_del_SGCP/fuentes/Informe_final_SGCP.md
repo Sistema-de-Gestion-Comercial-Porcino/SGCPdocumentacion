@@ -41,6 +41,7 @@ Informe final del proyecto
 @@INDICE|1|9. Conclusiones|50
 @@INDICE|1|Referencias|51
 @@INDICE|1|Anexo A. Documentos entregados en digital|52
+@@INDICE|1|Anexo B. Diagramas del sistema|53
 
 ## 1. Introducción
 
@@ -60,7 +61,7 @@ El objetivo es que registrar un pedido en el SGCP tome menos tiempo que anotarlo
 
 ### 1.3 Contenido del informe
 
-La sección 2 resume la especificación de requerimientos (entregable 1); la 3, el diseño (entregable 2); la 4, los patrones de diseño (entregable 3); la 5, la implementación; la 6, la planilla de sprints (entregable 4); la 7, la relación entre el diseño y el software; y la 8, cómo se organizó el equipo. Los documentos completos se entregan en formato digital y se listan en el Anexo A.
+La sección 2 resume la especificación de requerimientos (entregable 1); la 3, el diseño (entregable 2); la 4, los patrones de diseño (entregable 3); la 5, la implementación; la 6, la planilla de sprints (entregable 4); la 7, la relación entre el diseño y el software; y la 8, cómo se organizó el equipo. Los documentos completos se entregan en formato digital y se listan en el Anexo A; el Anexo B reúne todos los diagramas del sistema, uno por hoja.
 
 ## 2. Especificación de requerimientos (Entregable 1)
 
@@ -152,7 +153,7 @@ La priorización usa MoSCoW (Clegg y Barker, 1994; Agile Business Consortium, 20
 
 ## 3. Diseño del sistema (Entregable 2)
 
-El modelo de diseño está hecho en StarUML: casos de uso, clases, quince casos con secuencia, actividad, colaboración y objetos, dieciocho máquinas de estados, componentes, despliegue, BPMN y el modelo entidad-relación. El juego completo (84 páginas) está en el archivo Diagramas_SGCP_Completo.pdf. Esta sección incluye los diagramas principales: casos de uso, arquitectura, el proceso propuesto, clases y un caso de uso completo.
+El modelo de diseño está hecho en StarUML: casos de uso, clases, quince casos con secuencia, actividad, colaboración y objetos, dieciocho máquinas de estados, componentes, despliegue, BPMN y el modelo entidad-relación. El juego completo (84 páginas) está en el archivo Diagramas_SGCP_Completo.pdf. Esta sección incluye los diagramas principales: casos de uso, arquitectura, el proceso propuesto, clases y un caso de uso completo. Todos los diagramas, uno por hoja, están en el Anexo B.
 
 ### 3.1 Casos de uso general
 
@@ -919,3 +920,695 @@ Tambo Parra, D. H., Eguez Mur, A. S., Cuellar Roca, S., & Manrique Arancivia, V.
 | 4. Sprints | Gestion_Sprints_SGCP.xlsx | Ocho hojas: resumen, planificación, distribución, PR, commits, control, perfil y requerimientos |
 | Metodología | Eleccion_metodologia_agil_SGCP.pdf | Comparación de metodologías ágiles y justificación de Scrum con XP |
 | Código | Repositorios SGCPapi, SGCPuiweb, SGCPuimovil y SGCPdocumentacion | Organización Sistema-de-Gestion-Comercial-Porcino en GitHub |
+
+## Anexo B. Diagramas del sistema
+
+Este anexo reúne todos los diagramas del sistema, uno por hoja, en este orden: casos de uso, componentes, despliegue, los BPMN del proceso actual y del propuesto (en versión horizontal y vertical), clases y, por cada caso de uso, los diagramas de objetos, secuencia, colaboración y actividades; al final, los diagramas de estados. Los diagramas más anchos van girados. Los archivos originales, en tamaño completo, se entregan en digital (Anexo A).
+
+\nueva_hoja
+
+**Figura 22**
+
+*Diagrama de casos de uso general*
+
+![Diagrama de casos de uso general|ancho=6.5](../../02_Ingenieria_de_Software/Tareas_finales/Informe_final_figuras/anexo/B_01.png)
+
+\nueva_hoja
+
+**Figura 23**
+
+*Diagrama de componentes*
+
+![Diagrama de componentes|ancho=5.44](../../02_Ingenieria_de_Software/Tareas_finales/Informe_final_figuras/anexo/B_02.png)
+
+\nueva_hoja
+
+**Figura 24**
+
+*Diagrama de despliegue*
+
+![Diagrama de despliegue|ancho=6.5](../../02_Ingenieria_de_Software/Tareas_finales/Informe_final_figuras/anexo/B_03.png)
+
+\nueva_hoja
+
+**Figura 25**
+
+*BPMN del proceso actual (AS-IS), versión horizontal*
+
+![BPMN del proceso actual (AS-IS), versión horizontal|ancho=2.07](../../02_Ingenieria_de_Software/Tareas_finales/Informe_final_figuras/anexo/B_04.png)
+
+\nueva_hoja
+
+**Figura 26**
+
+*BPMN del proceso propuesto (TO-BE), versión horizontal*
+
+![BPMN del proceso propuesto (TO-BE), versión horizontal|ancho=6.13](../../02_Ingenieria_de_Software/Tareas_finales/Informe_final_figuras/anexo/B_05.png)
+
+\nueva_hoja
+
+**Figura 27**
+
+*BPMN del proceso actual (AS-IS), versión vertical*
+
+![BPMN del proceso actual (AS-IS), versión vertical|ancho=1.53](../../02_Ingenieria_de_Software/Tareas_finales/Informe_final_figuras/anexo/B_06.png)
+
+\nueva_hoja
+
+**Figura 28**
+
+*BPMN del proceso propuesto (TO-BE), versión vertical*
+
+![BPMN del proceso propuesto (TO-BE), versión vertical|ancho=2.06](../../02_Ingenieria_de_Software/Tareas_finales/Informe_final_figuras/anexo/B_07.png)
+
+\nueva_hoja
+
+**Figura 29**
+
+*Diagrama de clases*
+
+![Diagrama de clases|ancho=6.21](../../02_Ingenieria_de_Software/Tareas_finales/Informe_final_figuras/anexo/B_08.png)
+
+\nueva_hoja
+
+**Figura 30**
+
+*Diagrama de objetos de CU01: cuenta de comprador y sesión con permisos propios*
+
+![Diagrama de objetos de CU01: cuenta de comprador y sesión con permisos propios|ancho=3.92](../../02_Ingenieria_de_Software/Tareas_finales/Informe_final_figuras/anexo/B_09.png)
+
+\nueva_hoja
+
+**Figura 31**
+
+*Diagrama de objetos de CU02: cuenta de Propietario creada por el Superadministrador*
+
+![Diagrama de objetos de CU02: cuenta de Propietario creada por el Superadministrador|ancho=3.99](../../02_Ingenieria_de_Software/Tareas_finales/Informe_final_figuras/anexo/B_10.png)
+
+\nueva_hoja
+
+**Figura 32**
+
+*Diagrama de objetos de CU03: usuario administrado con permisos explícitos*
+
+![Diagrama de objetos de CU03: usuario administrado con permisos explícitos|ancho=3.92](../../02_Ingenieria_de_Software/Tareas_finales/Informe_final_figuras/anexo/B_11.png)
+
+\nueva_hoja
+
+**Figura 33**
+
+*Diagrama de objetos de CU04: rol FINANZAS delegado por el Propietario*
+
+![Diagrama de objetos de CU04: rol FINANZAS delegado por el Propietario|ancho=3.99](../../02_Ingenieria_de_Software/Tareas_finales/Informe_final_figuras/anexo/B_12.png)
+
+\nueva_hoja
+
+**Figura 34**
+
+*Diagrama de objetos de CU05: cliente consultado y su historial comercial*
+
+![Diagrama de objetos de CU05: cliente consultado y su historial comercial|ancho=2.31](../../02_Ingenieria_de_Software/Tareas_finales/Informe_final_figuras/anexo/B_13.png)
+
+\nueva_hoja
+
+**Figura 35**
+
+*Diagrama de objetos de CU06: catálogo de un corte y un derivado*
+
+![Diagrama de objetos de CU06: catálogo de un corte y un derivado|ancho=3.92](../../02_Ingenieria_de_Software/Tareas_finales/Informe_final_figuras/anexo/B_14.png)
+
+\nueva_hoja
+
+**Figura 36**
+
+*Diagrama de objetos de CU07: costo y precio vigentes para un corte identificado*
+
+![Diagrama de objetos de CU07: costo y precio vigentes para un corte identificado|ancho=3.92](../../02_Ingenieria_de_Software/Tareas_finales/Informe_final_figuras/anexo/B_15.png)
+
+\nueva_hoja
+
+**Figura 37**
+
+*Diagrama de objetos de CU08: cotización con corte y derivado seleccionados*
+
+![Diagrama de objetos de CU08: cotización con corte y derivado seleccionados|ancho=5.46](../../02_Ingenieria_de_Software/Tareas_finales/Informe_final_figuras/anexo/B_16.png)
+
+\nueva_hoja
+
+**Figura 38**
+
+*Diagrama de objetos de CU09: pedido confirmado con una seña sin resolver*
+
+![Diagrama de objetos de CU09: pedido confirmado con una seña sin resolver|ancho=3.92](../../02_Ingenieria_de_Software/Tareas_finales/Informe_final_figuras/anexo/B_17.png)
+
+\nueva_hoja
+
+**Figura 39**
+
+*Diagrama de objetos de CU10: resultados reales por corte y derivado, pendientes de ingreso*
+
+![Diagrama de objetos de CU10: resultados reales por corte y derivado, pendientes de ingreso|ancho=5.57](../../02_Ingenieria_de_Software/Tareas_finales/Informe_final_figuras/anexo/B_18.png)
+
+\nueva_hoja
+
+**Figura 40**
+
+*Diagrama de objetos de CU11: entrada recibida, reserva y disponible*
+
+![Diagrama de objetos de CU11: entrada recibida, reserva y disponible|ancho=5.51](../../02_Ingenieria_de_Software/Tareas_finales/Informe_final_figuras/anexo/B_19.png)
+
+\nueva_hoja
+
+**Figura 41**
+
+*Diagrama de objetos de CU12: seña aplicada y deuda conservada*
+
+![Diagrama de objetos de CU12: seña aplicada y deuda conservada|ancho=3.85](../../02_Ingenieria_de_Software/Tareas_finales/Informe_final_figuras/anexo/B_20.png)
+
+\nueva_hoja
+
+**Figura 42**
+
+*Diagrama de objetos de CU13: reparto y recepción sincronizada*
+
+![Diagrama de objetos de CU13: reparto y recepción sincronizada|ancho=3.92](../../02_Ingenieria_de_Software/Tareas_finales/Informe_final_figuras/anexo/B_21.png)
+
+\nueva_hoja
+
+**Figura 43**
+
+*Diagrama de objetos de CU14: datos autorizados que alimentan un reporte*
+
+![Diagrama de objetos de CU14: datos autorizados que alimentan un reporte|ancho=3.92](../../02_Ingenieria_de_Software/Tareas_finales/Informe_final_figuras/anexo/B_22.png)
+
+\nueva_hoja
+
+**Figura 44**
+
+*Diagrama de objetos de CU15: historial de auditoría consultado por el Propietario*
+
+![Diagrama de objetos de CU15: historial de auditoría consultado por el Propietario|ancho=3.95](../../02_Ingenieria_de_Software/Tareas_finales/Informe_final_figuras/anexo/B_23.png)
+
+\nueva_hoja
+
+**Figura 45**
+
+*Diagrama de secuencia de CU01 Gestionar acceso*
+
+![Diagrama de secuencia de CU01 Gestionar acceso|ancho=5.82](../../02_Ingenieria_de_Software/Tareas_finales/Informe_final_figuras/anexo/B_24.png)
+
+\nueva_hoja
+
+**Figura 46**
+
+*Diagrama de secuencia de CU02 Administrar cuentas de nivel superior*
+
+![Diagrama de secuencia de CU02 Administrar cuentas de nivel superior|ancho=5.82](../../02_Ingenieria_de_Software/Tareas_finales/Informe_final_figuras/anexo/B_25.png)
+
+\nueva_hoja
+
+**Figura 47**
+
+*Diagrama de secuencia de CU03 Administrar usuarios*
+
+![Diagrama de secuencia de CU03 Administrar usuarios|ancho=5.82](../../02_Ingenieria_de_Software/Tareas_finales/Informe_final_figuras/anexo/B_26.png)
+
+\nueva_hoja
+
+**Figura 48**
+
+*Diagrama de secuencia de CU04 Delegar rol de Finanzas*
+
+![Diagrama de secuencia de CU04 Delegar rol de Finanzas|ancho=6.5](../../02_Ingenieria_de_Software/Tareas_finales/Informe_final_figuras/anexo/B_27.png)
+
+\nueva_hoja
+
+**Figura 49**
+
+*Diagrama de secuencia de CU05 Gestionar clientes*
+
+![Diagrama de secuencia de CU05 Gestionar clientes|ancho=6.19](../../02_Ingenieria_de_Software/Tareas_finales/Informe_final_figuras/anexo/B_28.png)
+
+\nueva_hoja
+
+**Figura 50**
+
+*Diagrama de secuencia de CU06 Gestionar productos*
+
+![Diagrama de secuencia de CU06 Gestionar productos|ancho=6.0](../../02_Ingenieria_de_Software/Tareas_finales/Informe_final_figuras/anexo/B_29.png)
+
+\nueva_hoja
+
+**Figura 51**
+
+*Diagrama de secuencia de CU07 Gestión de costos*
+
+![Diagrama de secuencia de CU07 Gestión de costos|ancho=6.5](../../02_Ingenieria_de_Software/Tareas_finales/Informe_final_figuras/anexo/B_30.png)
+
+\nueva_hoja
+
+**Figura 52**
+
+*Diagrama de secuencia de CU08 Gestión de cotizaciones*
+
+![Diagrama de secuencia de CU08 Gestión de cotizaciones|ancho=5.2](../../02_Ingenieria_de_Software/Tareas_finales/Informe_final_figuras/anexo/B_31.png)
+
+\nueva_hoja
+
+**Figura 53**
+
+*Diagrama de secuencia de CU09 Gestionar pedidos*
+
+![Diagrama de secuencia de CU09 Gestionar pedidos|ancho=5.82](../../02_Ingenieria_de_Software/Tareas_finales/Informe_final_figuras/anexo/B_32.png)
+
+\nueva_hoja
+
+**Figura 54**
+
+*Diagrama de secuencia de CU10 Gestionar producción*
+
+![Diagrama de secuencia de CU10 Gestionar producción|ancho=3.43](../../02_Ingenieria_de_Software/Tareas_finales/Informe_final_figuras/anexo/B_33.png)
+
+\nueva_hoja
+
+**Figura 55**
+
+*Diagrama de secuencia de CU11 Gestionar inventario*
+
+![Diagrama de secuencia de CU11 Gestionar inventario|ancho=4.94](../../02_Ingenieria_de_Software/Tareas_finales/Informe_final_figuras/anexo/B_34.png)
+
+\nueva_hoja
+
+**Figura 56**
+
+*Diagrama de secuencia de CU12 Gestionar pagos y cobranza*
+
+![Diagrama de secuencia de CU12 Gestionar pagos y cobranza|ancho=4.44](../../02_Ingenieria_de_Software/Tareas_finales/Informe_final_figuras/anexo/B_35.png)
+
+\nueva_hoja
+
+**Figura 57**
+
+*Diagrama de secuencia de CU13 Gestionar transporte y entregas*
+
+![Diagrama de secuencia de CU13 Gestionar transporte y entregas|ancho=3.99](../../02_Ingenieria_de_Software/Tareas_finales/Informe_final_figuras/anexo/B_36.png)
+
+\nueva_hoja
+
+**Figura 58**
+
+*Diagrama de secuencia de CU14 Gestionar reportes*
+
+![Diagrama de secuencia de CU14 Gestionar reportes|ancho=6.5](../../02_Ingenieria_de_Software/Tareas_finales/Informe_final_figuras/anexo/B_37.png)
+
+\nueva_hoja
+
+**Figura 59**
+
+*Diagrama de secuencia de CU15 Consultar auditoría*
+
+![Diagrama de secuencia de CU15 Consultar auditoría|ancho=6.5](../../02_Ingenieria_de_Software/Tareas_finales/Informe_final_figuras/anexo/B_38.png)
+
+\nueva_hoja
+
+**Figura 60**
+
+*Diagrama de colaboración de CU01 Gestionar acceso*
+
+![Diagrama de colaboración de CU01 Gestionar acceso|ancho=4.84](../../02_Ingenieria_de_Software/Tareas_finales/Informe_final_figuras/anexo/B_39.png)
+
+\nueva_hoja
+
+**Figura 61**
+
+*Diagrama de colaboración de CU02 Administrar cuentas de nivel superior*
+
+![Diagrama de colaboración de CU02 Administrar cuentas de nivel superior|ancho=4.84](../../02_Ingenieria_de_Software/Tareas_finales/Informe_final_figuras/anexo/B_40.png)
+
+\nueva_hoja
+
+**Figura 62**
+
+*Diagrama de colaboración de CU03 Administrar usuarios*
+
+![Diagrama de colaboración de CU03 Administrar usuarios|ancho=4.84](../../02_Ingenieria_de_Software/Tareas_finales/Informe_final_figuras/anexo/B_41.png)
+
+\nueva_hoja
+
+**Figura 63**
+
+*Diagrama de colaboración de CU04 Delegar rol de Finanzas*
+
+![Diagrama de colaboración de CU04 Delegar rol de Finanzas|ancho=5.59](../../02_Ingenieria_de_Software/Tareas_finales/Informe_final_figuras/anexo/B_42.png)
+
+\nueva_hoja
+
+**Figura 64**
+
+*Diagrama de colaboración de CU05 Gestionar clientes*
+
+![Diagrama de colaboración de CU05 Gestionar clientes|ancho=5.14](../../02_Ingenieria_de_Software/Tareas_finales/Informe_final_figuras/anexo/B_43.png)
+
+\nueva_hoja
+
+**Figura 65**
+
+*Diagrama de colaboración de CU06 Gestionar productos*
+
+![Diagrama de colaboración de CU06 Gestionar productos|ancho=4.98](../../02_Ingenieria_de_Software/Tareas_finales/Informe_final_figuras/anexo/B_44.png)
+
+\nueva_hoja
+
+**Figura 66**
+
+*Diagrama de colaboración de CU07 Gestión de costos*
+
+![Diagrama de colaboración de CU07 Gestión de costos|ancho=5.58](../../02_Ingenieria_de_Software/Tareas_finales/Informe_final_figuras/anexo/B_45.png)
+
+\nueva_hoja
+
+**Figura 67**
+
+*Diagrama de colaboración de CU08 Gestión de cotizaciones*
+
+![Diagrama de colaboración de CU08 Gestión de cotizaciones|ancho=4.5](../../02_Ingenieria_de_Software/Tareas_finales/Informe_final_figuras/anexo/B_46.png)
+
+\nueva_hoja
+
+**Figura 68**
+
+*Diagrama de colaboración de CU09 Gestionar pedidos*
+
+![Diagrama de colaboración de CU09 Gestionar pedidos|ancho=4.84](../../02_Ingenieria_de_Software/Tareas_finales/Informe_final_figuras/anexo/B_47.png)
+
+\nueva_hoja
+
+**Figura 69**
+
+*Diagrama de colaboración de CU10 Gestionar producción*
+
+![Diagrama de colaboración de CU10 Gestionar producción|ancho=3.96](../../02_Ingenieria_de_Software/Tareas_finales/Informe_final_figuras/anexo/B_48.png)
+
+\nueva_hoja
+
+**Figura 70**
+
+*Diagrama de colaboración de CU11 Gestionar inventario*
+
+![Diagrama de colaboración de CU11 Gestionar inventario|ancho=4.78](../../02_Ingenieria_de_Software/Tareas_finales/Informe_final_figuras/anexo/B_49.png)
+
+\nueva_hoja
+
+**Figura 71**
+
+*Diagrama de colaboración de CU12 Gestionar pagos y cobranza*
+
+![Diagrama de colaboración de CU12 Gestionar pagos y cobranza|ancho=4.61](../../02_Ingenieria_de_Software/Tareas_finales/Informe_final_figuras/anexo/B_50.png)
+
+\nueva_hoja
+
+**Figura 72**
+
+*Diagrama de colaboración de CU13 Gestionar transporte y entregas*
+
+![Diagrama de colaboración de CU13 Gestionar transporte y entregas|ancho=4.24](../../02_Ingenieria_de_Software/Tareas_finales/Informe_final_figuras/anexo/B_51.png)
+
+\nueva_hoja
+
+**Figura 73**
+
+*Diagrama de colaboración de CU14 Gestionar reportes*
+
+![Diagrama de colaboración de CU14 Gestionar reportes|ancho=5.4](../../02_Ingenieria_de_Software/Tareas_finales/Informe_final_figuras/anexo/B_52.png)
+
+\nueva_hoja
+
+**Figura 74**
+
+*Diagrama de colaboración de CU15 Consultar auditoría*
+
+![Diagrama de colaboración de CU15 Consultar auditoría|ancho=5.4](../../02_Ingenieria_de_Software/Tareas_finales/Informe_final_figuras/anexo/B_53.png)
+
+\nueva_hoja
+
+**Figura 75**
+
+*Diagrama de actividades de CU01 Gestionar acceso*
+
+![Diagrama de actividades de CU01 Gestionar acceso|ancho=6.09](../../02_Ingenieria_de_Software/Tareas_finales/Informe_final_figuras/anexo/B_54.png)
+
+\nueva_hoja
+
+**Figura 76**
+
+*Diagrama de actividades de CU02 Administrar cuentas de nivel superior*
+
+![Diagrama de actividades de CU02 Administrar cuentas de nivel superior|ancho=6.09](../../02_Ingenieria_de_Software/Tareas_finales/Informe_final_figuras/anexo/B_55.png)
+
+\nueva_hoja
+
+**Figura 77**
+
+*Diagrama de actividades de CU03 Administrar usuarios*
+
+![Diagrama de actividades de CU03 Administrar usuarios|ancho=6.09](../../02_Ingenieria_de_Software/Tareas_finales/Informe_final_figuras/anexo/B_56.png)
+
+\nueva_hoja
+
+**Figura 78**
+
+*Diagrama de actividades de CU04 Delegar rol de Finanzas*
+
+![Diagrama de actividades de CU04 Delegar rol de Finanzas|ancho=5.29](../../02_Ingenieria_de_Software/Tareas_finales/Informe_final_figuras/anexo/B_57.png)
+
+\nueva_hoja
+
+**Figura 79**
+
+*Diagrama de actividades de CU05 Gestionar clientes*
+
+![Diagrama de actividades de CU05 Gestionar clientes|ancho=6.09](../../02_Ingenieria_de_Software/Tareas_finales/Informe_final_figuras/anexo/B_58.png)
+
+\nueva_hoja
+
+**Figura 80**
+
+*Diagrama de actividades de CU06 Gestionar productos*
+
+![Diagrama de actividades de CU06 Gestionar productos|ancho=6.09](../../02_Ingenieria_de_Software/Tareas_finales/Informe_final_figuras/anexo/B_59.png)
+
+\nueva_hoja
+
+**Figura 81**
+
+*Diagrama de actividades de CU07 Gestión de costos*
+
+![Diagrama de actividades de CU07 Gestión de costos|ancho=5.29](../../02_Ingenieria_de_Software/Tareas_finales/Informe_final_figuras/anexo/B_60.png)
+
+\nueva_hoja
+
+**Figura 82**
+
+*Diagrama de actividades de CU08 Gestión de cotizaciones*
+
+![Diagrama de actividades de CU08 Gestión de cotizaciones|ancho=6.09](../../02_Ingenieria_de_Software/Tareas_finales/Informe_final_figuras/anexo/B_61.png)
+
+\nueva_hoja
+
+**Figura 83**
+
+*Diagrama de actividades de CU09 Gestionar pedidos*
+
+![Diagrama de actividades de CU09 Gestionar pedidos|ancho=6.09](../../02_Ingenieria_de_Software/Tareas_finales/Informe_final_figuras/anexo/B_62.png)
+
+\nueva_hoja
+
+**Figura 84**
+
+*Diagrama de actividades de CU10 Gestionar producción*
+
+![Diagrama de actividades de CU10 Gestionar producción|ancho=4.62](../../02_Ingenieria_de_Software/Tareas_finales/Informe_final_figuras/anexo/B_63.png)
+
+\nueva_hoja
+
+**Figura 85**
+
+*Diagrama de actividades de CU11 Gestionar inventario*
+
+![Diagrama de actividades de CU11 Gestionar inventario|ancho=6.09](../../02_Ingenieria_de_Software/Tareas_finales/Informe_final_figuras/anexo/B_64.png)
+
+\nueva_hoja
+
+**Figura 86**
+
+*Diagrama de actividades de CU12 Gestionar pagos y cobranza*
+
+![Diagrama de actividades de CU12 Gestionar pagos y cobranza|ancho=5.26](../../02_Ingenieria_de_Software/Tareas_finales/Informe_final_figuras/anexo/B_65.png)
+
+\nueva_hoja
+
+**Figura 87**
+
+*Diagrama de actividades de CU13 Gestionar transporte y entregas*
+
+![Diagrama de actividades de CU13 Gestionar transporte y entregas|ancho=5.26](../../02_Ingenieria_de_Software/Tareas_finales/Informe_final_figuras/anexo/B_66.png)
+
+\nueva_hoja
+
+**Figura 88**
+
+*Diagrama de actividades de CU14 Gestionar reportes*
+
+![Diagrama de actividades de CU14 Gestionar reportes|ancho=5.29](../../02_Ingenieria_de_Software/Tareas_finales/Informe_final_figuras/anexo/B_67.png)
+
+\nueva_hoja
+
+**Figura 89**
+
+*Diagrama de actividades de CU15 Consultar auditoría*
+
+![Diagrama de actividades de CU15 Consultar auditoría|ancho=5.29](../../02_Ingenieria_de_Software/Tareas_finales/Informe_final_figuras/anexo/B_68.png)
+
+\nueva_hoja
+
+**Figura 90**
+
+*Diagrama de estados de Cotizacion (estado)*
+
+![Diagrama de estados de Cotizacion (estado)|ancho=2.79](../../02_Ingenieria_de_Software/Tareas_finales/Informe_final_figuras/anexo/B_69.png)
+
+\nueva_hoja
+
+**Figura 91**
+
+*Diagrama de estados de Pedido (estadoComercial)*
+
+![Diagrama de estados de Pedido (estadoComercial)|ancho=1.0](../../02_Ingenieria_de_Software/Tareas_finales/Informe_final_figuras/anexo/B_70.png)
+
+\nueva_hoja
+
+**Figura 92**
+
+*Diagrama de estados de Pedido (estadoPreparacion)*
+
+![Diagrama de estados de Pedido (estadoPreparacion)|ancho=2.81](../../02_Ingenieria_de_Software/Tareas_finales/Informe_final_figuras/anexo/B_71.png)
+
+\nueva_hoja
+
+**Figura 93**
+
+*Diagrama de estados de DetallePedido (estado)*
+
+![Diagrama de estados de DetallePedido (estado)|ancho=2.04](../../02_Ingenieria_de_Software/Tareas_finales/Informe_final_figuras/anexo/B_72.png)
+
+\nueva_hoja
+
+**Figura 94**
+
+*Diagrama de estados de Reserva (estado)*
+
+![Diagrama de estados de Reserva (estado)|ancho=2.8](../../02_Ingenieria_de_Software/Tareas_finales/Informe_final_figuras/anexo/B_73.png)
+
+\nueva_hoja
+
+**Figura 95**
+
+*Diagrama de estados de OrdenProduccion (estado)*
+
+![Diagrama de estados de OrdenProduccion (estado)|ancho=3.46](../../02_Ingenieria_de_Software/Tareas_finales/Informe_final_figuras/anexo/B_74.png)
+
+\nueva_hoja
+
+**Figura 96**
+
+*Diagrama de estados de Animal (estado)*
+
+![Diagrama de estados de Animal (estado)|ancho=2.04](../../02_Ingenieria_de_Software/Tareas_finales/Informe_final_figuras/anexo/B_75.png)
+
+\nueva_hoja
+
+**Figura 97**
+
+*Diagrama de estados de Lote (estado)*
+
+![Diagrama de estados de Lote (estado)|ancho=1.27](../../02_Ingenieria_de_Software/Tareas_finales/Informe_final_figuras/anexo/B_76.png)
+
+\nueva_hoja
+
+**Figura 98**
+
+*Diagrama de estados de Incidencia (resuelta)*
+
+![Diagrama de estados de Incidencia (resuelta)|ancho=2.92](../../02_Ingenieria_de_Software/Tareas_finales/Informe_final_figuras/anexo/B_77.png)
+
+\nueva_hoja
+
+**Figura 99**
+
+*Diagrama de estados de Pago (anulado)*
+
+![Diagrama de estados de Pago (anulado)|ancho=1.0](../../02_Ingenieria_de_Software/Tareas_finales/Informe_final_figuras/anexo/B_78.png)
+
+\nueva_hoja
+
+**Figura 100**
+
+*Diagrama de estados de CondicionPago (activa)*
+
+![Diagrama de estados de CondicionPago (activa)|ancho=1.0](../../02_Ingenieria_de_Software/Tareas_finales/Informe_final_figuras/anexo/B_79.png)
+
+\nueva_hoja
+
+**Figura 101**
+
+*Diagrama de estados de SeguimientoCobro (estado)*
+
+![Diagrama de estados de SeguimientoCobro (estado)|ancho=2.89](../../02_Ingenieria_de_Software/Tareas_finales/Informe_final_figuras/anexo/B_80.png)
+
+\nueva_hoja
+
+**Figura 102**
+
+*Diagrama de estados de Entrega (estado)*
+
+![Diagrama de estados de Entrega (estado)|ancho=2.56](../../02_Ingenieria_de_Software/Tareas_finales/Informe_final_figuras/anexo/B_81.png)
+
+\nueva_hoja
+
+**Figura 103**
+
+*Diagrama de estados de Ruta (estado)*
+
+![Diagrama de estados de Ruta (estado)|ancho=2.18](../../02_Ingenieria_de_Software/Tareas_finales/Informe_final_figuras/anexo/B_82.png)
+
+\nueva_hoja
+
+**Figura 104**
+
+*Diagrama de estados de ComprobanteFiscal (estado)*
+
+![Diagrama de estados de ComprobanteFiscal (estado)|ancho=1.52](../../02_Ingenieria_de_Software/Tareas_finales/Informe_final_figuras/anexo/B_83.png)
+
+\nueva_hoja
+
+**Figura 105**
+
+*Diagrama de estados de Recepcion (estado)*
+
+![Diagrama de estados de Recepcion (estado)|ancho=2.18](../../02_Ingenieria_de_Software/Tareas_finales/Informe_final_figuras/anexo/B_84.png)
+
+\nueva_hoja
+
+**Figura 106**
+
+*Diagrama de estados de Usuario (estado)*
+
+![Diagrama de estados de Usuario (estado)|ancho=2.8](../../02_Ingenieria_de_Software/Tareas_finales/Informe_final_figuras/anexo/B_85.png)
+
+\nueva_hoja
+
+**Figura 107**
+
+*Diagrama de estados de ResultadoProduccion (estado)*
+
+![Diagrama de estados de ResultadoProduccion (estado)|ancho=2.8](../../02_Ingenieria_de_Software/Tareas_finales/Informe_final_figuras/anexo/B_86.png)

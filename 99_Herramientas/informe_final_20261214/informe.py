@@ -172,7 +172,7 @@ def documento(paginas=None):
     a("La sección 2 resume la especificación de requerimientos (entregable 1); la 3, el diseño (entregable 2); la 4, los "
       "patrones de diseño (entregable 3); la 5, la implementación; la 6, la planilla de sprints (entregable 4); la 7, la "
       "relación entre el diseño y el software; y la 8, cómo se organizó el equipo. Los documentos completos se entregan en "
-      "formato digital y se listan en el Anexo A.\n")
+      "formato digital y se listan en el Anexo A; el Anexo B reúne todos los diagramas del sistema, uno por hoja.\n")
 
     # 2 ERS
     a("## 2. Especificación de requerimientos (Entregable 1)\n")
@@ -215,7 +215,7 @@ def documento(paginas=None):
     a("El modelo de diseño está hecho en StarUML: casos de uso, clases, quince casos con secuencia, actividad, colaboración y "
       "objetos, dieciocho máquinas de estados, componentes, despliegue, BPMN y el modelo entidad-relación. El juego completo "
       "(84 páginas) está en el archivo Diagramas_SGCP_Completo.pdf. Esta sección incluye los diagramas principales: casos "
-      "de uso, arquitectura, el proceso propuesto, clases y un caso de uso completo.\n")
+      "de uso, arquitectura, el proceso propuesto, clases y un caso de uso completo. Todos los diagramas, uno por hoja, están en el Anexo B.\n")
     a("### 3.1 Casos de uso general\n")
     a("El diagrama tiene nueve actores y quince casos de uso, numerados de arriba hacia abajo. Superadministrador, "
       "Propietario y Administrador forman una jerarquía: cada nivel hereda los casos del inferior y suma los propios.\n")
@@ -485,6 +485,14 @@ def documento(paginas=None):
         ("Metodología", "Eleccion_metodologia_agil_SGCP.pdf", "Comparación de metodologías ágiles y justificación de Scrum con XP"),
         ("Código", "Repositorios SGCPapi, SGCPuiweb, SGCPuimovil y SGCPdocumentacion", "Organización Sistema-de-Gestion-Comercial-Porcino en GitHub")]))
 
+    a("## Anexo B. Diagramas del sistema\n")
+    a("Este anexo reúne todos los diagramas del sistema, uno por hoja, en este orden: casos de uso, componentes, "
+      "despliegue, los BPMN del proceso actual y del propuesto (en versión horizontal y vertical), clases y, por cada caso "
+      "de uso, los diagramas de objetos, secuencia, colaboración y actividades; al final, los diagramas de estados. Los "
+      "diagramas más anchos van girados. Los archivos originales, en tamaño completo, se entregan en digital (Anexo A).\n")
+    for archivo, titulo in json.load(open(FINALES / FIG / "anexo" / "anexo_b.json", encoding="utf-8")):
+        a("\\nueva_hoja\n")
+        a(figura(titulo, archivo, alto=7.4))
     texto = "\n".join(md)
     entradas = [(2 if l.startswith("### ") else 1, l.lstrip("# ").strip()) for l in texto.splitlines()
                 if l.startswith(("## ", "### ")) and l.strip() != "## Índice"]
