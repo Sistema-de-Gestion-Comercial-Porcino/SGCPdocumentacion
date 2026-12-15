@@ -161,11 +161,11 @@ def documento(paginas=None):
       "el producto ese día, y lo que sale se anota en un cuaderno en el orden en que se despacha, no por cliente. Por eso no "
       "se sabe cuánto debe cada cliente hasta que el propio cliente lo confirma.\n")
     a("Equivocarse en el precio o en el saldo cuesta dinero. En Santa Cruz, la diferencia entre el precio mayorista y el "
-      "precio al consumidor es de 13,3 Bs/kg, la más alta del país, y el precio por kilo del cerdo faenado varió cerca de "
-      "26 % en seis semanas de 2025.\n")
+      "precio al consumidor es de 13,3 Bs/kg, la más alta del país, y el precio en gancho (el precio por kilo del cerdo ya "
+      "faenado, que se entrega colgado de un gancho) varió cerca de 26 % en seis semanas de 2025.\n")
     a("### 1.2 Objetivo y condición de diseño\n")
-    a("El objetivo es que registrar un pedido en el SGCP tome menos tiempo que anotarlo en el cuaderno, que el precio se "
-      "calcule con el costo del día y que el saldo de cada cliente esté siempre a la vista. El documento del caso lo resume "
+    a("El objetivo es que registrar un pedido en el SGCP tome menos tiempo que anotarlo en el cuaderno, que el dueño vea "
+      "cuánto gana con el precio que pone y que el saldo de cada cliente esté siempre a la vista. El documento del caso lo resume "
       "así: *si cargar un pedido toma más tiempo que anotarlo, el sistema no se usa*. El mayor riesgo del proyecto, entonces, "
       "es que el negocio no adopte el sistema, y las decisiones de diseño de este informe se tomaron con ese criterio.\n")
     a("### 1.3 Contenido del informe\n")
@@ -320,7 +320,16 @@ def documento(paginas=None):
         ("Cinco contraseñas fallidas bloquean la cuenta", "Bloqueo de cuenta (RF-12)"),
         ("Un perfil no ve reportes ajenos; el comprador solo los suyos", "`REPORTE_NO_PERMITIDO`, `SIN_PERMISO`"),
         ("La recepción sin conexión no se registra dos veces", "Clave única y versión base de la captura"),
-        ("Un registro con historial no se borra: va a la papelera", "`REGISTRO_ELIMINADO` al usarlo de nuevo")]))
+        ("Un registro con historial no se borra: va a la papelera", "`REGISTRO_ELIMINADO` al usarlo de nuevo"),
+        ("Lo pesado de los lotes de un animal no supera su peso de ingreso", "`PESO_SUPERA_ANIMAL`")]))
+    a("La última regla responde a cómo se trabaja el chancho: de un animal de 100 kg nunca salen 100 kg de cortes, porque "
+      "hay hueso y merma. El sistema suma lo pesado de los lotes de su orden de faeneo y rechaza el pesaje que pasaría de "
+      "ese peso; la diferencia que queda es la merma.\n")
+    a("Además, cada producto vendido se puede seguir hasta el chancho del que salió: el pedido reserva existencias de un "
+      "lote, el lote nace de una orden de producción y la orden de faeneo registra el animal, que solo entra a faeneo con "
+      "su control sanitario aprobado. En Almacén, cada existencia muestra su lote y su orden de origen, y el detalle de la "
+      "orden enlaza a la ficha del animal. Para que esto se cumpla también en la cámara, cada lote se guarda en su propia "
+      "bandeja con su etiqueta.\n")
 
     # 6 Planilla
     a("## 6. Planilla de gestión de sprints (Entregable 4)\n")
@@ -445,12 +454,15 @@ def documento(paginas=None):
     a("1. Los cuatro entregables son vistas del mismo sistema: la especificación dice qué hacer, el diseño cómo se organiza, "
       "los patrones resuelven problemas concretos del código y la planilla muestra cómo se gestionó. Cada requerimiento "
       "funcional se puede seguir hasta un caso de uso, un sprint y una sección del sistema (sección 7).")
-    a("2. El sistema ataca la causa del problema: el pedido nace de una cotización aceptada, el precio queda ligado al costo "
-      "del día, el margen se calcula al confirmar y el saldo de cada cliente es cargos menos pagos aplicados, siempre a la vista.")
+    a("2. El sistema ataca la causa del problema: el pedido nace de una cotización aceptada, el dueño fija el precio y el "
+      "sistema lo compara con el costo registrado para mostrar el margen al confirmar, y el saldo de cada cliente es cargos menos pagos aplicados, siempre a la vista.")
     a("3. Las reglas se validan en la API y no solo en la pantalla: cada rechazo devuelve un código y un mensaje que dicen "
       "qué registro corregir, y la web y la aplicación muestran ese mismo mensaje (sección 5.2).")
     a("4. Como trabajo futuro quedan los requerimientos fuera de alcance (RF-09, RF-16 y RF-21) y la conexión con un "
-      "proveedor de facturación en línea, que se integra por el Adapter sin cambiar el resto del sistema.\n")
+      "proveedor de facturación en línea, que se integra por el Adapter sin cambiar el resto del sistema. En la entrevista, "
+      "el cliente nos dijo que, cuando anota la compra, anota el costo total de cada chancho. Registrar ese costo al dar de "
+      "alta el animal es la siguiente mejora: como cada venta ya se puede seguir hasta su animal, el sistema podría mostrar "
+      "cuánto se ganó con cada chancho.\n")
 
     # Referencias
     a("## Referencias\n")

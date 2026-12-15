@@ -30,17 +30,17 @@ Informe final del proyecto
 @@INDICE|1|5. Implementación de la solución|37
 @@INDICE|2|5.1 Tecnologías y herramientas|37
 @@INDICE|2|5.2 Validaciones|37
-@@INDICE|1|6. Planilla de gestión de sprints (Entregable 4)|38
-@@INDICE|2|6.1 Resumen de los sprints|38
-@@INDICE|2|6.2 Planificación: Product Backlog repartido en sprints|38
-@@INDICE|2|6.3 Sprint Backlog del formato de la materia|39
-@@INDICE|2|6.4 Distribución del trabajo|41
-@@INDICE|2|6.5 Control del avance|42
-@@INDICE|1|7. Coherencia entre el diseño y el software|44
-@@INDICE|1|8. Organización y gestión del equipo|46
-@@INDICE|1|9. Conclusiones|49
-@@INDICE|1|Referencias|50
-@@INDICE|1|Anexo A. Documentos entregados en digital|51
+@@INDICE|1|6. Planilla de gestión de sprints (Entregable 4)|39
+@@INDICE|2|6.1 Resumen de los sprints|39
+@@INDICE|2|6.2 Planificación: Product Backlog repartido en sprints|39
+@@INDICE|2|6.3 Sprint Backlog del formato de la materia|40
+@@INDICE|2|6.4 Distribución del trabajo|42
+@@INDICE|2|6.5 Control del avance|43
+@@INDICE|1|7. Coherencia entre el diseño y el software|45
+@@INDICE|1|8. Organización y gestión del equipo|47
+@@INDICE|1|9. Conclusiones|50
+@@INDICE|1|Referencias|51
+@@INDICE|1|Anexo A. Documentos entregados en digital|52
 
 ## 1. Introducción
 
@@ -52,11 +52,11 @@ El informe reúne los cuatro entregables del Proyecto integrador: la especificac
 
 Hoy el dueño vende por WhatsApp o por teléfono. El precio se acuerda de memoria, sin compararlo con lo que le costó el producto ese día, y lo que sale se anota en un cuaderno en el orden en que se despacha, no por cliente. Por eso no se sabe cuánto debe cada cliente hasta que el propio cliente lo confirma.
 
-Equivocarse en el precio o en el saldo cuesta dinero. En Santa Cruz, la diferencia entre el precio mayorista y el precio al consumidor es de 13,3 Bs/kg, la más alta del país, y el precio por kilo del cerdo faenado varió cerca de 26 % en seis semanas de 2025.
+Equivocarse en el precio o en el saldo cuesta dinero. En Santa Cruz, la diferencia entre el precio mayorista y el precio al consumidor es de 13,3 Bs/kg, la más alta del país, y el precio en gancho (el precio por kilo del cerdo ya faenado, que se entrega colgado de un gancho) varió cerca de 26 % en seis semanas de 2025.
 
 ### 1.2 Objetivo y condición de diseño
 
-El objetivo es que registrar un pedido en el SGCP tome menos tiempo que anotarlo en el cuaderno, que el precio se calcule con el costo del día y que el saldo de cada cliente esté siempre a la vista. El documento del caso lo resume así: *si cargar un pedido toma más tiempo que anotarlo, el sistema no se usa*. El mayor riesgo del proyecto, entonces, es que el negocio no adopte el sistema, y las decisiones de diseño de este informe se tomaron con ese criterio.
+El objetivo es que registrar un pedido en el SGCP tome menos tiempo que anotarlo en el cuaderno, que el dueño vea cuánto gana con el precio que pone y que el saldo de cada cliente esté siempre a la vista. El documento del caso lo resume así: *si cargar un pedido toma más tiempo que anotarlo, el sistema no se usa*. El mayor riesgo del proyecto, entonces, es que el negocio no adopte el sistema, y las decisiones de diseño de este informe se tomaron con ese criterio.
 
 ### 1.3 Contenido del informe
 
@@ -654,6 +654,11 @@ Toda regla se valida en la API, no solo en la pantalla. Cada rechazo responde co
 | Un perfil no ve reportes ajenos; el comprador solo los suyos | `REPORTE_NO_PERMITIDO`, `SIN_PERMISO` |
 | La recepción sin conexión no se registra dos veces | Clave única y versión base de la captura |
 | Un registro con historial no se borra: va a la papelera | `REGISTRO_ELIMINADO` al usarlo de nuevo |
+| Lo pesado de los lotes de un animal no supera su peso de ingreso | `PESO_SUPERA_ANIMAL` |
+
+La última regla responde a cómo se trabaja el chancho: de un animal de 100 kg nunca salen 100 kg de cortes, porque hay hueso y merma. El sistema suma lo pesado de los lotes de su orden de faeneo y rechaza el pesaje que pasaría de ese peso; la diferencia que queda es la merma.
+
+Además, cada producto vendido se puede seguir hasta el chancho del que salió: el pedido reserva existencias de un lote, el lote nace de una orden de producción y la orden de faeneo registra el animal, que solo entra a faeneo con su control sanitario aprobado. En Almacén, cada existencia muestra su lote y su orden de origen, y el detalle de la orden enlaza a la ficha del animal. Para que esto se cumpla también en la cámara, cada lote se guarda en su propia bandeja con su etiqueta.
 
 ## 6. Planilla de gestión de sprints (Entregable 4)
 
@@ -880,9 +885,9 @@ Acordamos que cada pull request lo fusione un integrante distinto de su autor. L
 ## 9. Conclusiones
 
 1. Los cuatro entregables son vistas del mismo sistema: la especificación dice qué hacer, el diseño cómo se organiza, los patrones resuelven problemas concretos del código y la planilla muestra cómo se gestionó. Cada requerimiento funcional se puede seguir hasta un caso de uso, un sprint y una sección del sistema (sección 7).
-2. El sistema ataca la causa del problema: el pedido nace de una cotización aceptada, el precio queda ligado al costo del día, el margen se calcula al confirmar y el saldo de cada cliente es cargos menos pagos aplicados, siempre a la vista.
+2. El sistema ataca la causa del problema: el pedido nace de una cotización aceptada, el dueño fija el precio y el sistema lo compara con el costo registrado para mostrar el margen al confirmar, y el saldo de cada cliente es cargos menos pagos aplicados, siempre a la vista.
 3. Las reglas se validan en la API y no solo en la pantalla: cada rechazo devuelve un código y un mensaje que dicen qué registro corregir, y la web y la aplicación muestran ese mismo mensaje (sección 5.2).
-4. Como trabajo futuro quedan los requerimientos fuera de alcance (RF-09, RF-16 y RF-21) y la conexión con un proveedor de facturación en línea, que se integra por el Adapter sin cambiar el resto del sistema.
+4. Como trabajo futuro quedan los requerimientos fuera de alcance (RF-09, RF-16 y RF-21) y la conexión con un proveedor de facturación en línea, que se integra por el Adapter sin cambiar el resto del sistema. En la entrevista, el cliente nos dijo que, cuando anota la compra, anota el costo total de cada chancho. Registrar ese costo al dar de alta el animal es la siguiente mejora: como cada venta ya se puede seguir hasta su animal, el sistema podría mostrar cuánto se ganó con cada chancho.
 
 ## Referencias
 
