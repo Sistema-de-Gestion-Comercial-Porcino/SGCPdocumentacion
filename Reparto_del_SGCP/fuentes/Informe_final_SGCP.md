@@ -17,33 +17,33 @@ Informe final del proyecto
 @@INDICE|2|3.1 Arquitectura|10
 @@INDICE|2|3.2 Casos de uso general|12
 @@INDICE|2|3.3 Flujo del proceso actual (AS-IS)|14
-@@INDICE|2|3.4 Flujo del proceso propuesto (TO-BE)|16
-@@INDICE|2|3.5 Clases y modelo de datos|19
-@@INDICE|2|3.6 Comportamiento: un caso completo|22
-@@INDICE|1|4. Patrones de diseño implementados (Entregable 3)|25
-@@INDICE|2|4.1 Builder|25
-@@INDICE|2|4.2 Factory Method|27
-@@INDICE|2|4.3 Strategy|28
-@@INDICE|2|4.4 Command|29
-@@INDICE|2|4.5 State|30
-@@INDICE|2|4.6 Adapter|32
-@@INDICE|2|4.7 Facade|33
-@@INDICE|1|5. Implementación de la solución|35
-@@INDICE|2|5.1 Tecnologías y herramientas|35
-@@INDICE|2|5.2 Validaciones|35
-@@INDICE|2|5.3 Verificación automática|36
-@@INDICE|2|5.4 El sistema funcionando|36
-@@INDICE|1|6. Planilla de gestión de sprints (Entregable 4)|40
-@@INDICE|2|6.1 Resumen de los sprints|40
-@@INDICE|2|6.2 Planificación: Product Backlog repartido en sprints|40
-@@INDICE|2|6.3 Sprint Backlog del formato de la materia|41
-@@INDICE|2|6.4 Distribución del trabajo|43
-@@INDICE|2|6.5 Control del avance|44
-@@INDICE|1|7. Coherencia entre el diseño y el software|46
-@@INDICE|1|8. Organización y gestión del equipo|48
-@@INDICE|1|9. Conclusiones|49
-@@INDICE|1|Referencias|50
-@@INDICE|1|Anexo A. Documentos entregados en digital|51
+@@INDICE|2|3.4 Flujo del proceso propuesto (TO-BE)|23
+@@INDICE|2|3.5 Clases y modelo de datos|32
+@@INDICE|2|3.6 Comportamiento: un caso completo|35
+@@INDICE|1|4. Patrones de diseño implementados (Entregable 3)|38
+@@INDICE|2|4.1 Builder|38
+@@INDICE|2|4.2 Factory Method|40
+@@INDICE|2|4.3 Strategy|41
+@@INDICE|2|4.4 Command|42
+@@INDICE|2|4.5 State|43
+@@INDICE|2|4.6 Adapter|45
+@@INDICE|2|4.7 Facade|46
+@@INDICE|1|5. Implementación de la solución|48
+@@INDICE|2|5.1 Tecnologías y herramientas|48
+@@INDICE|2|5.2 Validaciones|48
+@@INDICE|2|5.3 Verificación automática|49
+@@INDICE|2|5.4 El sistema funcionando|49
+@@INDICE|1|6. Planilla de gestión de sprints (Entregable 4)|53
+@@INDICE|2|6.1 Resumen de los sprints|53
+@@INDICE|2|6.2 Planificación: Product Backlog repartido en sprints|53
+@@INDICE|2|6.3 Sprint Backlog del formato de la materia|54
+@@INDICE|2|6.4 Distribución del trabajo|56
+@@INDICE|2|6.5 Control del avance|57
+@@INDICE|1|7. Coherencia entre el diseño y el software|59
+@@INDICE|1|8. Organización y gestión del equipo|61
+@@INDICE|1|9. Conclusiones|62
+@@INDICE|1|Referencias|63
+@@INDICE|1|Anexo A. Documentos entregados en digital|64
 
 ## 1. Introducción
 
@@ -218,17 +218,60 @@ El diagrama tiene nueve actores y quince casos de uso, numerados de arriba hacia
 
 ### 3.3 Flujo del proceso actual (AS-IS)
 
-El BPMN del proceso actual muestra cómo trabaja hoy la chanchería, sin sistema: todo es tarea manual y el registro es el cuaderno.
+El BPMN del proceso actual muestra cómo trabaja hoy la chanchería, sin sistema: todo es tarea manual y el registro es el cuaderno. Tiene ocho tramos, uno por figura; después de ellos, una tabla resume las actividades de cada responsable.
 
 \salto
 
 **Figura 4**
 
-*BPMN del proceso actual (AS-IS)*
+*BPMN del proceso actual (AS-IS), tramo 01: cotización y aceptación*
 
-![BPMN del proceso actual (AS-IS)](../../02_Ingenieria_de_Software/Tareas_finales/Informe_final_figuras/F04_bpmn_actual.png)
+![BPMN del proceso actual (AS-IS), tramo 01: cotización y aceptación|ancho=5.97](../../02_Ingenieria_de_Software/Tareas_finales/Informe_final_figuras/F04_bpmn_actual_01.png)
 
-*Nota.* La figura va girada para aprovechar la hoja. Sus actividades, por responsable, están en la tabla siguiente.
+*Nota.* Cada tramo ocupa una hoja y algunos van girados. Los tramos más anchos se parten en dos mitades: la segunda continúa la primera y repite los nombres de los carriles.
+\nueva_hoja
+**Figura 5**
+
+*BPMN del proceso actual (AS-IS), tramo 02: seña, stock y fecha*
+
+![BPMN del proceso actual (AS-IS), tramo 02: seña, stock y fecha|ancho=3.71](../../02_Ingenieria_de_Software/Tareas_finales/Informe_final_figuras/F04_bpmn_actual_02.png)
+\nueva_hoja
+**Figura 6**
+
+*BPMN del proceso actual (AS-IS), tramo 03: preparación y control*
+
+![BPMN del proceso actual (AS-IS), tramo 03: preparación y control|ancho=5.86](../../02_Ingenieria_de_Software/Tareas_finales/Informe_final_figuras/F04_bpmn_actual_03.png)
+\nueva_hoja
+**Figura 7**
+
+*BPMN del proceso actual (AS-IS), tramo 04: recepción de stock e incidencias*
+
+![BPMN del proceso actual (AS-IS), tramo 04: recepción de stock e incidencias|ancho=3.39](../../02_Ingenieria_de_Software/Tareas_finales/Informe_final_figuras/F04_bpmn_actual_04.png)
+\nueva_hoja
+**Figura 8**
+
+*BPMN del proceso actual (AS-IS), tramo 05: liquidación y condición de pago*
+
+![BPMN del proceso actual (AS-IS), tramo 05: liquidación y condición de pago|ancho=6.35](../../02_Ingenieria_de_Software/Tareas_finales/Informe_final_figuras/F04_bpmn_actual_05.png)
+\nueva_hoja
+**Figura 9**
+
+*BPMN del proceso actual (AS-IS), tramo 06: comprobante y despacho*
+
+![BPMN del proceso actual (AS-IS), tramo 06: comprobante y despacho|ancho=5.67](../../02_Ingenieria_de_Software/Tareas_finales/Informe_final_figuras/F04_bpmn_actual_06.png)
+\nueva_hoja
+**Figura 10**
+
+*BPMN del proceso actual (AS-IS), tramo 07: entrega y recepción*
+
+![BPMN del proceso actual (AS-IS), tramo 07: entrega y recepción|ancho=6.5](../../02_Ingenieria_de_Software/Tareas_finales/Informe_final_figuras/F04_bpmn_actual_07.png)
+\nueva_hoja
+**Figura 11**
+
+*BPMN del proceso actual (AS-IS), tramo 08: saldo y cobranza*
+
+![BPMN del proceso actual (AS-IS), tramo 08: saldo y cobranza|ancho=6.5](../../02_Ingenieria_de_Software/Tareas_finales/Informe_final_figuras/F04_bpmn_actual_08.png)
+\nueva_hoja
 
 **Tabla 7**
 
@@ -243,17 +286,54 @@ El BPMN del proceso actual muestra cómo trabaja hoy la chanchería, sin sistema
 
 ### 3.4 Flujo del proceso propuesto (TO-BE)
 
-El BPMN propuesto muestra el mismo negocio con el SGCP: las tareas de usuario las hace una persona y las tareas de servicio las resuelve el sistema (validar, calcular, guardar y auditar). Indica también dónde actúa cada patrón de diseño (Builder, Strategy, Factory Method y Facade).
+El BPMN propuesto muestra el mismo negocio con el SGCP: las tareas de usuario las hace una persona y las tareas de servicio las resuelve el sistema (validar, calcular, guardar y auditar). Indica también dónde actúa cada patrón de diseño (Builder, Strategy, Factory Method y Facade). Tiene siete tramos, del 00 al 06, uno por figura.
 
 \salto
 
-**Figura 5**
+**Figura 12**
 
-*BPMN del proceso propuesto (TO-BE) con el SGCP*
+*BPMN del proceso propuesto (TO-BE) con el SGCP, tramo 00: acceso, usuarios y parámetros del negocio*
 
-![BPMN del proceso propuesto (TO-BE) con el SGCP](../../02_Ingenieria_de_Software/Tareas_finales/Informe_final_figuras/F05_bpmn_propuesto.png)
+![BPMN del proceso propuesto (TO-BE) con el SGCP, tramo 00: acceso, usuarios y parámetros del negocio|ancho=6.5](../../02_Ingenieria_de_Software/Tareas_finales/Informe_final_figuras/F05_bpmn_propuesto_01.png)
 
-*Nota.* Las actividades, por responsable, están en la tabla siguiente.
+*Nota.* Cada tramo ocupa una hoja y algunos van girados. Los tramos más anchos se parten en dos mitades: la segunda continúa la primera y repite los nombres de los carriles.
+\nueva_hoja
+**Figura 13**
+
+*BPMN del proceso propuesto (TO-BE) con el SGCP, tramo 01: solicitud, cotización y pedido*
+
+![BPMN del proceso propuesto (TO-BE) con el SGCP, tramo 01: solicitud, cotización y pedido|ancho=4.98](../../02_Ingenieria_de_Software/Tareas_finales/Informe_final_figuras/F05_bpmn_propuesto_02.png)
+\nueva_hoja
+**Figura 14**
+
+*BPMN del proceso propuesto (TO-BE) con el SGCP, tramo 02: stock, sanidad y producción*
+
+![BPMN del proceso propuesto (TO-BE) con el SGCP, tramo 02: stock, sanidad y producción|ancho=6.15](../../02_Ingenieria_de_Software/Tareas_finales/Informe_final_figuras/F05_bpmn_propuesto_03.png)
+\nueva_hoja
+**Figura 15**
+
+*BPMN del proceso propuesto (TO-BE) con el SGCP, tramo 03: reserva, condición de pago y seña*
+
+![BPMN del proceso propuesto (TO-BE) con el SGCP, tramo 03: reserva, condición de pago y seña|ancho=5.48](../../02_Ingenieria_de_Software/Tareas_finales/Informe_final_figuras/F05_bpmn_propuesto_04.png)
+\nueva_hoja
+**Figura 16**
+
+*BPMN del proceso propuesto (TO-BE) con el SGCP, tramo 04: preparación, despacho y recepción*
+
+![BPMN del proceso propuesto (TO-BE) con el SGCP, tramo 04: preparación, despacho y recepción|ancho=6.5](../../02_Ingenieria_de_Software/Tareas_finales/Informe_final_figuras/F05_bpmn_propuesto_05.png)
+\nueva_hoja
+**Figura 17**
+
+*BPMN del proceso propuesto (TO-BE) con el SGCP, tramo 05: saldo, cobranza y seguimiento*
+
+![BPMN del proceso propuesto (TO-BE) con el SGCP, tramo 05: saldo, cobranza y seguimiento|ancho=6.5](../../02_Ingenieria_de_Software/Tareas_finales/Informe_final_figuras/F05_bpmn_propuesto_06.png)
+\nueva_hoja
+**Figura 18**
+
+*BPMN del proceso propuesto (TO-BE) con el SGCP, tramo 06: reportes y auditoría*
+
+![BPMN del proceso propuesto (TO-BE) con el SGCP, tramo 06: reportes y auditoría|ancho=6.5](../../02_Ingenieria_de_Software/Tareas_finales/Informe_final_figuras/F05_bpmn_propuesto_07.png)
+\nueva_hoja
 
 **Tabla 8**
 
@@ -312,13 +392,13 @@ El diagrama de clases tiene las entidades del dominio con las mismas propiedades
 
 \salto
 
-**Figura 6**
+**Figura 19**
 
 *Diagrama de clases del SGCP*
 
 ![Diagrama de clases del SGCP](../../02_Ingenieria_de_Software/Tareas_finales/Informe_final_figuras/F06_clases.png)
 
-**Figura 7**
+**Figura 20**
 
 *Modelo entidad-relación: vista general*
 
@@ -330,13 +410,13 @@ El diagrama de clases tiene las entidades del dominio con las mismas propiedades
 
 Del modelo de comportamiento se incluye la secuencia de CU09 Gestionar pedidos y la máquina de estados comercial del pedido. Los diagramas de los otros catorce casos están en Diagramas_SGCP_Completo.pdf.
 
-**Figura 8**
+**Figura 21**
 
 *Diagrama de secuencia de CU09 Gestionar pedidos*
 
 ![Diagrama de secuencia de CU09 Gestionar pedidos](../../02_Ingenieria_de_Software/Tareas_finales/Informe_final_figuras/F08_secuencia_cu09.png)
 
-**Figura 9**
+**Figura 22**
 
 *Estados comerciales del pedido*
 
@@ -364,13 +444,13 @@ El sistema implementa siete patrones. Todos están en el código de `main` y tie
 
 **Problema.** Armar el pedido paso a paso desde la cotización aceptada, conservando el precio y el costo acordados para calcular el margen. **Solución.** `Construir()` no deja crear un pedido incompleto (sin cliente, cotización, fecha futura o detalles) y calcula el costo y el margen estimados con los valores congelados al confirmar.
 
-**Figura 10**
+**Figura 23**
 
 *Estructura del patrón Builder aplicada al SGCP*
 
 ![Estructura del patrón Builder aplicada al SGCP|ancho=4.99](../../02_Ingenieria_de_Software/Tareas_finales/Informe_final_figuras/P1_builder.png)
 
-*Fragmento de código* (C#, SGCPapi `src/SGCP.Api/Patrones/Comercial/PedidoBuilder.cs`, líneas 34 a 50):
+*Fragmento de código* (C#, SGCPapi `src/SGCP.Api/Patrones/Comercial/PedidoBuilder.cs`, líneas 42 a 58):
 
 ```
     public Pedido Construir()
@@ -381,7 +461,7 @@ El sistema implementa siete patrones. Todos están en el código de `main` y tie
             || pedido.CotizacionId == Guid.Empty
             || string.IsNullOrWhiteSpace(pedido.Codigo)
             || pedido.FechaComprometida <= DateTime.UtcNow)
-            throw new ReglaException("PEDIDO_INCOMPLETO", "Revisa el cliente, cotización, fecha y detalles.", 400);
+            throw new ReglaException("PEDIDO_INCOMPLETO", "Revisa el cliente, cotización, fecha y detalles.", 400).ConDetalle("FechaComprometida", null, "Pedido " + pedido.Codigo);
         construido = true;
         pedido.Fecha = DateTime.UtcNow;
         pedido.EstadoComercial = EstadoComercial.CONFIRMADO;
@@ -396,13 +476,13 @@ El sistema implementa siete patrones. Todos están en el código de `main` y tie
 
 **Problema.** Crear el resultado de una orden de producción según sea faeneo (cortes frescos) o fabricación de un derivado, sin un if por tipo. **Solución.** Cada fábrica concreta valida que el producto sea de su familia; el selector elige la fábrica por el tipo de orden.
 
-**Figura 11**
+**Figura 24**
 
 *Estructura del patrón Factory Method aplicada al SGCP*
 
 ![Estructura del patrón Factory Method aplicada al SGCP|ancho=5.43](../../02_Ingenieria_de_Software/Tareas_finales/Informe_final_figuras/P2_factory_method.png)
 
-*Fragmento de código* (C#, SGCPapi `src/SGCP.Api/Patrones/Produccion/FabricaResultado.cs`, líneas 43 a 64):
+*Fragmento de código* (C#, SGCPapi `src/SGCP.Api/Patrones/Produccion/FabricaResultado.cs`, líneas 55 a 77):
 
 ```
 public class FabricaFaeneo : FabricaResultado
@@ -426,20 +506,21 @@ public class SelectorFabrica(IEnumerable<FabricaResultado> fabricas)
 {
     private readonly IReadOnlyDictionary<TipoOrdenProduccion, FabricaResultado> disponibles = fabricas.ToDictionary(x => x.Tipo);
     public FabricaResultado Para(TipoOrdenProduccion tipo) => disponibles.TryGetValue(tipo, out var fabrica)
-        ? fabrica : throw new ReglaException("TIPO_NO_IMPLEMENTADO", "Tipo de producción no disponible.", 400);
+        ? fabrica : throw new ReglaException("TIPO_NO_IMPLEMENTADO", $"El tipo de producción {tipo} no está disponible.", 400);
+}
 ```
 
 ### 4.3 Strategy
 
 **Problema.** Autorizar el despacho según la condición comercial: contado pagado o crédito vigente con importe suficiente. **Solución.** Agregar una condición nueva es agregar una clase; el despacho no cambia.
 
-**Figura 12**
+**Figura 25**
 
 *Estructura del patrón Strategy aplicada al SGCP*
 
 ![Estructura del patrón Strategy aplicada al SGCP|ancho=5.5](../../02_Ingenieria_de_Software/Tareas_finales/Informe_final_figuras/P3_strategy.png)
 
-*Fragmento de código* (C#, SGCPapi `src/SGCP.Api/Patrones/Comercial/CondicionesDespacho.cs`, líneas 16 a 41):
+*Fragmento de código* (C#, SGCPapi `src/SGCP.Api/Patrones/Comercial/CondicionesDespacho.cs`, líneas 16 a 45):
 
 ```
 public class CondicionContado : IEstrategiaCondicion
@@ -448,7 +529,7 @@ public class CondicionContado : IEstrategiaCondicion
     public void Validar(CondicionPago condicion, decimal saldo)
     {
         if (saldo > 0)
-            throw new ReglaException("PAGO_PENDIENTE", "El despacho al contado requiere el pago completo.");
+            throw new ReglaException("PAGO_PENDIENTE", "El despacho al contado requiere el pago completo.").ConDetalle("CondicionPago", saldo, "Condición de pago del pedido seleccionado");
     }
 }
 
@@ -457,8 +538,12 @@ public class CondicionCredito : IEstrategiaCondicion
     public FormaPago Modalidad => FormaPago.CREDITO_ACORDADO;
     public void Validar(CondicionPago condicion, decimal saldo)
     {
-        if (condicion.Vencimiento is null || condicion.Vencimiento <= DateTime.UtcNow || condicion.ImporteAutorizado < saldo)
-            throw new ReglaException("CREDITO_NO_AUTORIZADO", "Se requiere crédito vigente con importe suficiente y vencimiento acordado.");
+        if (condicion.Vencimiento is null || condicion.Vencimiento <= DateTime.UtcNow)
+            throw new ReglaException("CREDITO_NO_AUTORIZADO", "El crédito del pedido no tiene un vencimiento vigente. Acuerda y registra un vencimiento antes de despachar.")
+                .ConDetalle("Vencimiento", condicion.Vencimiento, "Condición de pago del pedido seleccionado");
+        if (condicion.ImporteAutorizado < saldo)
+            throw new ReglaException("CREDITO_NO_AUTORIZADO", $"El saldo del pedido ({saldo:0.00}) supera el crédito autorizado ({condicion.ImporteAutorizado:0.00}). Revisa el acuerdo o registra el pago faltante.")
+                .ConDetalle("ImporteAutorizado", condicion.ImporteAutorizado, "Condición de pago del pedido seleccionado");
     }
 }
 
@@ -466,7 +551,7 @@ public class SelectorCondicion(IEnumerable<IEstrategiaCondicion> estrategias)
 {
     private readonly IReadOnlyDictionary<FormaPago, IEstrategiaCondicion> disponibles = estrategias.ToDictionary(x => x.Modalidad);
     public IEstrategiaCondicion Para(FormaPago forma) => disponibles.TryGetValue(forma, out var estrategia)
-        ? estrategia : throw new ReglaException("CONDICION_NO_DISPONIBLE", "La condición de pago no está implementada.");
+        ? estrategia : throw new ReglaException("CONDICION_NO_DISPONIBLE", "La condición de pago no está implementada.").ConDetalle("CondicionPago", null, "Condición de pago del pedido seleccionado");
 }
 ```
 
@@ -474,7 +559,7 @@ public class SelectorCondicion(IEnumerable<IEstrategiaCondicion> estrategias)
 
 **Problema.** Guardar cada recepción capturada sin conexión como una orden que se reintenta con la misma clave, sin duplicarse. **Solución.** La orden lleva todo lo necesario para ejecutarse después; la cola la reintenta hasta que el servidor responda.
 
-**Figura 13**
+**Figura 26**
 
 *Estructura del patrón Command aplicada al SGCP*
 
@@ -505,7 +590,7 @@ class ComandoRecepcion(
 
 **Problema.** Controlar los estados de envío de cada captura (pendiente, enviando, confirmada, en conflicto, descartada) sin transiciones inválidas. **Solución.** Cada estado decide qué eventos acepta; un evento no permitido lanza `TransicionInvalida`.
 
-**Figura 14**
+**Figura 27**
 
 *Estructura del patrón State aplicada al SGCP*
 
@@ -551,7 +636,7 @@ object Enviando : EstadoEnvio {
 
 **Problema.** Hablar con un proveedor de facturación en línea sin acoplarse a él; mientras no haya proveedor, el adaptador «no configurado» registra la operación sin comprobante. **Solución.** Cuando se elija un proveedor del SIN, se agrega otro adaptador con la misma interfaz y el resto del sistema no cambia.
 
-**Figura 15**
+**Figura 28**
 
 *Estructura del patrón Adapter aplicada al SGCP*
 
@@ -579,7 +664,7 @@ public sealed class ProveedorFiscalNoConfiguradoAdapter : IProveedorFiscal
 
 **Problema.** Una sola entrada para los reportes, que cruzan clientes, pedidos, pagos, producción y entregas, y respetan el alcance de cada perfil. **Solución.** La matriz dice qué reportes ve cada perfil; el comprador siempre queda limitado a su propio cliente.
 
-**Figura 16**
+**Figura 29**
 
 *Estructura del patrón Facade aplicada al SGCP*
 
@@ -655,13 +740,13 @@ Las capturas siguientes son de la web real, levantada con la base de prueba del 
 
 \salto
 
-**Figura 17**
+**Figura 30**
 
 *Resumen del administrador*
 
 ![Resumen del administrador|ancho=4.9](../../02_Ingenieria_de_Software/Tareas_finales/Informe_final_figuras/C1_resumen.png)
 
-**Figura 18**
+**Figura 31**
 
 *Cotizaciones con su estado*
 
@@ -669,13 +754,13 @@ Las capturas siguientes son de la web real, levantada con la base de prueba del 
 
 \salto
 
-**Figura 19**
+**Figura 32**
 
 *Pedido con margen estimado y aviso de emisión fiscal no habilitada*
 
 ![Pedido con margen estimado y aviso de emisión fiscal no habilitada|ancho=4.9](../../02_Ingenieria_de_Software/Tareas_finales/Informe_final_figuras/C3_pedido.png)
 
-**Figura 20**
+**Figura 33**
 
 *Saldo del cliente: cargos menos pagos aplicados*
 
@@ -683,7 +768,7 @@ Las capturas siguientes son de la web real, levantada con la base de prueba del 
 
 \salto
 
-**Figura 21**
+**Figura 34**
 
 *Auditoría de las operaciones*
 
@@ -822,7 +907,7 @@ Es la hoja «Requerimientos» del formato de proyecto de la materia, con el par�
 | Victor Manuel Manrique Arancivia | 0 | 1 | 1 | 6 | 5 | 13 |
 | Total | 3 | 4 | 4 | 26 | 57 | 94 |
 
-**Figura 22**
+**Figura 35**
 
 *Avance acumulado de commits y pull requests por día*
 

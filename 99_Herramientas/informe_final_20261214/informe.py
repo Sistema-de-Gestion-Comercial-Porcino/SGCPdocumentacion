@@ -113,6 +113,21 @@ def figura(titulo, archivo, nota=None, ancho=None, alto=None):
     if nota: out.append(f"*Nota.* {nota}\n")
     return "\n".join(out)
 
+def figuras_bpmn(nombre, titulo, archivo):
+    """Una figura por tramo del BPMN, con los títulos que dejó preparar_figuras.py en <archivo>.json."""
+    tramos = json.load(open(FINALES / FIG / f"{archivo}.json", encoding="utf-8"))
+    nota = ("Cada tramo ocupa una hoja y algunos van girados. Los tramos más anchos se parten en dos mitades: la segunda "
+            "continúa la primera y repite los nombres de los carriles.")
+    out = []
+    for i, t in enumerate(tramos, 1):
+        num, nom = re.match(r"(\d+)\s*·\s*(.+)", t).groups()
+        if i > 1: out.append("\\nueva_hoja\n")     # cada tramo en su hoja
+        # Alto máximo para que título de dos líneas, imagen y nota quepan en la misma hoja (9 pulgadas útiles).
+        out.append(figura(f"{titulo}, tramo {num}: {nom.lower()}", f"{archivo}_{i:02d}.png", nota if i == 1 else None,
+                          alto=7.0 if i == 1 else 7.6))
+    out.append("\\nueva_hoja\n")     # la tabla de actividades que sigue empieza en hoja nueva
+    return "".join(out)
+
 def pct(x):
     try: return f"{float(x.replace('%', '').replace(',', '.')):.0f} %"
     except ValueError: return x
@@ -217,9 +232,9 @@ def documento(paginas=None):
             [[c, n, act, rfs, WEB.get(c, "—")] for c, n, act, rfs in CU]))
     a("### 3.3 Flujo del proceso actual (AS-IS)\n")
     a("El BPMN del proceso actual muestra cómo trabaja hoy la chanchería, sin sistema: todo es tarea manual y el registro es "
-      "el cuaderno.\n")
+      "el cuaderno. Tiene ocho tramos, uno por figura; después de ellos, una tabla resume las actividades de cada responsable.\n")
     a("\\salto\n")
-    a(figura("BPMN del proceso actual (AS-IS)", "F04_bpmn_actual.png", "La figura va girada para aprovechar la hoja. Sus actividades, por responsable, están en la tabla siguiente."))
+    a(figuras_bpmn("BPMN_Actual", "BPMN del proceso actual (AS-IS)", "F04_bpmn_actual"))
     asis = defaultdict(list)
     for c, _, n in pasos_bpmn("BPMN_Actual"): asis[c].append(n)
     a(tabla("Actividades del proceso actual por responsable", ["Responsable", "Actividades (todas manuales)"],
@@ -227,9 +242,9 @@ def documento(paginas=None):
     a("### 3.4 Flujo del proceso propuesto (TO-BE)\n")
     a("El BPMN propuesto muestra el mismo negocio con el SGCP: las tareas de usuario las hace una persona y las tareas de "
       "servicio las resuelve el sistema (validar, calcular, guardar y auditar). Indica también dónde actúa cada patrón de "
-      "diseño (Builder, Strategy, Factory Method y Facade).\n")
+      "diseño (Builder, Strategy, Factory Method y Facade). Tiene siete tramos, del 00 al 06, uno por figura.\n")
     a("\\salto\n")
-    a(figura("BPMN del proceso propuesto (TO-BE) con el SGCP", "F05_bpmn_propuesto.png", "Las actividades, por responsable, están en la tabla siguiente."))
+    a(figuras_bpmn("BPMN_Propuesto", "BPMN del proceso propuesto (TO-BE) con el SGCP", "F05_bpmn_propuesto"))
     pares, actual = [], None
     for c, tipo, n in pasos_bpmn("BPMN_Propuesto"):
         if tipo == "User" or not pares or pares[-1][0] != c or pares[-1][2]:
@@ -257,13 +272,13 @@ def documento(paginas=None):
     a("El sistema implementa siete patrones. Todos están en el código de `main` y tienen comprobaciones automáticas.\n")
     PATRONES = [
         ("Builder", "Creacional", "Armar el pedido paso a paso desde la cotización aceptada, conservando el precio y el costo acordados para calcular el margen.",
-         "SGCPapi", "src/SGCP.Api/Patrones/Comercial/PedidoBuilder.cs", 34, 50, "P1_builder.png", 1,
+         "SGCPapi", "src/SGCP.Api/Patrones/Comercial/PedidoBuilder.cs", 42, 58, "P1_builder.png", 1,
          "`Construir()` no deja crear un pedido incompleto (sin cliente, cotización, fecha futura o detalles) y calcula el costo y el margen estimados con los valores congelados al confirmar."),
         ("Factory Method", "Creacional", "Crear el resultado de una orden de producción según sea faeneo (cortes frescos) o fabricación de un derivado, sin un if por tipo.",
-         "SGCPapi", "src/SGCP.Api/Patrones/Produccion/FabricaResultado.cs", 43, 64, "P2_factory_method.png", 2,
+         "SGCPapi", "src/SGCP.Api/Patrones/Produccion/FabricaResultado.cs", 55, 77, "P2_factory_method.png", 2,
          "Cada fábrica concreta valida que el producto sea de su familia; el selector elige la fábrica por el tipo de orden."),
         ("Strategy", "Comportamiento", "Autorizar el despacho según la condición comercial: contado pagado o crédito vigente con importe suficiente.",
-         "SGCPapi", "src/SGCP.Api/Patrones/Comercial/CondicionesDespacho.cs", 16, 41, "P3_strategy.png", 3,
+         "SGCPapi", "src/SGCP.Api/Patrones/Comercial/CondicionesDespacho.cs", 16, 45, "P3_strategy.png", 3,
          "Agregar una condición nueva es agregar una clase; el despacho no cambia."),
         ("Command", "Comportamiento", "Guardar cada recepción capturada sin conexión como una orden que se reintenta con la misma clave, sin duplicarse.",
          "SGCPuimovil", "app/src/main/java/bo/edu/univalle/sgcp/ComandoEnvio.kt", 60, 75, "P4_command.png", 3,
