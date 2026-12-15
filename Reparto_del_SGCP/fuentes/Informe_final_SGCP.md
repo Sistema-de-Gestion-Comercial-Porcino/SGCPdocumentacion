@@ -38,25 +38,29 @@ Informe final del proyecto
 @@INDICE|2|6.5 Control del avance|42
 @@INDICE|1|7. Coherencia entre el diseño y el software|44
 @@INDICE|1|8. Organización y gestión del equipo|46
-@@INDICE|1|9. Conclusiones|47
-@@INDICE|1|Referencias|48
-@@INDICE|1|Anexo A. Documentos entregados en digital|49
+@@INDICE|1|9. Conclusiones|49
+@@INDICE|1|Referencias|50
+@@INDICE|1|Anexo A. Documentos entregados en digital|51
 
 ## 1. Introducción
 
-Este informe presenta el Sistema de Gestión Comercial Porcino (SGCP), un CRM de ventas para una chanchería de Santa Cruz de la Sierra que compra canales y medias canales, las desposta en cortes y los vende a carnicerías de mercado, chicharronerías, restaurantes, pensiones, revendedores y consumidores finales. Reúne en un solo documento los cuatro entregables del Proyecto integrador: la especificación de requerimientos, el modelo de diseño, los patrones de diseño implementados y la planilla de gestión de los sprints, y muestra que los cuatro corresponden al mismo sistema.
+Este informe presenta el Sistema de Gestión Comercial Porcino (SGCP), que desarrollamos para una chanchería de Santa Cruz de la Sierra. El negocio compra cerdos ya faenados, enteros o por mitades, los corta en piezas para la venta y los vende a carnicerías de mercado, chicharronerías, restaurantes, pensiones, revendedores y consumidores finales. El SGCP ordena esa venta de principio a fin: cotizaciones, pedidos, producción, inventario, entregas y cobranza.
+
+El informe reúne los cuatro entregables del Proyecto integrador: la especificación de requerimientos, el modelo de diseño, los patrones de diseño implementados y la planilla de gestión de los sprints. Los cuatro describen el mismo sistema, y la sección 7 muestra cómo se conectan.
 
 ### 1.1 Problema
 
-La venta ocurre dentro del canal personal del dueño, por WhatsApp o por llamada. El precio se acuerda de memoria, separado del costo de reposición del día, y lo despachado se anota en un cuaderno por orden de salida, no por cliente: el saldo de cada cliente solo se conoce cuando el propio cliente lo reconoce. En Santa Cruz el margen entre mayorista y consumidor es de 13,3 Bs/kg, el más alto del país, y el precio en gancho varió cerca de 26 % en seis semanas de 2025: equivocarse en el precio o en el saldo cuesta dinero.
+Hoy el dueño vende por WhatsApp o por teléfono. El precio se acuerda de memoria, sin compararlo con lo que le costó el producto ese día, y lo que sale se anota en un cuaderno en el orden en que se despacha, no por cliente. Por eso no se sabe cuánto debe cada cliente hasta que el propio cliente lo confirma.
+
+Equivocarse en el precio o en el saldo cuesta dinero. En Santa Cruz, la diferencia entre el precio mayorista y el precio al consumidor es de 13,3 Bs/kg, la más alta del país, y el precio por kilo del cerdo faenado varió cerca de 26 % en seis semanas de 2025.
 
 ### 1.2 Objetivo y condición de diseño
 
-El objetivo del producto es que cargar un pedido tome menos tiempo que anotarlo en el cuaderno, con el precio ligado al costo del día y el saldo de cada cliente a la vista. La condición central del diseño es la del documento del caso: *si cargar un pedido toma más tiempo que anotarlo, el sistema no se usa*. El riesgo principal es de adopción, no tecnológico, y por eso cada decisión de este informe se mide contra ese criterio.
+El objetivo es que registrar un pedido en el SGCP tome menos tiempo que anotarlo en el cuaderno, que el precio se calcule con el costo del día y que el saldo de cada cliente esté siempre a la vista. El documento del caso lo resume así: *si cargar un pedido toma más tiempo que anotarlo, el sistema no se usa*. El mayor riesgo del proyecto, entonces, es que el negocio no adopte el sistema, y las decisiones de diseño de este informe se tomaron con ese criterio.
 
 ### 1.3 Contenido del informe
 
-La sección 2 resume la especificación (entregable 1); la 3, el diseño (entregable 2); la 4, los patrones (entregable 3); la 5, la implementación; la 6, la planilla de sprints (entregable 4); la 7, la coherencia entre diseño y software; y la 8, la organización del equipo. Los documentos completos, que suman unas 190 páginas, se entregan en formato digital y se listan en el Anexo A.
+La sección 2 resume la especificación de requerimientos (entregable 1); la 3, el diseño (entregable 2); la 4, los patrones de diseño (entregable 3); la 5, la implementación; la 6, la planilla de sprints (entregable 4); la 7, la relación entre el diseño y el software; y la 8, cómo se organizó el equipo. Los documentos completos se entregan en formato digital y se listan en el Anexo A.
 
 ## 2. Especificación de requerimientos (Entregable 1)
 
@@ -148,7 +152,7 @@ La priorización usa MoSCoW (Clegg y Barker, 1994; Agile Business Consortium, 20
 
 ## 3. Diseño del sistema (Entregable 2)
 
-El modelo de diseño está hecho en StarUML: casos de uso, clases, quince casos con secuencia, actividad, colaboración y objetos, dieciocho máquinas de estados, componentes, despliegue, BPMN y el modelo entidad-relación. El juego completo (84 páginas) está en el archivo Diagramas_SGCP_Completo.pdf. En esta sección van los diagramas generales, cada uno con una tabla que detalla su contenido.
+El modelo de diseño está hecho en StarUML: casos de uso, clases, quince casos con secuencia, actividad, colaboración y objetos, dieciocho máquinas de estados, componentes, despliegue, BPMN y el modelo entidad-relación. El juego completo (84 páginas) está en el archivo Diagramas_SGCP_Completo.pdf. Esta sección incluye los diagramas principales: casos de uso, arquitectura, el proceso propuesto, clases y un caso de uso completo.
 
 ### 3.1 Casos de uso general
 
@@ -653,7 +657,7 @@ Toda regla se valida en la API, no solo en la pantalla. Cada rechazo responde co
 
 ## 6. Planilla de gestión de sprints (Entregable 4)
 
-El proyecto se gestionó con Scrum y revisión del código por pull request, según el trabajo «Elección de la mejor metodología ágil». La planilla `Gestion_Sprints_SGCP.xlsx` tiene ocho hojas. Sus cifras son fórmulas sobre los datos de GitHub y git al 14 de diciembre de 2026. Las listas completas de pull requests y commits están en el archivo Excel.
+Gestionamos el proyecto con Scrum, en cinco sprints, como se decidió en el trabajo «Elección de la mejor metodología ágil». Cada cambio entró al código por un pull request. La planilla `Gestion_Sprints_SGCP.xlsx` tiene ocho hojas y sus cifras salen de GitHub y git al 15 de diciembre de 2026; las listas completas de pull requests y commits están en el archivo Excel.
 
 ### 6.1 Resumen de los sprints
 
@@ -841,26 +845,41 @@ La tabla sigue cada requerimiento funcional desde la especificación hasta el ca
 
 ## 8. Organización y gestión del equipo
 
+Nos organizamos en cuatro partes, cada una con un integrante responsable y un rol de Scrum.
+
 **Tabla 19**
 
 *Equipo Scrum según la planificación*
 
-| Parte | Integrante | Rol Scrum | Terreno |
+| Parte | Integrante | Rol Scrum | Área de trabajo |
 |---|---|---|---|
 | P1 | Dario Haziel Tambo Parra | Developer | SGCPapi: modelo de datos, reglas, permisos y endpoints |
 | P2 | Angel Sebastian Eguez Mur | Developer | SGCPuiweb y SGCPuimovil: web MVC y app Android |
 | P3 | Sofia Cuellar Roca | Product Owner | Backlog, criterios de aceptación, guiones y validación |
 | P4 | Victor Manuel Manrique Arancivia | Scrum Master | Planificación, diagramas, pruebas, versión y entrega |
 
-La planificación repartió el trabajo en cuatro partes fijas por sprint. La ejecución real, medida en la planilla, fue distinta: de 477 commits, 230 son de Dario Haziel Tambo Parra, 117 de Angel Sebastian Eguez Mur, 120 de Victor Manuel Manrique Arancivia y 10 de Sofia Cuellar Roca. En el Sprint 5, de corrección, la carga se concentró todavía más. Los commits no miden todo el trabajo (la validación, las reuniones con el cliente y la revisión no dejan commits), pero muestran que el reparto planificado no se sostuvo.
+Además de cumplir su rol, cada integrante programó y documentó en los repositorios. La tabla siguiente resume el aporte de cada uno, con sus commits en cada repositorio.
 
-La regla del equipo dice que el autor no fusiona su propio pull request. Solo 32 de 104 pull requests (31 %) los fusionó otro integrante. En la planilla figura como lección aprendida.
+**Tabla 20**
 
-**Lo que aprendimos.** Planificar con partes fijas funciona si cada parte avanza al mismo ritmo; cuando una se atrasa, las demás quedan bloqueadas. La API bloqueaba al resto, y por eso convenía que más de un integrante conociera su código. La revisión cruzada tiene que estar en la Definición de Terminado y controlarse en cada pull request, no al final del sprint.
+*Aporte de cada integrante a los repositorios*
+
+| Integrante | Rol | Commits (API / web / Android / documentación) | Aportes principales |
+|---|---|---|---|
+| Dario Haziel Tambo Parra | Developer | 230 (99 / 77 / 7 / 47) | API de producción, pagos y entregas; SQL Server como segundo motor; accesos por rol definitivos; eliminación de registros y papelera en la API y la web; reservas e incidencias en la web; acceso del repartidor en la app. Documentación: especificación, casos de uso, diagramas, DER, tareas finales e informe. |
+| Angel Sebastian Eguez Mur | Developer | 117 (40 / 69 / 5 / 3) | Pantallas web de producción, inventario, cobranza, transporte, entregas, reportes y portal del comprador; control de frío y buscador en las listas. App Android con captura sin conexión. En la API: clientes REST, cámaras y lugares de almacén, pesaje por unidad y mensajes de error de la orden de producción. |
+| Sofia Cuellar Roca | Product Owner | 10 (4 / 0 / 0 / 6) | Criterios de aceptación y guiones de prueba de los sprints 2 y 3, validación de los sprints 1 a 4 contra la API, matriz de reportes por perfil y decisión sobre RF-11. En la API: seguimiento de cobros para Finanzas y reglas de órdenes anuladas e incidencias. |
+| Victor Manuel Manrique Arancivia | Scrum Master | 120 (99 / 19 / 0 / 2) | Informes de estado de los sprints 2 y 3. En la API: roles jerárquicos y permisos, reportes por perfil y su diseño en PDF, documentación Swagger, solicitudes de cotización del comprador, respaldo de MySQL, errores con detalle, tablero comercial y devoluciones de señas. En la web: diseño visual, vistas por perfil, seguimiento de cobros y tablero. |
+
+*Nota.* Commits en main de los cuatro repositorios, sin commits de fusión. Las reuniones con el cliente, la validación y la revisión no dejan commits; por eso la Product Owner tiene pocos, aunque preparó y validó los sprints 1 a 4.
+
+Acordamos que cada pull request lo fusione un integrante distinto de su autor. Lo cumplimos en 32 de los 104 pull requests fusionados (31 %); los demás los fusionó su propio autor. En la planilla quedó registrado como lección aprendida.
+
+**Lo que aprendimos.** Repartir el trabajo en partes fijas funciona mientras todas avancen al mismo ritmo. La web y la aplicación dependen de la API, así que cuando la API se atrasaba, las otras partes esperaban; nos ayudó que varios integrantes trabajaran también en la API. La revisión cruzada conviene controlarla en cada pull request y no al final del sprint.
 
 ## 9. Conclusiones
 
-1. Los cuatro entregables son vistas del mismo sistema: la especificación dice qué hacer, el diseño cómo se organiza, los patrones resuelven problemas concretos del código y la planilla muestra cómo se gestionó. Cada requerimiento funcional se puede seguir hasta un caso de uso, un sprint y una sección del sistema (Tabla de la sección 7).
+1. Los cuatro entregables son vistas del mismo sistema: la especificación dice qué hacer, el diseño cómo se organiza, los patrones resuelven problemas concretos del código y la planilla muestra cómo se gestionó. Cada requerimiento funcional se puede seguir hasta un caso de uso, un sprint y una sección del sistema (sección 7).
 2. El sistema ataca la causa del problema: el pedido nace de una cotización aceptada, el precio queda ligado al costo del día, el margen se calcula al confirmar y el saldo de cada cliente es cargos menos pagos aplicados, siempre a la vista.
 3. Las reglas se validan en la API y no solo en la pantalla: cada rechazo devuelve un código y un mensaje que dicen qué registro corregir, y la web y la aplicación muestran ese mismo mensaje (sección 5.2).
 4. Como trabajo futuro quedan los requerimientos fuera de alcance (RF-09, RF-16 y RF-21) y la conexión con un proveedor de facturación en línea, que se integra por el Adapter sin cambiar el resto del sistema.
@@ -883,7 +902,7 @@ Tambo Parra, D. H., Eguez Mur, A. S., Cuellar Roca, S., & Manrique Arancivia, V.
 
 ## Anexo A. Documentos entregados en digital
 
-**Tabla 20**
+**Tabla 21**
 
 *Archivos completos de los entregables*
 

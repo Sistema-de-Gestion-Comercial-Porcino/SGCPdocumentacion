@@ -24,7 +24,7 @@ FINALES = RAIZ / "02_Ingenieria_de_Software" / "Tareas_finales"
 FIG = "Informe_final_figuras"
 SALIDA_MD = RAIZ / "Reparto_del_SGCP" / "fuentes" / "Informe_final_SGCP.md"
 SALIDA_DOCX = FINALES / "Proyecto_integrador_final_SGCP.docx"
-FECHA = "14 de diciembre de 2026"
+FECHA = "15 de diciembre de 2026"
 
 # ---------------------------------------------------------------- datos
 def hojas_excel():
@@ -148,26 +148,30 @@ def documento(paginas=None):
 
     # 1
     a("## 1. Introducción\n")
-    a("Este informe presenta el Sistema de Gestión Comercial Porcino (SGCP), un CRM de ventas para una chanchería de Santa "
-      "Cruz de la Sierra que compra canales y medias canales, las desposta en cortes y los vende a carnicerías de mercado, "
-      "chicharronerías, restaurantes, pensiones, revendedores y consumidores finales. Reúne en un solo documento los cuatro "
-      "entregables del Proyecto integrador: la especificación de requerimientos, el modelo de diseño, los patrones de diseño "
-      "implementados y la planilla de gestión de los sprints, y muestra que los cuatro corresponden al mismo sistema.\n")
+    a("Este informe presenta el Sistema de Gestión Comercial Porcino (SGCP), que desarrollamos para una chanchería de "
+      "Santa Cruz de la Sierra. El negocio compra cerdos ya faenados, enteros o por mitades, los corta en piezas para la "
+      "venta y los vende a carnicerías de mercado, chicharronerías, restaurantes, pensiones, revendedores y consumidores "
+      "finales. El SGCP ordena esa venta de principio a fin: cotizaciones, pedidos, producción, inventario, entregas y "
+      "cobranza.\n")
+    a("El informe reúne los cuatro entregables del Proyecto integrador: la especificación de requerimientos, el modelo de "
+      "diseño, los patrones de diseño implementados y la planilla de gestión de los sprints. Los cuatro describen el mismo "
+      "sistema, y la sección 7 muestra cómo se conectan.\n")
     a("### 1.1 Problema\n")
-    a("La venta ocurre dentro del canal personal del dueño, por WhatsApp o por llamada. El precio se acuerda de memoria, "
-      "separado del costo de reposición del día, y lo despachado se anota en un cuaderno por orden de salida, no por cliente: "
-      "el saldo de cada cliente solo se conoce cuando el propio cliente lo reconoce. En Santa Cruz el margen entre mayorista "
-      "y consumidor es de 13,3 Bs/kg, el más alto del país, y el precio en gancho varió cerca de 26 % en seis semanas de 2025: "
-      "equivocarse en el precio o en el saldo cuesta dinero.\n")
+    a("Hoy el dueño vende por WhatsApp o por teléfono. El precio se acuerda de memoria, sin compararlo con lo que le costó "
+      "el producto ese día, y lo que sale se anota en un cuaderno en el orden en que se despacha, no por cliente. Por eso no "
+      "se sabe cuánto debe cada cliente hasta que el propio cliente lo confirma.\n")
+    a("Equivocarse en el precio o en el saldo cuesta dinero. En Santa Cruz, la diferencia entre el precio mayorista y el "
+      "precio al consumidor es de 13,3 Bs/kg, la más alta del país, y el precio por kilo del cerdo faenado varió cerca de "
+      "26 % en seis semanas de 2025.\n")
     a("### 1.2 Objetivo y condición de diseño\n")
-    a("El objetivo del producto es que cargar un pedido tome menos tiempo que anotarlo en el cuaderno, con el precio ligado "
-      "al costo del día y el saldo de cada cliente a la vista. La condición central del diseño es la del documento del caso: "
-      "*si cargar un pedido toma más tiempo que anotarlo, el sistema no se usa*. El riesgo principal es de adopción, no "
-      "tecnológico, y por eso cada decisión de este informe se mide contra ese criterio.\n")
+    a("El objetivo es que registrar un pedido en el SGCP tome menos tiempo que anotarlo en el cuaderno, que el precio se "
+      "calcule con el costo del día y que el saldo de cada cliente esté siempre a la vista. El documento del caso lo resume "
+      "así: *si cargar un pedido toma más tiempo que anotarlo, el sistema no se usa*. El mayor riesgo del proyecto, entonces, "
+      "es que el negocio no adopte el sistema, y las decisiones de diseño de este informe se tomaron con ese criterio.\n")
     a("### 1.3 Contenido del informe\n")
-    a("La sección 2 resume la especificación (entregable 1); la 3, el diseño (entregable 2); la 4, los patrones "
-      "(entregable 3); la 5, la implementación; la 6, la planilla de sprints (entregable 4); la 7, la coherencia entre diseño "
-      "y software; y la 8, la organización del equipo. Los documentos completos, que suman unas 190 páginas, se entregan en "
+    a("La sección 2 resume la especificación de requerimientos (entregable 1); la 3, el diseño (entregable 2); la 4, los "
+      "patrones de diseño (entregable 3); la 5, la implementación; la 6, la planilla de sprints (entregable 4); la 7, la "
+      "relación entre el diseño y el software; y la 8, cómo se organizó el equipo. Los documentos completos se entregan en "
       "formato digital y se listan en el Anexo A.\n")
 
     # 2 ERS
@@ -210,8 +214,8 @@ def documento(paginas=None):
     a("## 3. Diseño del sistema (Entregable 2)\n")
     a("El modelo de diseño está hecho en StarUML: casos de uso, clases, quince casos con secuencia, actividad, colaboración y "
       "objetos, dieciocho máquinas de estados, componentes, despliegue, BPMN y el modelo entidad-relación. El juego completo "
-      "(84 páginas) está en el archivo Diagramas_SGCP_Completo.pdf. En esta sección van los diagramas generales, cada uno "
-      "con una tabla que detalla su contenido.\n")
+      "(84 páginas) está en el archivo Diagramas_SGCP_Completo.pdf. Esta sección incluye los diagramas principales: casos "
+      "de uso, arquitectura, el proceso propuesto, clases y un caso de uso completo.\n")
     a("### 3.1 Casos de uso general\n")
     a("El diagrama tiene nueve actores y quince casos de uso, numerados de arriba hacia abajo. Superadministrador, "
       "Propietario y Administrador forman una jerarquía: cada nivel hereda los casos del inferior y suma los propios.\n")
@@ -320,9 +324,10 @@ def documento(paginas=None):
 
     # 6 Planilla
     a("## 6. Planilla de gestión de sprints (Entregable 4)\n")
-    a("El proyecto se gestionó con Scrum y revisión del código por pull request, según el trabajo «Elección de la mejor metodología ágil». La planilla `Gestion_Sprints_SGCP.xlsx` "
-      "tiene ocho hojas. Sus cifras son fórmulas sobre los datos de GitHub y "
-      f"git al {FECHA}. Las listas completas de pull requests y commits están en el archivo Excel.\n")
+    a("Gestionamos el proyecto con Scrum, en cinco sprints, como se decidió en el trabajo «Elección de la mejor "
+      "metodología ágil». Cada cambio entró al código por un pull request. La planilla `Gestion_Sprints_SGCP.xlsx` tiene "
+      f"ocho hojas y sus cifras salen de GitHub y git al {FECHA}; las listas completas de pull requests y commits están "
+      "en el archivo Excel.\n")
     R = H["Resumen"]
     i = next(k for k, r in enumerate(R) if r and r[0] == "Sprint")
     sprints = [r for r in R[i + 1:i + 7] if r and r[0]]
@@ -393,28 +398,53 @@ def documento(paginas=None):
     # 8 Equipo
     a("## 8. Organización y gestión del equipo\n")
     E = R[next(k for k, r in enumerate(R) if r and r[0] == "Parte") + 1:][:4]
-    a(tabla("Equipo Scrum según la planificación", ["Parte", "Integrante", "Rol Scrum", "Terreno"], [[r[0], r[2], r[3], r[1]] for r in E]))
-    cab, cuerpo = bloque("5.1")
-    total = {r[0]: r[-1] for r in cuerpo}
+    a("Nos organizamos en cuatro partes, cada una con un integrante responsable y un rol de Scrum.\n")
+    a(tabla("Equipo Scrum según la planificación", ["Parte", "Integrante", "Rol Scrum", "Área de trabajo"], [[r[0], r[2], r[3], r[1]] for r in E]))
+    # Commits de cada integrante por repositorio, de la hoja «4 Commits».
+    K = H["4 Commits"]
+    k0 = next(k for k, r in enumerate(K) if r and r[0] == "Repositorio")
+    cuenta = defaultdict(lambda: defaultdict(int))
+    for r in K[k0 + 1:]:
+        if len(r) > 5 and r[0].startswith("SGCP"): cuenta[r[5]][r[0]] += 1
+    aportes = [
+        ("Dario Haziel Tambo Parra", "Developer",
+         "API de producción, pagos y entregas; SQL Server como segundo motor; accesos por rol definitivos; eliminación de "
+         "registros y papelera en la API y la web; reservas e incidencias en la web; acceso del repartidor en la app. "
+         "Documentación: especificación, casos de uso, diagramas, DER, tareas finales e informe."),
+        ("Angel Sebastian Eguez Mur", "Developer",
+         "Pantallas web de producción, inventario, cobranza, transporte, entregas, reportes y portal del comprador; control "
+         "de frío y buscador en las listas. App Android con captura sin conexión. En la API: clientes REST, cámaras y "
+         "lugares de almacén, pesaje por unidad y mensajes de error de la orden de producción."),
+        ("Sofia Cuellar Roca", "Product Owner",
+         "Criterios de aceptación y guiones de prueba de los sprints 2 y 3, validación de los sprints 1 a 4 contra la API, matriz de "
+         "reportes por perfil y decisión sobre RF-11. En la API: seguimiento de cobros para Finanzas y reglas de órdenes "
+         "anuladas e incidencias."),
+        ("Victor Manuel Manrique Arancivia", "Scrum Master",
+         "Informes de estado de los sprints 2 y 3. En la API: roles jerárquicos y permisos, reportes por perfil y su diseño en "
+         "PDF, documentación Swagger, solicitudes de cotización del comprador, respaldo de MySQL, errores con detalle, "
+         "tablero comercial y devoluciones de señas. En la web: diseño visual, vistas por perfil, seguimiento de cobros y "
+         "tablero.")]
+    a("Además de cumplir su rol, cada integrante programó y documentó en los repositorios. La tabla siguiente resume el "
+      "aporte de cada uno, con sus commits en cada repositorio.\n")
+    a(tabla("Aporte de cada integrante a los repositorios", ["Integrante", "Rol", "Commits (API / web / Android / documentación)", "Aportes principales"],
+            [[n, rol, f"{sum(cuenta[n].values())} ({cuenta[n]['SGCPapi']} / {cuenta[n]['SGCPuiweb']} / {cuenta[n]['SGCPuimovil']} / {cuenta[n]['SGCPdocumentacion']})", t]
+             for n, rol, t in aportes],
+            "Commits en main de los cuatro repositorios, sin commits de fusión. Las reuniones con el cliente, la validación y "
+            "la revisión no dejan commits; por eso la Product Owner tiene pocos, aunque preparó y validó los sprints 1 a 4."))
     rev = next(r for r in C if r and r[0].startswith("PR con revisión cruzada"))
-    a("La planificación repartió el trabajo en cuatro partes fijas por sprint. La ejecución real, medida en la planilla, "
-      f"fue distinta: de {total.get('Total')} commits, {total.get('Dario Haziel Tambo Parra')} son de Dario Haziel Tambo Parra, "
-      f"{total.get('Angel Sebastian Eguez Mur')} de Angel Sebastian Eguez Mur, {total.get('Victor Manuel Manrique Arancivia')} de "
-      f"Victor Manuel Manrique Arancivia y {total.get('Sofia Cuellar Roca')} de Sofia Cuellar Roca. En el Sprint 5, de "
-      "corrección, la carga se concentró todavía más. Los commits no miden todo el trabajo (la validación, las reuniones con "
-      "el cliente y la revisión no dejan commits), pero muestran que el reparto planificado no se sostuvo.\n")
-    a(f"La regla del equipo dice que el autor no fusiona su propio pull request. Solo {rev[1]} de {rev[3]} pull requests "
-      f"({pct(rev[4])}) los fusionó otro integrante. En la planilla figura como lección aprendida.\n")
-    a("**Lo que aprendimos.** Planificar con partes fijas funciona si cada parte avanza al mismo ritmo; cuando una se "
-      "atrasa, las demás quedan bloqueadas. La API bloqueaba al resto, y por eso convenía que más de un integrante "
-      "conociera su código. La revisión cruzada tiene que estar en la Definición de Terminado y controlarse en cada pull "
-      "request, no al final del sprint.\n")
+    a(f"Acordamos que cada pull request lo fusione un integrante distinto de su autor. Lo cumplimos en {rev[1]} de los "
+      f"{rev[3]} pull requests fusionados ({pct(rev[4])}); los demás los fusionó su propio autor. En la planilla quedó "
+      "registrado como lección aprendida.\n")
+    a("**Lo que aprendimos.** Repartir el trabajo en partes fijas funciona mientras todas avancen al mismo ritmo. La web y "
+      "la aplicación dependen de la API, así que cuando la API se atrasaba, las otras partes esperaban; nos ayudó que varios "
+      "integrantes trabajaran también en la API. La revisión cruzada conviene controlarla en cada pull request y no al "
+      "final del sprint.\n")
 
     # 9 Conclusiones
     a("## 9. Conclusiones\n")
     a("1. Los cuatro entregables son vistas del mismo sistema: la especificación dice qué hacer, el diseño cómo se organiza, "
       "los patrones resuelven problemas concretos del código y la planilla muestra cómo se gestionó. Cada requerimiento "
-      "funcional se puede seguir hasta un caso de uso, un sprint y una sección del sistema (Tabla de la sección 7).")
+      "funcional se puede seguir hasta un caso de uso, un sprint y una sección del sistema (sección 7).")
     a("2. El sistema ataca la causa del problema: el pedido nace de una cotización aceptada, el precio queda ligado al costo "
       "del día, el margen se calcula al confirmar y el saldo de cada cliente es cargos menos pagos aplicados, siempre a la vista.")
     a("3. Las reglas se validan en la API y no solo en la pantalla: cada rechazo devuelve un código y un mensaje que dicen "
