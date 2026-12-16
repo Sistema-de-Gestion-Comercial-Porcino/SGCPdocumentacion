@@ -71,6 +71,7 @@ Más reciente arriba.
 
 | Versión | Fecha | Sprint | Cambio | Autor |
 |---|---|---|---|---|
+| v5.3.2 | 2026-12-16 | 5 | Evidencias de prueba en la web de la eliminación de registros (7 capturas) y de los documentos comerciales (28 capturas: nota de venta, recibo y estado de cuenta), tomadas con la base vacía y todos los datos cargados desde los formularios, con las correcciones de la API #42 y la web #37. Cada carpeta tiene su `LEEME.md` con qué demuestra cada captura y cómo repetir la prueba. | Dario Haziel Tambo Parra |
 | v5.3.1 | 2026-12-15 | 5 | Documentación final de documentos comerciales sin valor fiscal: nota de venta, recibo y estado de cuenta, con reglas de numeración, permisos y evidencias de prueba. | Sofia Cuellar Roca |
 | v5.3.0 | 2026-12-15 | 5 | Documentación de eliminación de registros: guía de borrado físico, papelera y restauración, con evidencias previstas de mensajes y permisos. | Sofia Cuellar Roca |
 | v5.1.32 | 2026-12-15 | 5 | Informe final para imprimir (51 páginas): solo el BPMN propuesto (TO-BE), por tramos, uno por hoja (letra impresa de 3 a 6,6 pt en lugar de 1 pt); casos de uso antes que la arquitectura; sin el BPMN actual, el DER, las capturas ni la sección de verificación automática. Introducción y problema en lenguaje sencillo; sección 8 con el aporte de cada integrante a los repositorios. Fragmentos de código de Builder, Factory Method y Strategy actualizados a main. Planilla regenerada con los PR del 15-dic (105 PR, 477 commits). | Dario Haziel Tambo Parra |
