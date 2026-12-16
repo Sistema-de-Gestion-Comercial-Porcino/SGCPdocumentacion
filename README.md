@@ -71,6 +71,7 @@ Más reciente arriba.
 
 | Versión | Fecha | Sprint | Cambio | Autor |
 |---|---|---|---|---|
+| v5.3.1 | 2026-12-15 | 5 | Documentación final de documentos comerciales sin valor fiscal: nota de venta, recibo y estado de cuenta, con reglas de numeración, permisos y evidencias de prueba. | Sofia Cuellar Roca |
 | v5.3.0 | 2026-12-15 | 5 | Documentación de eliminación de registros: guía de borrado físico, papelera y restauración, con evidencias previstas de mensajes y permisos. | Sofia Cuellar Roca |
 | v5.1.32 | 2026-12-15 | 5 | Informe final para imprimir (51 páginas): solo el BPMN propuesto (TO-BE), por tramos, uno por hoja (letra impresa de 3 a 6,6 pt en lugar de 1 pt); casos de uso antes que la arquitectura; sin el BPMN actual, el DER, las capturas ni la sección de verificación automática. Introducción y problema en lenguaje sencillo; sección 8 con el aporte de cada integrante a los repositorios. Fragmentos de código de Builder, Factory Method y Strategy actualizados a main. Planilla regenerada con los PR del 15-dic (105 PR, 477 commits). | Dario Haziel Tambo Parra |
 | v5.2.0 | 2026-12-14 | 5 | Cámaras y evidencias de prueba de Sebastián: guía `00_Definicion/Camaras_y_ubicaciones.md` (qué es una cámara, cómo se calcula la ocupación, cómo se migraron los textos de ubicación y qué pasa con el control de frío) y la carpeta `00_Definicion/Evidencias_Pendientes_Sprint5/Sebastian/` con las capturas de pesaje por unidad, orden de producción, cámaras y buscador y un `LEEME.md` que dice qué demuestra cada una. | Angel Sebastian Eguez Mur |
