@@ -119,6 +119,7 @@ def portada(titulo, subtitulo, rid_logo):
 def convertir(md, base_md):
     lineas = md.splitlines()
     cuerpo, medios, i, figura = [], [], 0, 2
+    nueva_hoja = False
     titulo = next(l[2:] for l in lineas if l.startswith("# "))
     subtitulo = next(l for l in lineas[1:] if l.strip() and not l.startswith("#"))
     medios.append(("rIdImg1", LOGO))
@@ -153,9 +154,13 @@ def convertir(md, base_md):
         if m:
             rid = f"rIdImg{figura}"; medios.append((rid, (base_md / m.group(2)).resolve()))
             ancho = re.search(r"\|ancho=([\d.]+)", m.group(1))
+            # La imagen se mantiene con lo que sigue solo si es su nota; si no, encadena figuras y deja hojas vacías.
+            siguiente = next((x for x in lineas[i + 1:] if x.strip()), "")
             cuerpo.append(p(imagen(medios[-1][1], rid, figura, float(ancho.group(1)) if ancho else 6.5),
-                            jc="center", espacio=SIMPLE, mantener=True)); figura += 1
+                            jc="center", espacio=SIMPLE, mantener=siguiente.startswith("*Nota.*"))); figura += 1
             i += 1; continue
+        if l.strip() == "\\nueva_hoja":     # el siguiente título de tabla o figura empieza en hoja nueva
+            nueva_hoja = True; i += 1; continue
         if l.strip() == "\\salto":
             cuerpo.append('<w:p><w:r><w:br w:type="page"/></w:r></w:p>'); i += 1; continue
         m = re.match(r"^@@INDICE\|(\d)\|(.*)\|(.*)$", l)
@@ -178,7 +183,8 @@ def convertir(md, base_md):
         if l.startswith("- "):
             cuerpo.append(p(runs("• ") + runs(l[2:]), sangria='<w:ind w:left="720" w:hanging="360"/>')); i += 1; continue
         if re.match(r"^\*\*(Tabla|Figura) \d+\*\*$", l.strip()):
-            cuerpo.append(p(runs(l.strip()), mantener=True, espacio='<w:spacing w:before="240" w:after="0" w:line="480" w:lineRule="auto"/>')); i += 1; continue
+            cuerpo.append(p(runs(l.strip()), mantener=True, antes_salto=nueva_hoja, espacio='<w:spacing w:before="240" w:after="0" w:line="480" w:lineRule="auto"/>'))
+            nueva_hoja = False; i += 1; continue
         if re.match(r"^\*[^*].*\*$", l.strip()) and cuerpo and ("Tabla" in cuerpo[-1][-200:] or "Figura" in cuerpo[-1][-200:]):
             cuerpo.append(p(runs(l.strip()), mantener=True)); i += 1; continue
         if l.strip():
