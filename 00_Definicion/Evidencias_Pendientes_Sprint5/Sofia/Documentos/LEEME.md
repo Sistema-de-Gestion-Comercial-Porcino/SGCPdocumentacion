@@ -1,13 +1,13 @@
 # Evidencias de prueba en la web · Documentos comerciales (Sprint 5)
 
-**Versión:** v5.3.2 · **Autor:** Dario Haziel Tambo Parra · **Fecha:** 15/12/2026
+**Versión:** v5.3.2 · **Autor:** Dario Haziel Tambo Parra · **Fecha:** 16/12/2026
 
 Capturas tomadas el 15 y el 16/12/2026 en la web local (`http://127.0.0.1:5080`), con la API en `http://127.0.0.1:5081` y MySQL 8, usando la rama `sprint5/p1-correccion-documentos-comerciales` de la API (#42) y de la web (#37). La base empezó vacía y todos los datos se cargaron desde los formularios de la web: catálogo, producción, almacén, cotizaciones, pedidos, entregas, pagos y señas. Las cuentas son las `prueba.*` del enunciado y el comprador `marcos.compras` (Marcos Gutiérrez), que se registró desde la página pública.
 
 Datos de la prueba:
 
 - **PED-001** de Marcos, al contado: 3 kg de chorizo a Bs 32 y 5 kg de costilla a Bs 36 (Bs 276). Seña de Bs 50, pago de Bs 100, un pago de Bs 10 anulado y un pago final de Bs 126. Retiro en el local, recepción conforme.
-- **PED-002** del Restaurante El Chancho Feliz, a crédito: costilla, pierna y cabeza (Bs 677), servicio de despiece de Bs 20 y descuento de Bs 19 por la entrega observada. Pagos de Bs 300 y Bs 78.
+- **PED-002** del Restaurante El Chancho Feliz, a crédito: costilla, pierna y cabeza (Bs 677), servicio de despiece de Bs 20 y descuento de Bs 19 por la entrega observada. Pagos de Bs 300 y Bs 78 el 15/12, y de Bs 50 el 16/12.
 - **PED-003** de la Chicharronería Doña Rosa: seña de Bs 40, devolución de Bs 15 y Bs 25 retenidos por acuerdo; pedido cancelado.
 
 | Archivo | Tarea · PR | Qué demuestra |
@@ -35,9 +35,9 @@ Datos de la prueba:
 | `21_recibo_comprador_otro_cliente_sin_permiso.png` | D-D · 5.2 paso 5 | El comprador entra por la dirección al recibo del restaurante: «Sin permiso». |
 | `22_estado_cobranza_del_cliente.png` | D-G · 6.2 paso 1 | Cobranza del restaurante: saldo total Bs 300,00. |
 | `23_estado_de_cuenta_mismo_saldo.png` | D-F/D-G · 6.2 paso 1 | Su estado de cuenta: cargos con la nota NV-000003, servicio, descuento al haber, los dos pagos y «Saldo a la fecha Bs 300,00», igual que Cobranza (no tiene señas sin aplicar). |
-| `24_estado_saldo_anterior.png` | D-F/D-G · 6.2 paso 2 | Con «Desde» posterior al primer cargo aparece la línea «Saldo anterior» y el saldo final no cambia. |
+| `24_estado_saldo_anterior.png` | D-F/D-G · 6.2 paso 2 | Al día siguiente (16/12) se registró el pago REC-REST-3 de Bs 50. Con «Desde» 16/12 aparece «Saldo anterior Bs 300,00», el pago al haber y «Saldo a la fecha Bs 250,00», el mismo saldo que muestra Cobranza; el pedido PED-002 sigue al día. |
 | `25_estado_vista_de_impresion.png` | D-G · 6.2 paso 3 | Vista de impresión del navegador: sin menú, filtros ni botones. |
-| `26_estado_pdf.png` | D-F · 6.2 paso 3 | El PDF del estado de cuenta con el saldo anterior. |
+| `26_estado_pdf.png` | D-F · 6.2 paso 3 | El PDF del mismo filtro: «Saldo anterior 300,00», el pago de Bs 50, saldo Bs 250,00 en letras y el pedido con saldo pendiente. |
 | `27_estado_mi_estado_de_cuenta.png` | D-G · 6.2 paso 4 | «Mi estado de cuenta» del comprador: solo su cliente, sin selector para elegir otro. |
 | `28_estado_sena_devuelta_y_retenida.png` | D-F · 6.1 | Doña Rosa: la seña de Bs 40 al haber, la devolución de Bs 15 y los Bs 25 retenidos por acuerdo al debe; saldo Bs 0. Los cargos del pedido cancelado no aparecen porque quedaron anulados. |
 
