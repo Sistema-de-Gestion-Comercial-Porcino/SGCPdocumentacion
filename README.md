@@ -71,6 +71,7 @@ Más reciente arriba.
 
 | Versión | Fecha | Sprint | Cambio | Autor |
 |---|---|---|---|---|
+| v6.1.1 | 2026-12-17 | 6 | Numeración automática y velocidad (sección 8 de `00_Definicion/Observaciones_defensa_Sprint6.md`): recibos `REC-…` y lotes `LOT-…` puestos por el sistema, comprobante del banco opcional, cobro en un clic desde el pedido, pagos sin duplicados, requisitos RF30, RF31, RNF10 y RNF11, medición antes y después con 1.200 pedidos, capturas `s6-15` a `s6-19`. | Dario Haziel Tambo Parra |
 | v6.1.0 | 2026-12-17 | 6 | Observaciones de la defensa (`00_Definicion/Observaciones_defensa_Sprint6.md`): cambio hecho por cada observación, qué hace el sistema automáticamente, respuestas de teoría (caso de uso, actor, include/extend, RF/RNF, PESTEL, ciclo de vida), 15 casos de uso agrupados en 8 procesos con diagrama include/extend, RF22–RF29 y RNF07–RNF09, despliegue, guion de demostración y 14 capturas de evidencia. | Dario Haziel Tambo Parra |
 | v5.3.1 | 2026-12-15 | 5 | Documentación final de documentos comerciales sin valor fiscal: nota de venta, recibo y estado de cuenta, con reglas de numeración, permisos y evidencias de prueba. | Sofia Cuellar Roca |
 | v5.3.0 | 2026-12-15 | 5 | Documentación de eliminación de registros: guía de borrado físico, papelera y restauración, con evidencias previstas de mensajes y permisos. | Sofia Cuellar Roca |

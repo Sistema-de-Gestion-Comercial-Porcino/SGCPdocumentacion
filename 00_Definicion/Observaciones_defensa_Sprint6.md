@@ -1,6 +1,6 @@
 # Observaciones de la defensa y Sprint 6
 
-Qué nos observaron en la defensa, qué cambiamos en el sistema por cada observación y cómo responder las preguntas de teoría. Versiones: API v6.1.0 a v6.1.6, web v6.1.0 (17 dic 2026).
+Qué nos observaron en la defensa, qué cambiamos en el sistema por cada observación y cómo responder las preguntas de teoría. Versiones: API v6.1.0 a v6.1.7, web v6.1.0 y v6.1.1 (17 dic 2026).
 
 ## 1. Observación → cambio
 
@@ -29,6 +29,8 @@ Esto es la «sistematización»: tareas que antes hacía una persona y ahora hac
 | El cliente recibe conforme (app del repartidor) o se resuelve la entrega | Emite la **nota de venta** con su número correlativo | Finanzas la emitía a mano |
 | Un crédito vence o está por vencer | Lo lista en *Recordatorios de cobro* con el mensaje de WhatsApp ya escrito | Seguimiento manual |
 | Venta rápida | Cotización, aceptación, pedido, reserva, pago, garantía y condición en una sola operación | Cinco pantallas |
+| Se registra un pago o una seña | Le pone el número de recibo `REC-001`, `REC-002`… y reparte el importe entre lo que se debe, de lo más antiguo a lo más nuevo | Se escribía la referencia y el importe de cada cargo a mano |
+| Se recibe un lote o se confirma una producción | Le pone el código `LOT-001`, `LOT-002`… | Se escribía el código a mano |
 
 Ya existían: precio y costo históricos congelados al confirmar, cargos del pedido, margen estimado, saldos, alertas de temperatura de cámaras, auditoría de cada operación y sincronización de la app sin conexión.
 
@@ -141,6 +143,10 @@ Cómo leerlo: «Registrar venta» **siempre** reserva el stock, aplica el descue
 | RF29 | Funcional | Recordatorios de cobro con el mensaje y el enlace de WhatsApp | S6 43–44 |
 | RNF07 | Portabilidad | El sistema se despliega con un solo comando (Docker Compose) y la API informa su salud | Prueba de despliegue del 17 dic |
 | RNF08 | Confiabilidad | Una venta rápida que falla no deja registros a medias (transacción serializable) | S6 59, 62 |
+| RF30 | Funcional | El número del recibo (`REC-…`) y el del lote (`LOT-…`) los pone el sistema; el comprobante del banco es opcional y no se repite con el mismo medio | S6 66, 70–74 |
+| RF31 | Funcional | Un pago sin reparto manual se aplica solo a la deuda más antigua (o a la del pedido) y no puede superar lo que se debe | S6 67–68 |
+| RNF10 | Confiabilidad | Un doble envío del mismo formulario registra un solo pago; operaciones simultáneas no fallan por interbloqueo | S6 69, 76 |
+| RNF11 | Rendimiento | Con 1.200 pedidos, ninguna pantalla de la web tarda más de 0,2 s en el servidor | Medición del 17 dic (sección 8) |
 | RNF09 | Usabilidad | Una venta se registra en una sola pantalla, sin pasar por cotización y pedido por separado | Recorrido web S6 |
 
 ## 6. Despliegue
@@ -168,3 +174,34 @@ Con el sistema levantado, cargar el escenario: `SGCP_CLAVE_ADMIN=<clave> python3
 6. **Despliegue** (30 s): `docker compose ps`.
 
 Capturas de este recorrido: `Evidencias_Sprint6/` (ver su `LEEME.md`).
+
+## 8. Numeración automática y velocidad (API v6.1.7, web v6.1.1)
+
+**Qué era la «referencia» del pago.** Antes, al registrar un pago o una seña había que escribir una referencia única a mano. Mezclaba dos cosas: el número del recibo y el número que da el banco o el QR. Lo mismo pasaba con el código de cada lote. Ahora quedan separadas:
+
+| Dato | Quién lo pone | Ejemplo | Obligatorio |
+|---|---|---|---|
+| Número del recibo (pago o seña) | El sistema, correlativo | `REC-014` | Sí, automático |
+| Comprobante del banco, QR o cheque | La persona, si lo hay | `QR-558812` | No (en efectivo se deja vacío) |
+| Código del lote (recepción externa o producción) | El sistema, si no se escribe uno | `LOT-007` | Sí, automático |
+
+**Cobrar en un clic.** En la ficha del pedido, **Cobrar** abre el pago con lo que se debe ya puesto. Se elige el medio y se guarda: el sistema reparte el importe entre los cargos, de lo más antiguo a lo más nuevo, y no deja cobrar más de lo que se debe. Repartir a mano por cargo sigue disponible como opción.
+
+**Sin pagos duplicados.** Cada formulario lleva una clave única. Si se aprieta dos veces «Registrar pago» o se pierde la conexión y se reenvía, se registra un solo pago y se muestra el mismo recibo. Un comprobante ya usado con el mismo medio se rechaza y el mensaje dice en qué recibo está.
+
+**Velocidad.** Muchas pantallas descargaban el historial completo (todos los pedidos, lotes, rutas o entregas) solo para mostrar una página o buscar un registro. Ahora piden solo lo que muestran (filtros `id`, `ids`, `estado` y otros en la API) y hacen sus consultas a la vez. *Clientes fieles* y los saldos se calculan en la base sin listas enormes. Si dos ventas chocan en la base, el sistema reintenta solo.
+
+Medición con 300 clientes y 1.200 pedidos (MySQL 8, tiempo de respuesta del servidor web; mediana de 300 páginas: 13 ms antes, 11 ms después):
+
+| Pantalla | Antes | Después |
+|---|---|---|
+| Resumen (inicio) | 466 ms | 127 ms |
+| Venta rápida | 382 ms | 107 ms |
+| Pedidos por preparar (almacén) | 368 ms | 148 ms |
+| Entregas | 180 ms | 17 ms |
+| Clientes fieles | 160 ms | 33 ms |
+| Papelera | 168 ms | 36 ms |
+| Existencias | 146 ms | 34 ms |
+| Incidencias | 124 ms | 20 ms |
+
+Capturas: `Evidencias_Sprint6/s6-15` a `s6-19`.

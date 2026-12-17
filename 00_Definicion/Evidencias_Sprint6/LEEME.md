@@ -18,5 +18,12 @@ Capturas del recorrido en el navegador del 17 de diciembre de 2026: web v6.1.0 c
 | `s6-12-pedido-falta.png` | Ficha del pedido: reservado en cámara y lo que falta producir |
 | `s6-13-entregar-lo-reservado.png` | «Entregar solo lo reservado» |
 | `s6-14-fidelidad.png` | Clientes fieles y la regla del descuento |
+| `s6-15-cobrar-desde-pedido.png` | «Cobrar» desde el pedido: el importe que se debe ya viene puesto; el comprobante es opcional |
+| `s6-16-pago-registrado.png` | Pago registrado con su número de recibo `REC-…` puesto por el sistema (con doble clic se registró uno solo) |
+| `s6-17-comprobante-repetido.png` | El mismo comprobante QR no se acepta en otro pago; el mensaje dice en qué recibo está |
+| `s6-18-recibo-con-comprobante.png` | Recibo con el número del sistema y el comprobante del QR por separado |
+| `s6-19-lote-automatico.png` | Lote recibido sin escribir código: el sistema le pone `LOT-…` |
+
+Las capturas 15 a 19 son de la web v6.1.1 contra la API v6.1.7, con una base de prueba de 300 clientes y 1.200 pedidos.
 
 Explicación de cada cambio: `../Observaciones_defensa_Sprint6.md`.
