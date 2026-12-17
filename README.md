@@ -71,6 +71,7 @@ Más reciente arriba.
 
 | Versión | Fecha | Sprint | Cambio | Autor |
 |---|---|---|---|---|
+| v6.1.0 | 2026-12-17 | 6 | Observaciones de la defensa (`00_Definicion/Observaciones_defensa_Sprint6.md`): cambio hecho por cada observación, qué hace el sistema automáticamente, respuestas de teoría (caso de uso, actor, include/extend, RF/RNF, PESTEL, ciclo de vida), 15 casos de uso agrupados en 8 procesos con diagrama include/extend, RF22–RF29 y RNF07–RNF09, despliegue, guion de demostración y 14 capturas de evidencia. | Dario Haziel Tambo Parra |
 | v5.3.1 | 2026-12-15 | 5 | Documentación final de documentos comerciales sin valor fiscal: nota de venta, recibo y estado de cuenta, con reglas de numeración, permisos y evidencias de prueba. | Sofia Cuellar Roca |
 | v5.3.0 | 2026-12-15 | 5 | Documentación de eliminación de registros: guía de borrado físico, papelera y restauración, con evidencias previstas de mensajes y permisos. | Sofia Cuellar Roca |
 | v5.1.32 | 2026-12-15 | 5 | Informe final para imprimir (51 páginas): solo el BPMN propuesto (TO-BE), por tramos, uno por hoja (letra impresa de 3 a 6,6 pt en lugar de 1 pt); casos de uso antes que la arquitectura; sin el BPMN actual, el DER, las capturas ni la sección de verificación automática. Introducción y problema en lenguaje sencillo; sección 8 con el aporte de cada integrante a los repositorios. Fragmentos de código de Builder, Factory Method y Strategy actualizados a main. Planilla regenerada con los PR del 15-dic (105 PR, 477 commits). | Dario Haziel Tambo Parra |
