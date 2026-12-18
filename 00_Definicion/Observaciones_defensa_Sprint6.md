@@ -10,7 +10,7 @@ Qué nos observaron en la defensa, qué cambiamos en el sistema por cada observa
 | En la demostración el pedido no se pudo reservar por falta de stock y producirlo tomó 10 minutos | **Reserva automática**: al confirmar se reserva solo lo que hay en cámara, del lote que vence primero. Lo que falta queda **«por producir»** y se reserva solo cuando entra a la cámara, del pedido más urgente al menos urgente. La ficha del pedido dice qué está reservado y qué falta. **Tolerancia de peso ±5 %** en productos por kg: dentro del margen se cobra el peso real | Web: *Por producir*, ficha del pedido · API `GET /disponibilidad`, `GET /por-producir` |
 | (misma demostración) | Si el cliente acepta, **«Entregar solo lo reservado»** baja el pedido a lo que hay y se entrega sin esperar la producción. **Ajustar pedido** baja o quita líneas antes de preparar, con motivo | Web: ficha del pedido · API `POST /pedidos/{id}/ajustar`, `POST /pedidos/{id}/entregar-lo-reservado` |
 | «Para cobrar a crédito se debe pagar una garantía» | El crédito solo se autoriza con garantías vigentes por **al menos el 30 %** (depósito, cheque, pagaré o prenda). Se devuelve al pagar todo; si el crédito vence sin pago, se **ejecuta** y su importe pasa a pago del pedido | Web: *Garantías* (desde el pedido y la condición de pago) · API `/garantias` |
-| «Marketing de ventas: descuento a los clientes más antiguos» | **Descuento por fidelidad**: el cliente con la antigüedad y los pedidos que pide la regla (6 meses y 5 pedidos, 5 %, configurable) recibe el descuento **solo** al confirmar su pedido. Pantalla de *Caseros* (antes *Clientes fieles*) con aviso por WhatsApp | Web: *Caseros* · API `/fidelidad`, `/clientes-fieles` |
+| «Marketing de ventas: descuento a los clientes más antiguos» | **Descuento por fidelidad**: el cliente con la antigüedad y los pedidos que pide la regla (6 meses y 5 pedidos, 5 %, configurable) recibe el descuento **solo** al confirmar su pedido. Pantalla de *Clientes fidelizados* con aviso por WhatsApp | Web: *Clientes fidelizados* · API `/fidelidad`, `/clientes-fieles` |
 | «¿Dónde quedó la automatización? ¿Qué hace tu sistema solo?» | Ver la sección 2 | — |
 | «Despliegue en el servidor como requerimiento» | `docker compose up -d --build` levanta MySQL, aplica las migraciones, arranca la API (con chequeo de salud) y la web. Probado de punta a punta | `SGCPapi/docker-compose.yml`, README de la API · sección 6 |
 | «Tienen muchos casos de uso, abarcaron mucho» | Los 15 casos de uso se agrupan en 8 procesos de negocio, con `<<include>>` y `<<extend>>` | Sección 4 |
@@ -24,7 +24,7 @@ Esto es la «sistematización»: tareas que antes hacía una persona y ahora hac
 | Se confirma un pedido | Reserva el stock de cámara, empezando por el lote que vence primero (FEFO), y deja el resto «por producir» | Almacén reservaba a mano, lote por lote |
 | Entra producto a la cámara | Lo reserva para los pedidos que esperaban, del más urgente al menos urgente | Nadie se enteraba hasta revisar |
 | El peso real difiere hasta 5 % | Da la línea por completa y cobra el peso real | Se bloqueaba la preparación |
-| Se confirma el pedido de un casero (cliente fiel) | Calcula y aplica el descuento por fidelidad; lo recalcula si cambia el peso o el pedido | No existía |
+| Se confirma el pedido de un cliente fidelizado | Calcula y aplica el descuento por fidelidad; lo recalcula si cambia el peso o el pedido | No existía |
 | Se pide un crédito | Exige la garantía mínima y rechaza al cliente con crédito vencido sin pagar | Quedaba a criterio de la persona |
 | El cliente recibe conforme (app del repartidor) o se resuelve la entrega | Emite la **nota de venta** con su número correlativo | Finanzas la emitía a mano |
 | Un crédito vence o está por vencer | Lo lista en *Recordatorios de cobro* con el mensaje de WhatsApp ya escrito | Seguimiento manual |
@@ -148,11 +148,11 @@ Cómo leerlo: «Registrar venta» **siempre** reserva el stock, aplica el descue
 | RNF10 | Confiabilidad | Un doble envío del mismo formulario registra un solo pago; operaciones simultáneas no fallan por interbloqueo | S6 69, 76 |
 | RNF11 | Rendimiento | Con 1.200 pedidos, ninguna pantalla de la web tarda más de 0,2 s en el servidor | Medición del 17 dic (sección 8) |
 | RNF09 | Usabilidad | Una venta se registra en una sola pantalla, sin pasar por cotización y pedido por separado | Recorrido web S6 |
-| RF32 | Funcional | La nota de venta guarda si la venta fue al contado o al crédito, lo pagado a cuenta, el saldo y el vencimiento al momento de entregar; la de crédito lleva el reconocimiento de deuda firmado | S6 77–80 |
-| RF33 | Funcional | Venta en mostrador: con «Se lo lleva ahora» el pedido queda entregado y la nota emitida en la misma operación; exige stock completo y, al contado, el pago total | S6 77–81 |
-| RF34 | Funcional | Los tipos de cliente son un catálogo editable, con los clientes, pedidos y ventas de cada tipo en los últimos 12 meses | S6 82–85 |
-| RF35 | Funcional | Un cliente registrado por el personal activa su cuenta del portal con su teléfono y un código de un solo uso | S6 86–90 |
-| RNF12 | Seguridad | El código de activación vence a los 7 días, se anula tras 5 intentos fallidos, se guarda cifrado y un error no dice si falló el teléfono o el código | S6 87, 90 |
+| RF32 | Funcional | La nota de venta guarda si la venta fue al contado o al crédito, lo pagado a cuenta, el saldo y el vencimiento al momento de entregar; la de crédito lleva el reconocimiento de deuda firmado | S6 77, 80–82 |
+| RF33 | Funcional | Venta en mostrador: con «Se lo lleva ahora» el pedido queda entregado y la nota emitida en la misma operación; exige stock completo y, al contado, el pago total | S6 77–79 |
+| RF34 | Funcional | Los tipos de cliente son un catálogo editable, con los clientes, pedidos y ventas de cada tipo en los últimos 12 meses | S6 84–86 |
+| RF35 | Funcional | Un cliente registrado por el personal activa su cuenta del portal con su teléfono y un código de un solo uso | S6 87–91 |
+| RNF12 | Seguridad | El código de activación vence a los 7 días, se anula tras 5 intentos fallidos, se guarda cifrado y un error no dice si falló el teléfono o el código | S6 88, 91 |
 
 ## 6. Despliegue
 
@@ -171,7 +171,7 @@ Web en `http://localhost:5080`, API en `http://localhost:5081/api/v1/salud`. Par
 
 Con el sistema levantado, cargar el escenario: `SGCP_CLAVE_ADMIN=<clave> python3 scripts/escenario-demostracion.py` (desde `SGCPapi`). Crea stock, cuatro clientes, ventas, una cuenta por rol (clave `Demo-Sgcp-2026!`) y un crédito que vence a los 2 minutos.
 
-1. **Venta rápida** (1 min): *Venta rápida* → Restaurante Don Cerdo (marcado «casero») → costilla 2 kg y chorizo 5 → Registrar. Mostrar: pedido confirmado, reservado y con 5 % de descuento, todo en un paso.
+1. **Venta rápida** (1 min): *Venta rápida* → Restaurante Don Cerdo (marcado «fidelizado») → costilla 2 kg y chorizo 5 → Registrar. Mostrar: pedido confirmado, reservado y con 5 % de descuento, todo en un paso.
 2. **Sin stock no se traba** (1 min): pedido de Carnicería Central → «Falta producir: pierna 10 kg» → *Por producir* → volver y «Entregar solo lo reservado».
 3. **Crédito con garantía** (1 min): *Venta rápida* a crédito sin garantía → el sistema pide el 30 % → agregar un cheque → registrada.
 4. **Cobranza automática** (1 min): *Recordatorios de cobro* → Snack El Paraíso vencido → «Enviar por WhatsApp». Intentar otra venta a crédito para Snack → rechazada por deuda vencida. *Garantías* → Ejecutar.
@@ -194,7 +194,7 @@ Capturas de este recorrido: `Evidencias_Sprint6/` (ver su `LEEME.md`).
 
 **Sin pagos duplicados.** Cada formulario lleva una clave única. Si se aprieta dos veces «Registrar pago» o se pierde la conexión y se reenvía, se registra un solo pago y se muestra el mismo recibo. Un comprobante ya usado con el mismo medio se rechaza y el mensaje dice en qué recibo está.
 
-**Velocidad.** Muchas pantallas descargaban el historial completo (todos los pedidos, lotes, rutas o entregas) solo para mostrar una página o buscar un registro. Ahora piden solo lo que muestran (filtros `id`, `ids`, `estado` y otros en la API) y hacen sus consultas a la vez. *Caseros* y los saldos se calculan en la base sin listas enormes. Si dos ventas chocan en la base, el sistema reintenta solo.
+**Velocidad.** Muchas pantallas descargaban el historial completo (todos los pedidos, lotes, rutas o entregas) solo para mostrar una página o buscar un registro. Ahora piden solo lo que muestran (filtros `id`, `ids`, `estado` y otros en la API) y hacen sus consultas a la vez. *Clientes fidelizados* y los saldos se calculan en la base sin listas enormes. Si dos ventas chocan en la base, el sistema reintenta solo.
 
 Medición con 300 clientes y 1.200 pedidos (MySQL 8, tiempo de respuesta del servidor web; mediana de 300 páginas: 13 ms antes, 11 ms después):
 
@@ -204,14 +204,14 @@ Medición con 300 clientes y 1.200 pedidos (MySQL 8, tiempo de respuesta del ser
 | Venta rápida | 382 ms | 107 ms |
 | Pedidos por preparar (almacén) | 368 ms | 148 ms |
 | Entregas | 180 ms | 17 ms |
-| Caseros (antes «Clientes fieles») | 160 ms | 33 ms |
+| Clientes fidelizados | 160 ms | 33 ms |
 | Papelera | 168 ms | 36 ms |
 | Existencias | 146 ms | 34 ms |
 | Incidencias | 124 ms | 20 ms |
 
 Capturas: `Evidencias_Sprint6/s6-15` a `s6-19`.
 
-## 9. Nota de venta real, Caseros, portal y tipos de cliente (API v6.1.8, web v6.1.2)
+## 9. Nota de venta real, clientes fidelizados, portal y tipos de cliente (API v6.1.9, web v6.1.3)
 
 ### 9.1 ¿Cuándo sale la nota de venta si el cliente compra a crédito?
 
@@ -229,14 +229,14 @@ Así no hay una nota de Bs 100 «sin dinero»: hay una venta de Bs 100, un cobro
 
 En *Venta rápida* hay dos opciones:
 
-- **Se lo lleva ahora**: el cliente está en el local. El pedido queda **entregado** (retiro en el local) y la nota de venta se abre al instante para imprimir y firmar. Solo se puede si todo está en cámara; si falta algo, el mensaje dice qué y cuánto, y no se registra nada. Al contado, **«Paga el total»** cobra el importe exacto (con el descuento de casero si le toca); si paga solo una parte, el sistema pide el pago completo o venderle a crédito; para entregar después, una seña basta.
+- **Se lo lleva ahora**: el cliente está en el local. El pedido queda **entregado** (retiro en el local) y la nota de venta se abre al instante para imprimir y firmar. Solo se puede si todo está en cámara; si falta algo, el mensaje dice qué y cuánto, y no se registra nada. Al contado, **«Paga el total»** cobra el importe exacto (con el descuento por fidelización si le toca); si paga solo una parte, el sistema pide el pago completo o venderle a crédito; para entregar después, una seña basta.
 - **Se entrega después**: como antes; la nota sale cuando el repartidor o el almacén registran la entrega.
 
 La modalidad se elige sola según la **condición habitual** del cliente (contado o crédito acordado).
 
-### 9.3 «Clientes fieles» ahora se llama **Caseros**
+### 9.3 «Clientes fieles» ahora se llama **Clientes fidelizados**
 
-En Bolivia el *casero* es el cliente de siempre. La pantalla sigue en el menú porque muestra datos que la lista de clientes no tiene: desde cuándo compra, cuántos pedidos hizo, cuánto compró y si ya le toca el descuento, con el aviso por WhatsApp. La regla del descuento se cambia ahí mismo. En el pedido y en la nota el ajuste se llama «Descuento de casero».
+*Cliente fidelizado* es el término de marketing para el cliente que la empresa retiene con un beneficio (un programa de fidelización): aquí, el descuento por antigüedad y número de pedidos. La pantalla sigue en el menú porque muestra datos que la lista de clientes no tiene: desde cuándo compra, cuántos pedidos hizo, cuánto compró y si ya le toca el descuento, con el aviso por WhatsApp. La regla del descuento se cambia ahí mismo. En el pedido y en la nota de venta el ajuste se llama «Descuento por fidelización».
 
 ### 9.4 Portal para clientes que registró el personal
 
@@ -252,7 +252,7 @@ Un cliente creado desde *Clientes* no tiene usuario. Para que vea sus pedidos si
 
 Los tipos ya no están fijos en el código: *Clientes → Tipos de cliente* permite agregar, renombrar (los clientes se actualizan) y desactivar tipos. Vienen cargados: Consumidor final, Restaurante, Pensión, Chicharronería, Snack, Carnicería, Revendedor y Eventos y catering.
 
-Cada tipo muestra sus clientes activos, sus pedidos y lo vendido en los **últimos 12 meses** y su **participación** en las ventas. El de mayor participación es el **cliente objetivo** de la chanchería; en la base de demostración, restaurantes (30 %) y carnicerías (25 %) suman más de la mitad de lo vendido (captura `s6-27`). Con eso se decide a quién ofrecer promociones o el crédito.
+Cada tipo muestra sus clientes activos, sus pedidos y lo vendido en los **últimos 12 meses** y su **participación** en las ventas. El de mayor participación es el **cliente objetivo** de la chanchería; en la base de demostración, restaurantes (27 %), pensiones (24 %) y carnicerías (23 %) suman tres cuartos de lo vendido (captura `s6-27`). Con eso se decide a quién ofrecer promociones o el crédito.
 
 ### 9.6 Campos del cliente: obligatorios y opcionales
 

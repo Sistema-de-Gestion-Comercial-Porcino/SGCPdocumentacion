@@ -31,10 +31,10 @@ Capturas del recorrido en el navegador del 17 de diciembre de 2026: web v6.1.0 c
 | `s6-25-nota-al-credito.png` | Nota de venta al crédito: a cuenta, saldo, vencimiento y «Reconozco adeudar…» con la firma |
 | `s6-26-falta-stock.png` | Sin todo en cámara no se entrega en mostrador: el mensaje dice qué falta y no se registra nada |
 | `s6-27-tipos-de-cliente.png` | Tipos de cliente editables con clientes, pedidos, ventas y participación de 12 meses |
-| `s6-28-caseros.png` | «Caseros» (antes «Clientes fieles»): antigüedad, pedidos, total comprado y descuento |
+| `s6-28-clientes-fidelizados.png` | «Clientes fidelizados» (antes «Clientes fieles»): antigüedad, pedidos, total comprado y descuento |
 | `s6-29-activar-cuenta.png` | «¿Ya eres cliente? Termina tu registro»: teléfono, código, usuario y contraseña |
 | `s6-30-portal-mis-pedidos.png` | El cliente activado ve en el portal su pedido de mostrador |
 
-Las capturas 15 a 19 son de la web v6.1.1 contra la API v6.1.7, con una base de prueba de 300 clientes y 1.200 pedidos. Las 20 a 30 son de la web v6.1.2 contra la API v6.1.8, con el escenario de demostración.
+Las capturas 15 a 19 son de la web v6.1.1 contra la API v6.1.7, con una base de prueba de 300 clientes y 1.200 pedidos. Las 20 a 30 son de la web v6.1.3 contra la API v6.1.9, con el escenario de demostración.
 
 Explicación de cada cambio: `../Observaciones_defensa_Sprint6.md`.
