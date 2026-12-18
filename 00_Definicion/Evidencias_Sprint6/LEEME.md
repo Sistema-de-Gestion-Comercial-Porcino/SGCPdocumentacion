@@ -26,7 +26,7 @@ Capturas del recorrido en el navegador del 17 de diciembre de 2026: web v6.1.0 c
 | `s6-20-cliente-campos-opcionales.png` | Ficha del cliente: tipo desde el catálogo, correo nuevo y cada campo opcional marcado y explicado |
 | `s6-21-ficha-invitar-portal.png` | Cliente recién creado, sin cuenta: botón «Invitar al portal» |
 | `s6-22-codigo-invitacion.png` | Código de un solo uso (7 días) con el mensaje listo para WhatsApp |
-| `s6-23-venta-mostrador.png` | Venta rápida con «Se lo lleva ahora» y «Paga el total» |
+| `s6-23-venta-mostrador.png` | Venta rápida (hoy «Venta directa») con «Se lo lleva ahora» y «Paga el total» |
 | `s6-24-nota-al-contado.png` | Nota de venta emitida al instante: «Al contado · pagado al entregar» |
 | `s6-25-nota-al-credito.png` | Nota de venta al crédito: a cuenta, saldo, vencimiento y «Reconozco adeudar…» con la firma |
 | `s6-26-falta-stock.png` | Sin todo en cámara no se entrega en mostrador: el mensaje dice qué falta y no se registra nada |
@@ -34,7 +34,18 @@ Capturas del recorrido en el navegador del 17 de diciembre de 2026: web v6.1.0 c
 | `s6-28-clientes-fidelizados.png` | «Clientes fidelizados» (antes «Clientes fieles»): antigüedad, pedidos, total comprado y descuento |
 | `s6-29-activar-cuenta.png` | «¿Ya eres cliente? Termina tu registro»: teléfono, código, usuario y contraseña |
 | `s6-30-portal-mis-pedidos.png` | El cliente activado ve en el portal su pedido de mostrador |
+| `s6-31-login-rastrea-tu-pedido.png` | Inicio de sesión con el enlace «Rastrea tu pedido» |
+| `s6-32-venta-directa-cliente-nuevo.png` | Venta directa a un cliente nuevo: se registra con nombre, teléfono y tipo en la misma venta |
+| `s6-33-pedido-barra-de-estado.png` | Ficha del pedido: barra de estado «En preparación», código de seguimiento y «Enviar seguimiento por WhatsApp» |
+| `s6-34-pedido-entregado-seguimiento.png` | Venta de mostrador del cliente nuevo: todos los pasos hechos, entregado |
+| `s6-35-seguimiento-publico.png` | Página pública «Rastrea tu pedido», sin sesión y sin precios |
+| `s6-36-seguimiento-celular.png` | La misma página en un celular: barra vertical y código de 16 caracteres |
+| `s6-37-menu-administrador.png` | Menú en el orden del pedido (administrador): 1 Usuarios y clientes … 7 Cobro |
+| `s6-38-menu-ventas.png` | El mismo menú para Ventas: solo sus secciones, numeradas de 1 a 5 |
+| `s6-39-menu-almacen.png` | Menú de Almacén: catálogo, producción, almacén y preparación |
+| `s6-40-menu-comprador.png` | Menú del comprador: Catálogo, Mis compras, Pagos y Consultas |
+| `s6-41-menu-conserva-posicion.png` | Tras elegir «Recordatorios de cobro» al fondo del menú, el menú sigue donde estaba |
 
-Las capturas 15 a 19 son de la web v6.1.1 contra la API v6.1.7, con una base de prueba de 300 clientes y 1.200 pedidos. Las 20 a 30 son de la web v6.1.3 contra la API v6.1.9, con el escenario de demostración.
+Las capturas 15 a 19 son de la web v6.1.1 contra la API v6.1.7, con una base de prueba de 300 clientes y 1.200 pedidos. Las 20 a 30 son de la web v6.1.3 contra la API v6.1.9, con el escenario de demostración. Las 31 a 41, de la web v6.1.5 contra la API v6.1.11.
 
 Explicación de cada cambio: `../Observaciones_defensa_Sprint6.md`.

@@ -6,7 +6,7 @@ Qué nos observaron en la defensa, qué cambiamos en el sistema por cada observa
 
 | Observación del tribunal | Qué hace ahora el sistema | Dónde |
 |---|---|---|
-| «Flujo simple, registrar rápido, flujo compacto» | **Venta rápida**: cliente, productos y cómo paga en una sola pantalla. El sistema arma la cotización con el precio vigente, la acepta, confirma el pedido, reserva el stock y registra pago, garantía y condición en una sola operación. Si algo falla no queda nada a medias | Web: *Venta rápida* (menú y ficha del cliente) · API `POST /ventas-rapidas` |
+| «Flujo simple, registrar rápido, flujo compacto» | **Venta directa**: cliente, productos y cómo paga en una sola pantalla. El sistema arma la cotización con el precio vigente, la acepta, confirma el pedido, reserva el stock y registra pago, garantía y condición en una sola operación. Si algo falla no queda nada a medias | Web: *Venta directa* (menú y ficha del cliente) · API `POST /ventas-rapidas` |
 | En la demostración el pedido no se pudo reservar por falta de stock y producirlo tomó 10 minutos | **Reserva automática**: al confirmar se reserva solo lo que hay en cámara, del lote que vence primero. Lo que falta queda **«por producir»** y se reserva solo cuando entra a la cámara, del pedido más urgente al menos urgente. La ficha del pedido dice qué está reservado y qué falta. **Tolerancia de peso ±5 %** en productos por kg: dentro del margen se cobra el peso real | Web: *Por producir*, ficha del pedido · API `GET /disponibilidad`, `GET /por-producir` |
 | (misma demostración) | Si el cliente acepta, **«Entregar solo lo reservado»** baja el pedido a lo que hay y se entrega sin esperar la producción. **Ajustar pedido** baja o quita líneas antes de preparar, con motivo | Web: ficha del pedido · API `POST /pedidos/{id}/ajustar`, `POST /pedidos/{id}/entregar-lo-reservado` |
 | «Para cobrar a crédito se debe pagar una garantía» | El crédito solo se autoriza con garantías vigentes por **al menos el 30 %** (depósito, cheque, pagaré o prenda). Se devuelve al pagar todo; si el crédito vence sin pago, se **ejecuta** y su importe pasa a pago del pedido | Web: *Garantías* (desde el pedido y la condición de pago) · API `/garantias` |
@@ -28,7 +28,7 @@ Esto es la «sistematización»: tareas que antes hacía una persona y ahora hac
 | Se pide un crédito | Exige la garantía mínima y rechaza al cliente con crédito vencido sin pagar | Quedaba a criterio de la persona |
 | El cliente recibe conforme (app del repartidor) o se resuelve la entrega | Emite la **nota de venta** con su número correlativo | Finanzas la emitía a mano |
 | Un crédito vence o está por vencer | Lo lista en *Recordatorios de cobro* con el mensaje de WhatsApp ya escrito | Seguimiento manual |
-| Venta rápida | Cotización, aceptación, pedido, reserva, pago, garantía y condición en una sola operación | Cinco pantallas |
+| Venta directa | Cotización, aceptación, pedido, reserva, pago, garantía y condición en una sola operación | Cinco pantallas |
 | Se registra un pago o una seña | Le pone el número de recibo `REC-001`, `REC-002`… y reparte el importe entre lo que se debe, de lo más antiguo a lo más nuevo | Se escribía la referencia y el importe de cada cargo a mano |
 | Se recibe un lote o se confirma una producción | Le pone el código `LOT-001`, `LOT-002`… | Se escribía el código a mano |
 
@@ -51,7 +51,7 @@ Ya existían: precio y costo históricos congelados al confirmar, cargos del ped
 
 Regla para no equivocarse: si se puede quitar y el caso base sigue teniendo sentido, es *extend*; si no, es *include*. (No existe «exclude» en UML.)
 
-**RF y RNF.** El **requisito funcional** dice **qué** hace el sistema: un comportamiento que el usuario ve («El sistema emite la nota de venta al entregar el pedido»). El **no funcional** dice **cómo** o **con qué calidad** lo hace: rendimiento, seguridad, usabilidad, disponibilidad, portabilidad («La venta rápida se registra en una sola pantalla en menos de un minuto», «El sistema se despliega con un solo comando»). Prueba rápida: si se puede marcar como hecho o no hecho con un caso de prueba de entrada y salida, es RF; si se mide (tiempo, porcentaje, cantidad de pasos), es RNF.
+**RF y RNF.** El **requisito funcional** dice **qué** hace el sistema: un comportamiento que el usuario ve («El sistema emite la nota de venta al entregar el pedido»). El **no funcional** dice **cómo** o **con qué calidad** lo hace: rendimiento, seguridad, usabilidad, disponibilidad, portabilidad («La venta directa se registra en una sola pantalla en menos de un minuto», «El sistema se despliega con un solo comando»). Prueba rápida: si se puede marcar como hecho o no hecho con un caso de prueba de entrada y salida, es RF; si se mide (tiempo, porcentaje, cantidad de pasos), es RNF.
 
 **PESTEL** del SGCP (análisis del entorno del negocio, no del software):
 
@@ -75,7 +75,7 @@ Los 15 casos de uso del catálogo siguen vigentes como detalle; para presentar e
 | P1 Gestionar acceso y usuarios | CU01, CU02, CU03, CU04 | Todos / Propietario |
 | P2 Gestionar clientes | CU05 + fidelidad | Ventas |
 | P3 Gestionar catálogo y precios | CU06, CU07 | Producción, Finanzas |
-| P4 **Registrar venta** | CU08, CU09 + venta rápida | Ventas, Comprador |
+| P4 **Registrar venta** | CU08, CU09 + venta directa | Ventas, Comprador |
 | P5 Producir y almacenar | CU10, CU11 | Producción, Almacén |
 | P6 Cobrar | CU12 | Finanzas, Ventas |
 | P7 Entregar | CU13 | Responsable de entrega |
@@ -135,14 +135,14 @@ Cómo leerlo: «Registrar venta» **siempre** reserva el stock, aplica el descue
 |---|---|---|---|
 | RF22 | Funcional | Al confirmar un pedido, el sistema reserva el stock apto por orden de vencimiento; lo que falta queda «por producir» y se reserva al entrar a la cámara. Tolera ±5 % en el peso | Verificador de la API, S6 1–15 |
 | RF23 | Funcional | El pedido confirmado se puede ajustar (bajar o quitar líneas) antes de preparar, o entregar solo lo reservado, sin bajar de lo pagado | S6 16–30 |
-| RF24 | Funcional | Venta rápida: cliente, productos y pago en una operación, todo o nada | S6 57–65 |
+| RF24 | Funcional | Venta directa: cliente, productos y pago en una operación, todo o nada | S6 57–65 |
 | RF25 | Funcional | El crédito exige garantías por al menos el 30 %; se devuelven al pagar y se ejecutan si el crédito vence con saldo | S6 31–41, 45 |
 | RF26 | Funcional | Descuento por fidelidad configurable, aplicado solo al confirmar y recalculado si cambia el pedido | S6 46–56 |
 | RF27 | Funcional | La nota de venta se emite sola al entregar el pedido | Verificador: notas de venta y Sprints 2–4 |
 | RF28 | Funcional | Un cliente con crédito vencido y saldo no recibe otro crédito | S6 42 |
 | RF29 | Funcional | Recordatorios de cobro con el mensaje y el enlace de WhatsApp | S6 43–44 |
 | RNF07 | Portabilidad | El sistema se despliega con un solo comando (Docker Compose) y la API informa su salud | Prueba de despliegue del 17 dic |
-| RNF08 | Confiabilidad | Una venta rápida que falla no deja registros a medias (transacción serializable) | S6 59, 62 |
+| RNF08 | Confiabilidad | Una venta directa que falla no deja registros a medias (transacción serializable) | S6 59, 62 |
 | RF30 | Funcional | El número del recibo (`REC-…`) y el del lote (`LOT-…`) los pone el sistema; el comprobante del banco es opcional y no se repite con el mismo medio | S6 66, 70–74 |
 | RF31 | Funcional | Un pago sin reparto manual se aplica solo a la deuda más antigua (o a la del pedido) y no puede superar lo que se debe | S6 67–68 |
 | RNF10 | Confiabilidad | Un doble envío del mismo formulario registra un solo pago; operaciones simultáneas no fallan por interbloqueo | S6 69, 76 |
@@ -153,6 +153,10 @@ Cómo leerlo: «Registrar venta» **siempre** reserva el stock, aplica el descue
 | RF34 | Funcional | Los tipos de cliente son un catálogo editable, con los clientes, pedidos y ventas de cada tipo en los últimos 12 meses | S6 84–86 |
 | RF35 | Funcional | Un cliente registrado por el personal activa su cuenta del portal con su teléfono y un código de un solo uso | S6 87–91 |
 | RNF12 | Seguridad | El código de activación vence a los 7 días, se anula tras 5 intentos fallidos, se guarda cifrado y un error no dice si falló el teléfono o el código | S6 88, 91 |
+| RF36 | Funcional | Venta directa a un cliente nuevo: se registra con nombre, teléfono y tipo en la misma venta, sin registro previo; si la venta falla, el cliente tampoco queda; un teléfono ya registrado se avisa | S6 99–101 |
+| RF37 | Funcional | Cada pedido tiene un código de seguimiento y una página pública con la barra de estado (confirmado, en preparación, listo o en camino, entregado) y la fecha de cada paso | S6 92–93, 95–97 |
+| RNF14 | Usabilidad | El menú sigue el recorrido del pedido y cada perfil ve solo sus opciones (las mismas que antes de ordenarlo); al cambiar de sección el menú conserva su posición | Verificador web 86–88 y recorrido por los 7 perfiles |
+| RNF13 | Seguridad | La página de seguimiento no pide sesión pero no muestra precios, teléfono ni dirección; el código es al azar (16 caracteres, 32¹⁶ combinaciones), único y no es el número correlativo del pedido | S6 92, 94, 96, 98 |
 
 ## 6. Despliegue
 
@@ -171,11 +175,11 @@ Web en `http://localhost:5080`, API en `http://localhost:5081/api/v1/salud`. Par
 
 Con el sistema levantado, cargar el escenario: `SGCP_CLAVE_ADMIN=<clave> python3 scripts/escenario-demostracion.py` (desde `SGCPapi`). Crea stock, cuatro clientes, ventas, una cuenta por rol (clave `Demo-Sgcp-2026!`) y un crédito que vence a los 2 minutos.
 
-1. **Venta rápida** (1 min): *Venta rápida* → Restaurante Don Cerdo (marcado «fidelizado») → costilla 2 kg y chorizo 5 → Registrar. Mostrar: pedido confirmado, reservado y con 5 % de descuento, todo en un paso.
+1. **Venta directa** (1 min): *Venta directa* → Restaurante Don Cerdo (marcado «fidelizado») → costilla 2 kg y chorizo 5 → Registrar. Mostrar: pedido confirmado, reservado y con 5 % de descuento, todo en un paso.
 2. **Sin stock no se traba** (1 min): pedido de Carnicería Central → «Falta producir: pierna 10 kg» → *Por producir* → volver y «Entregar solo lo reservado».
-3. **Crédito con garantía** (1 min): *Venta rápida* a crédito sin garantía → el sistema pide el 30 % → agregar un cheque → registrada.
+3. **Crédito con garantía** (1 min): *Venta directa* a crédito sin garantía → el sistema pide el 30 % → agregar un cheque → registrada.
 4. **Cobranza automática** (1 min): *Recordatorios de cobro* → Snack El Paraíso vencido → «Enviar por WhatsApp». Intentar otra venta a crédito para Snack → rechazada por deuda vencida. *Garantías* → Ejecutar.
-5. **Nota automática** (30 s): *Venta rápida* con «Se lo lleva ahora» → se abre la nota de venta para firmar. A crédito, la nota dice cuánto dejó a cuenta y cuánto debe.
+5. **Nota automática** (30 s): *Venta directa* con «Se lo lleva ahora» → se abre la nota de venta para firmar. A crédito, la nota dice cuánto dejó a cuenta y cuánto debe.
 6. **Despliegue** (30 s): `docker compose ps`.
 
 Capturas de este recorrido: `Evidencias_Sprint6/` (ver su `LEEME.md`).
@@ -201,7 +205,7 @@ Medición con 300 clientes y 1.200 pedidos (MySQL 8, tiempo de respuesta del ser
 | Pantalla | Antes | Después |
 |---|---|---|
 | Resumen (inicio) | 466 ms | 127 ms |
-| Venta rápida | 382 ms | 107 ms |
+| Venta directa | 382 ms | 107 ms |
 | Pedidos por preparar (almacén) | 368 ms | 148 ms |
 | Entregas | 180 ms | 17 ms |
 | Clientes fidelizados | 160 ms | 33 ms |
@@ -227,7 +231,7 @@ Así no hay una nota de Bs 100 «sin dinero»: hay una venta de Bs 100, un cobro
 
 ### 9.2 Venta en mostrador: «Se lo lleva ahora»
 
-En *Venta rápida* hay dos opciones:
+En *Venta directa* hay dos opciones:
 
 - **Se lo lleva ahora**: el cliente está en el local. El pedido queda **entregado** (retiro en el local) y la nota de venta se abre al instante para imprimir y firmar. Solo se puede si todo está en cámara; si falta algo, el mensaje dice qué y cuánto, y no se registra nada. Al contado, **«Paga el total»** cobra el importe exacto (con el descuento por fidelización si le toca); si paga solo una parte, el sistema pide el pago completo o venderle a crédito; para entregar después, una seña basta.
 - **Se entrega después**: como antes; la nota sale cuando el repartidor o el almacén registran la entrega.
@@ -261,7 +265,7 @@ Cada tipo muestra sus clientes activos, sus pedidos y lo vendido en los **últim
 | Nombre o razón comercial | Sí | Identifica al cliente en pedidos, notas y recibos |
 | Tipo de cliente | Sí | Segmento para saber quién compra más (9.5) |
 | Teléfono | Sí | WhatsApp (avisos y cobranza) y activación del portal |
-| Condición habitual | Sí (por defecto contado) | Elige sola la modalidad en la venta rápida; el crédito igual pide garantía y vencimiento |
+| Condición habitual | Sí (por defecto contado) | Elige sola la modalidad en la venta directa; el crédito igual pide garantía y vencimiento |
 | Correo electrónico | No | Contacto; si el cliente activa su cuenta, se completa con el que use |
 | Tipo y número de documento (CI/NIT) | No | Sale en la nota de venta; sin él dice «S/N» |
 | Dirección | No | Sale en la nota de venta; la dirección de cada entrega se anota en el pedido |
@@ -271,3 +275,84 @@ En el formulario los opcionales dicen «(opcional)» y cada campo explica para q
 
 Capturas: `Evidencias_Sprint6/s6-20` a `s6-30`.
 
+## 10. Venta directa y seguimiento del pedido (API v6.1.10, web v6.1.4)
+
+### 10.1 «Venta rápida» ahora se llama **Venta directa**
+
+Antes de esta pantalla, el sistema no tenía cómo registrar a mano la venta de un cliente que llegaba al local: el cliente nuevo tenía que crear su cuenta en el portal y hacer el pedido por su cuenta, y nadie del local le tomaba el pedido. Eso es lo que el jurado esperaba ver: que el personal **tome la venta**, como en cualquier tienda. «Venta rápida» sonaba a atajo; **venta directa** es el nombre del canal: el vendedor atiende al cliente cara a cara (o por teléfono o WhatsApp) y registra la venta él mismo.
+
+En la misma pantalla, en «1 · Cliente», se elige:
+
+| Opción | Qué pide | Qué pasa |
+|---|---|---|
+| **Cliente registrado** | Elegirlo de la lista | Igual que antes; los «fidelizados» reciben su descuento solo |
+| **Cliente nuevo** | Nombre, teléfono/WhatsApp, tipo de cliente y CI/NIT opcional | Se registra **en la misma operación** que la venta. Si la venta no se puede hacer (por ejemplo, falta stock), el cliente tampoco queda registrado. Si el teléfono ya es de otro cliente activo, el sistema dice de quién es y pide elegirlo de la lista, para no duplicar fichas |
+
+La dirección, el correo y las observaciones se completan después en la ficha, si hacen falta. Desde ahí también se le puede invitar al portal (9.4).
+
+### 10.2 Código de seguimiento por pedido
+
+Como en las tiendas en línea, cada pedido nace con un **código de seguimiento** (por ejemplo `7D5M-WX6J-FARW-NRNW`): **16 letras y números al azar**, dentro de lo habitual en los códigos de seguimiento (de 10 a 22 caracteres), sin las que se confunden al dictarlas (O/0, I/1) y en grupos de cuatro para leerlo y copiarlo sin errores. No es el número del pedido (`PED-018`), que es correlativo y se podría adivinar. Los pedidos anteriores recibieron su código al actualizar el sistema.
+
+**¿Se puede repetir?** No. Con 32 símbolos y 16 posiciones hay 32¹⁶ ≈ 1,2 × 10²⁴ códigos posibles: aunque la chanchería llegara a un millón de pedidos, la probabilidad de que dos coincidan sería de una en unos 2,4 billones (≈ 4 × 10⁻¹³). Además, el sistema comprueba que el código no exista antes de guardarlo y la base de datos lo exige único, así que aunque coincidieran, se genera otro. Los primeros pedidos con seguimiento tenían 10 caracteres y siguen valiendo.
+
+Con ese código el cliente abre **Rastrea tu pedido** (`/Seguimiento/CODIGO`, o `/Seguimiento` para escribirlo) **sin iniciar sesión** ni crear una cuenta. El inicio de sesión tiene el enlace «¿Tienes un código de seguimiento? Rastrea tu pedido».
+
+### 10.3 Barra de estado
+
+La misma barra se ve en la página pública, en la ficha del pedido del personal y en el portal del comprador:
+
+| Retiro en el local | A domicilio |
+|---|---|
+| Pedido confirmado → En preparación → Listo para recoger → Entregado | Pedido confirmado → En preparación → Preparado → En camino → Entregado |
+
+El paso actual se marca en color; los hechos llevan su fecha y hora (la entrega guarda ahora cuándo se preparó y cuándo salió a reparto). «En preparación» dice si los productos ya están separados en cámara o si parte se está produciendo. Si la entrega tuvo una diferencia, el último paso dice «Entrega con observación»; si el pedido se canceló, la barra lo muestra. Una venta en mostrador («Se lo lleva ahora») aparece entregada de una vez.
+
+### 10.4 Avisar por WhatsApp
+
+En la ficha del pedido, **Enviar seguimiento por WhatsApp** abre el chat con el cliente y un mensaje según el paso en que va, por ejemplo: «Hola Pensión La Casera, tu pedido PED-024 está listo: puedes pasar a recogerlo por el local. Puedes seguirlo aquí: … (código CNNL-6DB4-QNZC-FY86)». También están **Copiar enlace** y **Ver como el cliente**.
+
+### 10.5 Privacidad de la página pública
+
+La página muestra el número del pedido, el nombre del cliente, los productos con su cantidad, la modalidad y la fecha comprometida. **No** muestra precios, saldo, teléfono ni dirección: quien reciba el enlace reenviado no ve datos sensibles. Las consultas tienen un tope por minuto y por IP; con 32¹⁶ combinaciones, adivinar un código no es posible.
+
+Capturas: `Evidencias_Sprint6/s6-31` a `s6-36`.
+
+## 11. Menú en el orden del pedido (web v6.1.5)
+
+### 11.1 Por qué
+
+El menú estaba ordenado por módulos del sistema (espacio de trabajo, producción, inventario, cobranza, transporte), y lo comercial iba todo junto. Ahora sigue **el recorrido de un pedido**, desde que se registra al usuario y al cliente hasta que se entrega y se cobra. Cada sección lleva su número de paso:
+
+| Paso | Sección | Opciones |
+|---|---|---|
+| 1 | Usuarios y clientes | Usuarios, Clientes (y Tipos de cliente), Clientes fidelizados |
+| 2 | Catálogo y precios | Productos, Gestión de costos |
+| 3 | Ventas | Venta directa, Cotizaciones, Pedidos |
+| 4 | Producción | Por producir (lo que piden los pedidos), Sanidad, Producción |
+| 5 | Almacén | Pesajes y entradas, Existencias, Cámaras, Control de frío, Incidencias |
+| 6 | Preparación y entrega | Pedidos por preparar, Entregas, Rutas, Transportes, Conflictos de recepción |
+| 7 | Cobro | Notas de venta, Saldos y pagos, Seguimiento de cobro, Recordatorios de cobro |
+| — | Consultas | Reportes |
+| — | Administración | Auditoría, Papelera |
+
+«Seguimiento» de cobranza pasa a llamarse **Seguimiento de cobro**, para no confundirlo con el seguimiento del pedido (sección 10).
+
+### 11.2 Cada perfil ve solo lo suyo
+
+El orden cambió, los permisos no: cada opción se muestra con el mismo permiso que antes. Las secciones sin opciones para un perfil no aparecen, y los pasos se numeran con las que ve. Por ejemplo:
+
+| Perfil | Lo que ve |
+|---|---|
+| Ventas | 1 Usuarios y clientes · 2 Catálogo y precios · 3 Ventas · 4 Preparación y entrega · 5 Cobro · Consultas |
+| Almacén | 1 Catálogo y precios · 2 Producción · 3 Almacén · 4 Preparación y entrega · Consultas |
+| Reparto | 1 Almacén (control de frío) · 2 Preparación y entrega (entregas) · Consultas |
+| Comprador | 1 Catálogo · 2 Mis compras (mis cotizaciones, mis pedidos) · 3 Pagos (mi estado de cuenta) · Consultas |
+
+El verificador de la web compara, para los 8 perfiles, las opciones de antes y de ahora: ninguno gana ni pierde una. En el navegador se entró con los 7 perfiles de la demostración y cada opción del menú abrió sin «sin permiso».
+
+### 11.3 El menú ya no vuelve arriba
+
+Cada sección es una página nueva del servidor. Antes, al elegir una opción de abajo del menú, la página nueva mostraba el menú desde arriba y había que volver a bajar. Ahora el menú recuerda dónde estaba y, si se entra directo a una opción de abajo, se desplaza solo hasta mostrarla. En los navegadores que lo admiten (Chrome y Edge), el menú y la barra superior quedan quietos al cambiar de página y solo cambia el contenido.
+
+Capturas: `Evidencias_Sprint6/s6-37` a `s6-41`.
