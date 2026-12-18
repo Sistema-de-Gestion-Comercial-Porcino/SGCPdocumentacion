@@ -153,9 +153,10 @@ Cómo leerlo: «Registrar venta» **siempre** reserva el stock, aplica el descue
 | RF34 | Funcional | Los tipos de cliente son un catálogo editable, con los clientes, pedidos y ventas de cada tipo en los últimos 12 meses | S6 84–86 |
 | RF35 | Funcional | Un cliente registrado por el personal activa su cuenta del portal con su teléfono y un código de un solo uso | S6 87–91 |
 | RNF12 | Seguridad | El código de activación vence a los 7 días, se anula tras 5 intentos fallidos, se guarda cifrado y un error no dice si falló el teléfono o el código | S6 88, 91 |
-| RF36 | Funcional | Venta directa a un cliente nuevo: se registra con nombre, teléfono y tipo en la misma venta, sin registro previo; si la venta falla, el cliente tampoco queda; un teléfono ya registrado se avisa | S6 99–101 |
+| RF36 | Funcional | Venta directa a un cliente nuevo: se registra con nombre, teléfono y tipo en la misma venta, sin registro previo; si la venta falla, el cliente tampoco queda; un teléfono ya registrado se avisa | S6 102–104 |
 | RF37 | Funcional | Cada pedido tiene un código de seguimiento y una página pública con la barra de estado (confirmado, en preparación, listo o en camino, entregado) y la fecha de cada paso | S6 92–93, 95–97 |
-| RNF14 | Usabilidad | El menú sigue el recorrido del pedido y cada perfil ve solo sus opciones (las mismas que antes de ordenarlo); al cambiar de sección el menú conserva su posición | Verificador web 86–88 y recorrido por los 7 perfiles |
+| RNF14 | Usabilidad | El menú sigue el recorrido del pedido y cada perfil ve solo sus opciones (las mismas que antes de ordenarlo); al cambiar de sección el menú conserva su posición | Verificador web 88–90 y recorrido por los 7 perfiles |
+| RF38 | Funcional | Al preparar, despachar o recibir una entrega, el sistema ofrece avisar al cliente por WhatsApp con el paso en que va su pedido; la nota de venta lleva el QR del seguimiento | S6 99–101, NV 15 y verificador web 81–83 |
 | RNF13 | Seguridad | La página de seguimiento no pide sesión pero no muestra precios, teléfono ni dirección; el código es al azar (16 caracteres, 32¹⁶ combinaciones), único y no es el número correlativo del pedido | S6 92, 94, 96, 98 |
 
 ## 6. Despliegue
@@ -356,3 +357,31 @@ El verificador de la web compara, para los 8 perfiles, las opciones de antes y d
 Cada sección es una página nueva del servidor. Antes, al elegir una opción de abajo del menú, la página nueva mostraba el menú desde arriba y había que volver a bajar. Ahora el menú recuerda dónde estaba y, si se entra directo a una opción de abajo, se desplaza solo hasta mostrarla. En los navegadores que lo admiten (Chrome y Edge), el menú y la barra superior quedan quietos al cambiar de página y solo cambia el contenido.
 
 Capturas: `Evidencias_Sprint6/s6-37` a `s6-41`.
+
+## 12. «Avisar al cliente» y QR del seguimiento (API v6.1.12, web v6.1.6)
+
+### 12.1 Avisar al cliente en cada paso
+
+Antes, para avisar al cliente había que entrar a la ficha del pedido y pulsar «Enviar seguimiento por WhatsApp». Ahora el aviso aparece en el momento en que el pedido cambia de paso. Al **preparar**, **despachar** o **registrar la recepción** de una entrega, el mensaje de éxito trae el botón **Avisar a (cliente) por WhatsApp**, con el mensaje del paso en que va el pedido y su enlace de seguimiento:
+
+| Acción en Entregas | Mensaje |
+|---|---|
+| Preparar, retiro en el local | «… tu pedido PED-024 está listo: puedes pasar a recogerlo por el local. Puedes seguirlo aquí: …» |
+| Preparar, a domicilio | «… tu pedido PED-022 está listo y sale pronto a reparto. …» |
+| Despachar, a domicilio | «… tu pedido PED-022 ya va en camino. …» |
+| Recepción conforme | «… tu pedido PED-018 ya fue entregado. ¡Gracias por tu compra! …» |
+| Recepción con observación | «… se entregó con una observación; la estamos revisando contigo. …» |
+
+El botón abre el chat con el número del cliente si el perfil puede consultar clientes (Ventas, Administración). El repartidor no ve datos de clientes: para él, WhatsApp abre el mensaje y pide elegir el contacto. Si una recepción queda en conflicto, no hay aviso, porque el pedido no cambió de paso. Si algo falla al armar el aviso, la operación ya quedó hecha y solo no aparece el botón.
+
+Para que el repartidor pueda avisar sin consultar pedidos, cada entrega trae ahora el código de seguimiento del pedido (API v6.1.12).
+
+### 12.2 QR del seguimiento en la nota de venta
+
+La nota de venta, en PDF y en la página para imprimir, lleva entre las dos firmas un **código QR** con el enlace de seguimiento del pedido, con «Sigue tu pedido» y el código debajo. El cliente lo escanea con la cámara del celular y abre la página pública del seguimiento, sin iniciar sesión. Una nota anulada no lleva QR.
+
+El enlace usa la dirección pública de la web configurada en la API (`Recuperacion:UrlWeb`, la misma del enlace para recuperar la contraseña; en Docker Compose, `URL_WEB`). El QR se genera dentro del sistema con la biblioteca QRCoder (licencia MIT), sin servicios externos.
+
+Se comprobó leyendo los QR con un lector de códigos: el del PDF y el de la página impresa abren `…/Seguimiento/CODIGO` del pedido.
+
+Capturas: `Evidencias_Sprint6/s6-42` a `s6-46`.
