@@ -23,7 +23,18 @@ Capturas del recorrido en el navegador del 17 de diciembre de 2026: web v6.1.0 c
 | `s6-17-comprobante-repetido.png` | El mismo comprobante QR no se acepta en otro pago; el mensaje dice en qué recibo está |
 | `s6-18-recibo-con-comprobante.png` | Recibo con el número del sistema y el comprobante del QR por separado |
 | `s6-19-lote-automatico.png` | Lote recibido sin escribir código: el sistema le pone `LOT-…` |
+| `s6-20-cliente-campos-opcionales.png` | Ficha del cliente: tipo desde el catálogo, correo nuevo y cada campo opcional marcado y explicado |
+| `s6-21-ficha-invitar-portal.png` | Cliente recién creado, sin cuenta: botón «Invitar al portal» |
+| `s6-22-codigo-invitacion.png` | Código de un solo uso (7 días) con el mensaje listo para WhatsApp |
+| `s6-23-venta-mostrador.png` | Venta rápida con «Se lo lleva ahora» y «Paga el total» |
+| `s6-24-nota-al-contado.png` | Nota de venta emitida al instante: «Al contado · pagado al entregar» |
+| `s6-25-nota-al-credito.png` | Nota de venta al crédito: a cuenta, saldo, vencimiento y «Reconozco adeudar…» con la firma |
+| `s6-26-falta-stock.png` | Sin todo en cámara no se entrega en mostrador: el mensaje dice qué falta y no se registra nada |
+| `s6-27-tipos-de-cliente.png` | Tipos de cliente editables con clientes, pedidos, ventas y participación de 12 meses |
+| `s6-28-caseros.png` | «Caseros» (antes «Clientes fieles»): antigüedad, pedidos, total comprado y descuento |
+| `s6-29-activar-cuenta.png` | «¿Ya eres cliente? Termina tu registro»: teléfono, código, usuario y contraseña |
+| `s6-30-portal-mis-pedidos.png` | El cliente activado ve en el portal su pedido de mostrador |
 
-Las capturas 15 a 19 son de la web v6.1.1 contra la API v6.1.7, con una base de prueba de 300 clientes y 1.200 pedidos.
+Las capturas 15 a 19 son de la web v6.1.1 contra la API v6.1.7, con una base de prueba de 300 clientes y 1.200 pedidos. Las 20 a 30 son de la web v6.1.2 contra la API v6.1.8, con el escenario de demostración.
 
 Explicación de cada cambio: `../Observaciones_defensa_Sprint6.md`.
