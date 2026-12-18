@@ -153,9 +153,10 @@ Cómo leerlo: «Registrar venta» **siempre** reserva el stock, aplica el descue
 | RF34 | Funcional | Los tipos de cliente son un catálogo editable, con los clientes, pedidos y ventas de cada tipo en los últimos 12 meses | S6 84–86 |
 | RF35 | Funcional | Un cliente registrado por el personal activa su cuenta del portal con su teléfono y un código de un solo uso | S6 87–91 |
 | RNF12 | Seguridad | El código de activación vence a los 7 días, se anula tras 5 intentos fallidos, se guarda cifrado y un error no dice si falló el teléfono o el código | S6 88, 91 |
-| RF36 | Funcional | Venta directa a un cliente nuevo: se registra con nombre, teléfono y tipo en la misma venta, sin registro previo; si la venta falla, el cliente tampoco queda; un teléfono ya registrado se avisa | S6 98–100 |
+| RF36 | Funcional | Venta directa a un cliente nuevo: se registra con nombre, teléfono y tipo en la misma venta, sin registro previo; si la venta falla, el cliente tampoco queda; un teléfono ya registrado se avisa | S6 99–101 |
 | RF37 | Funcional | Cada pedido tiene un código de seguimiento y una página pública con la barra de estado (confirmado, en preparación, listo o en camino, entregado) y la fecha de cada paso | S6 92–93, 95–97 |
-| RNF13 | Seguridad | La página de seguimiento no pide sesión pero no muestra precios, teléfono ni dirección; el código es al azar (32¹⁰ combinaciones) y no es el número correlativo del pedido | S6 94, 96 |
+| RNF14 | Usabilidad | El menú sigue el recorrido del pedido y cada perfil ve solo sus opciones (las mismas que antes de ordenarlo); al cambiar de sección el menú conserva su posición | Verificador web 86–88 y recorrido por los 7 perfiles |
+| RNF13 | Seguridad | La página de seguimiento no pide sesión pero no muestra precios, teléfono ni dirección; el código es al azar (16 caracteres, 32¹⁶ combinaciones), único y no es el número correlativo del pedido | S6 92, 94, 96, 98 |
 
 ## 6. Despliegue
 
@@ -291,7 +292,9 @@ La dirección, el correo y las observaciones se completan después en la ficha, 
 
 ### 10.2 Código de seguimiento por pedido
 
-Como en las tiendas en línea, cada pedido nace con un **código de seguimiento** (por ejemplo `7KQ2M-X9PRD`): diez letras y números al azar, sin las que se confunden al dictarlas (O/0, I/1). No es el número del pedido (`PED-018`), que es correlativo y se podría adivinar. Los pedidos anteriores recibieron su código al actualizar el sistema.
+Como en las tiendas en línea, cada pedido nace con un **código de seguimiento** (por ejemplo `7D5M-WX6J-FARW-NRNW`): **16 letras y números al azar**, dentro de lo habitual en los códigos de seguimiento (de 10 a 22 caracteres), sin las que se confunden al dictarlas (O/0, I/1) y en grupos de cuatro para leerlo y copiarlo sin errores. No es el número del pedido (`PED-018`), que es correlativo y se podría adivinar. Los pedidos anteriores recibieron su código al actualizar el sistema.
+
+**¿Se puede repetir?** No. Con 32 símbolos y 16 posiciones hay 32¹⁶ ≈ 1,2 × 10²⁴ códigos posibles: aunque la chanchería llegara a un millón de pedidos, la probabilidad de que dos coincidan sería de una en unos 2,4 billones (≈ 4 × 10⁻¹³). Además, el sistema comprueba que el código no exista antes de guardarlo y la base de datos lo exige único, así que aunque coincidieran, se genera otro. Los primeros pedidos con seguimiento tenían 10 caracteres y siguen valiendo.
 
 Con ese código el cliente abre **Rastrea tu pedido** (`/Seguimiento/CODIGO`, o `/Seguimiento` para escribirlo) **sin iniciar sesión** ni crear una cuenta. El inicio de sesión tiene el enlace «¿Tienes un código de seguimiento? Rastrea tu pedido».
 
@@ -307,10 +310,49 @@ El paso actual se marca en color; los hechos llevan su fecha y hora (la entrega 
 
 ### 10.4 Avisar por WhatsApp
 
-En la ficha del pedido, **Enviar seguimiento por WhatsApp** abre el chat con el cliente y un mensaje según el paso en que va, por ejemplo: «Hola Pensión La Casera, tu pedido PED-018 está listo: puedes pasar a recogerlo por el local. Puedes seguirlo aquí: … (código MHJK5-HXTBQ)». También están **Copiar enlace** y **Ver como el cliente**.
+En la ficha del pedido, **Enviar seguimiento por WhatsApp** abre el chat con el cliente y un mensaje según el paso en que va, por ejemplo: «Hola Pensión La Casera, tu pedido PED-024 está listo: puedes pasar a recogerlo por el local. Puedes seguirlo aquí: … (código CNNL-6DB4-QNZC-FY86)». También están **Copiar enlace** y **Ver como el cliente**.
 
 ### 10.5 Privacidad de la página pública
 
-La página muestra el número del pedido, el nombre del cliente, los productos con su cantidad, la modalidad y la fecha comprometida. **No** muestra precios, saldo, teléfono ni dirección: quien reciba el enlace reenviado no ve datos sensibles. Las consultas tienen un tope por minuto y por IP; con 32¹⁰ combinaciones, adivinar un código no es posible.
+La página muestra el número del pedido, el nombre del cliente, los productos con su cantidad, la modalidad y la fecha comprometida. **No** muestra precios, saldo, teléfono ni dirección: quien reciba el enlace reenviado no ve datos sensibles. Las consultas tienen un tope por minuto y por IP; con 32¹⁶ combinaciones, adivinar un código no es posible.
 
 Capturas: `Evidencias_Sprint6/s6-31` a `s6-36`.
+
+## 11. Menú en el orden del pedido (web v6.1.5)
+
+### 11.1 Por qué
+
+El menú estaba ordenado por módulos del sistema (espacio de trabajo, producción, inventario, cobranza, transporte), y lo comercial iba todo junto. Ahora sigue **el recorrido de un pedido**, desde que se registra al usuario y al cliente hasta que se entrega y se cobra. Cada sección lleva su número de paso:
+
+| Paso | Sección | Opciones |
+|---|---|---|
+| 1 | Usuarios y clientes | Usuarios, Clientes (y Tipos de cliente), Clientes fidelizados |
+| 2 | Catálogo y precios | Productos, Gestión de costos |
+| 3 | Ventas | Venta directa, Cotizaciones, Pedidos |
+| 4 | Producción | Por producir (lo que piden los pedidos), Sanidad, Producción |
+| 5 | Almacén | Pesajes y entradas, Existencias, Cámaras, Control de frío, Incidencias |
+| 6 | Preparación y entrega | Pedidos por preparar, Entregas, Rutas, Transportes, Conflictos de recepción |
+| 7 | Cobro | Notas de venta, Saldos y pagos, Seguimiento de cobro, Recordatorios de cobro |
+| — | Consultas | Reportes |
+| — | Administración | Auditoría, Papelera |
+
+«Seguimiento» de cobranza pasa a llamarse **Seguimiento de cobro**, para no confundirlo con el seguimiento del pedido (sección 10).
+
+### 11.2 Cada perfil ve solo lo suyo
+
+El orden cambió, los permisos no: cada opción se muestra con el mismo permiso que antes. Las secciones sin opciones para un perfil no aparecen, y los pasos se numeran con las que ve. Por ejemplo:
+
+| Perfil | Lo que ve |
+|---|---|
+| Ventas | 1 Usuarios y clientes · 2 Catálogo y precios · 3 Ventas · 4 Preparación y entrega · 5 Cobro · Consultas |
+| Almacén | 1 Catálogo y precios · 2 Producción · 3 Almacén · 4 Preparación y entrega · Consultas |
+| Reparto | 1 Almacén (control de frío) · 2 Preparación y entrega (entregas) · Consultas |
+| Comprador | 1 Catálogo · 2 Mis compras (mis cotizaciones, mis pedidos) · 3 Pagos (mi estado de cuenta) · Consultas |
+
+El verificador de la web compara, para los 8 perfiles, las opciones de antes y de ahora: ninguno gana ni pierde una. En el navegador se entró con los 7 perfiles de la demostración y cada opción del menú abrió sin «sin permiso».
+
+### 11.3 El menú ya no vuelve arriba
+
+Cada sección es una página nueva del servidor. Antes, al elegir una opción de abajo del menú, la página nueva mostraba el menú desde arriba y había que volver a bajar. Ahora el menú recuerda dónde estaba y, si se entra directo a una opción de abajo, se desplaza solo hasta mostrarla. En los navegadores que lo admiten (Chrome y Edge), el menú y la barra superior quedan quietos al cambiar de página y solo cambia el contenido.
+
+Capturas: `Evidencias_Sprint6/s6-37` a `s6-41`.

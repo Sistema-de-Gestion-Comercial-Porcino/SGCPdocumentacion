@@ -39,8 +39,13 @@ Capturas del recorrido en el navegador del 17 de diciembre de 2026: web v6.1.0 c
 | `s6-33-pedido-barra-de-estado.png` | Ficha del pedido: barra de estado «En preparación», código de seguimiento y «Enviar seguimiento por WhatsApp» |
 | `s6-34-pedido-entregado-seguimiento.png` | Venta de mostrador del cliente nuevo: todos los pasos hechos, entregado |
 | `s6-35-seguimiento-publico.png` | Página pública «Rastrea tu pedido», sin sesión y sin precios |
-| `s6-36-seguimiento-celular.png` | La misma página en un celular: barra vertical |
+| `s6-36-seguimiento-celular.png` | La misma página en un celular: barra vertical y código de 16 caracteres |
+| `s6-37-menu-administrador.png` | Menú en el orden del pedido (administrador): 1 Usuarios y clientes … 7 Cobro |
+| `s6-38-menu-ventas.png` | El mismo menú para Ventas: solo sus secciones, numeradas de 1 a 5 |
+| `s6-39-menu-almacen.png` | Menú de Almacén: catálogo, producción, almacén y preparación |
+| `s6-40-menu-comprador.png` | Menú del comprador: Catálogo, Mis compras, Pagos y Consultas |
+| `s6-41-menu-conserva-posicion.png` | Tras elegir «Recordatorios de cobro» al fondo del menú, el menú sigue donde estaba |
 
-Las capturas 15 a 19 son de la web v6.1.1 contra la API v6.1.7, con una base de prueba de 300 clientes y 1.200 pedidos. Las 20 a 30 son de la web v6.1.3 contra la API v6.1.9, con el escenario de demostración. Las 31 a 36, de la web v6.1.4 contra la API v6.1.10.
+Las capturas 15 a 19 son de la web v6.1.1 contra la API v6.1.7, con una base de prueba de 300 clientes y 1.200 pedidos. Las 20 a 30 son de la web v6.1.3 contra la API v6.1.9, con el escenario de demostración. Las 31 a 41, de la web v6.1.5 contra la API v6.1.11.
 
 Explicación de cada cambio: `../Observaciones_defensa_Sprint6.md`.
