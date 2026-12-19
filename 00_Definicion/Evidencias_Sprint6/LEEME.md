@@ -45,7 +45,12 @@ Capturas del recorrido en el navegador del 17 de diciembre de 2026: web v6.1.0 c
 | `s6-39-menu-almacen.png` | Menú de Almacén: catálogo, producción, almacén y preparación |
 | `s6-40-menu-comprador.png` | Menú del comprador: Catálogo, Mis compras, Pagos y Consultas |
 | `s6-41-menu-conserva-posicion.png` | Tras elegir «Recordatorios de cobro» al fondo del menú, el menú sigue donde estaba |
+| `s6-42-avisar-cliente-preparada.png` | Entrega preparada: el mensaje trae «Avisar a Pensión La Casera por WhatsApp» |
+| `s6-43-avisar-cliente-despachada.png` | Entrega despachada, con el mismo botón y el mensaje del nuevo paso |
+| `s6-44-avisar-cliente-entregado.png` | Recepción conforme: el aviso dice que el pedido ya fue entregado |
+| `s6-45-nota-venta-qr.png` | Nota de venta para imprimir con el QR «Sigue tu pedido» entre las firmas |
+| `s6-46-nota-venta-pdf-qr.png` | La misma nota en PDF, con el QR y el código de seguimiento |
 
-Las capturas 15 a 19 son de la web v6.1.1 contra la API v6.1.7, con una base de prueba de 300 clientes y 1.200 pedidos. Las 20 a 30 son de la web v6.1.3 contra la API v6.1.9, con el escenario de demostración. Las 31 a 41, de la web v6.1.5 contra la API v6.1.11.
+Las capturas 15 a 19 son de la web v6.1.1 contra la API v6.1.7, con una base de prueba de 300 clientes y 1.200 pedidos. Las 20 a 30 son de la web v6.1.3 contra la API v6.1.9, con el escenario de demostración. Las 31 a 41, de la web v6.1.5 contra la API v6.1.11. Las 42 a 46, de la web v6.1.6 contra la API v6.1.12.
 
 Explicación de cada cambio: `../Observaciones_defensa_Sprint6.md`.
