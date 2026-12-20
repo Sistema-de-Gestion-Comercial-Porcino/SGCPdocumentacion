@@ -158,6 +158,11 @@ Cómo leerlo: «Registrar venta» **siempre** reserva el stock, aplica el descue
 | RNF14 | Usabilidad | El menú sigue el recorrido del pedido y cada perfil ve solo sus opciones (las mismas que antes de ordenarlo); al cambiar de sección el menú conserva su posición | Verificador web 88–90 y recorrido por los 7 perfiles |
 | RF38 | Funcional | Al preparar, despachar o recibir una entrega, el sistema ofrece avisar al cliente por WhatsApp con el paso en que va su pedido; la nota de venta lleva el QR del seguimiento | S6 99–101, NV 15 y verificador web 81–83 |
 | RNF13 | Seguridad | La página de seguimiento no pide sesión pero no muestra precios, teléfono ni dirección; el código es al azar (16 caracteres, 32¹⁶ combinaciones), único y no es el número correlativo del pedido | S6 92, 94, 96, 98 |
+| RF39 | Funcional | Cada producto tiene su QR desde que se crea, con etiquetas para imprimir; quien lo escanea sin sesión ve nombre, precio y disponibilidad, y el personal llega a la ficha, donde cada perfil ve su parte | S6 105–106, 111; web 95 |
+| RF40 | Funcional | La trazabilidad de un lote muestra de dónde vino (producto, orden, animal, insumos, procedencia, pesaje) y a dónde fue (cámara, pedidos, clientes, entregas, notas de venta, otros lotes) | S6 107–110; web 92 |
+| RF41 | Funcional | Un buscador encuentra productos, lotes, pedidos (también por código de seguimiento), cotizaciones, clientes, notas, órdenes y animales; un código exacto abre su ficha | S6 112–114; web 91 |
+| RNF15 | Usabilidad | Ninguna sección muestra botones encimados, códigos o importes cortados, ni desborde horizontal entre 768 y 1920 px de ancho, con los perfiles administrador, ventas, reparto y comprador | Auditoría automática del 20 dic (sección 13) |
+| RNF16 | Seguridad | La página pública del producto no muestra costos ni existencias exactas; la trazabilidad y el buscador solo devuelven lo que cada perfil puede consultar | S6 105, 110, 113–114 |
 
 ## 6. Despliegue
 
@@ -385,3 +390,63 @@ El enlace usa la dirección pública de la web configurada en la API (`Recuperac
 Se comprobó leyendo los QR con un lector de códigos: el del PDF y el de la página impresa abren `…/Seguimiento/CODIGO` del pedido.
 
 Capturas: `Evidencias_Sprint6/s6-42` a `s6-46`.
+
+## 13. Orden visual de todas las secciones (web v6.1.7)
+
+### 13.1 Qué se observó
+
+En pantallas grandes o con zoom (que es como se ve en un proyector o en un monitor a 125 % o 150 %), varias pantallas se veían desordenadas: botones uno encima de otro, tarjetas que casi chocan, códigos y fechas partidos en dos renglones. En una pantalla pequeña o alejada casi no se notaba.
+
+### 13.2 Cómo se revisó
+
+Se recorrieron **todas las secciones y lo que abre cada una** (84 páginas con el administrador, más las de Ventas, Reparto y el comprador, y las públicas): menú, fichas, formularios, confirmaciones. Cada página se midió en el navegador a **1100, 1280, 1536 y 1920 px** de ancho y en tablet (**768 y 1024 px**) con una auditoría automática que busca: elementos encimados, contenido que sale de su tarjeta, tarjetas pegadas, desborde horizontal, botones partidos en dos renglones, grupos de botones apilados, cabeceras en dos filas, títulos apretados y celdas cortadas. Después se miró cada captura a 1280 px.
+
+### 13.3 Qué se corrigió
+
+| Antes | Ahora |
+|---|---|
+| La ficha del pedido tenía hasta 10 botones en tres filas, mezclados con avisos, y la nota de venta quedaba dentro de otra tarjeta | **Qué hacer con este pedido** los agrupa en *Cobro*, *Preparación y entrega* y *Cambios al pedido*, con un solo botón principal por grupo y su aclaración («Pagar no marca la entrega», «Entregar no cobra») |
+| Los botones de la cabecera se repartían de forma desigual o bajaban a una segunda fila y apretaban el título («Carmen / Vaca») | Los botones quedan juntos a la derecha y, si no caben, bajan enteros debajo del título |
+| Códigos, fechas e importes se partían: «DEMO- / L4», la hora sola en otro renglón, «Bs / 6,00/unidad» | Quedan siempre en un renglón |
+| Acciones de las filas apiladas o de distinto tamaño (Existencias, Entregas, Transportes, Cámaras, Recordatorios) | En una sola línea, con el mismo tamaño |
+| Filtros de Auditoría sin etiquetas, uno debajo de otro | Rejilla con etiquetas (Usuario, Módulo, Acción, Desde, Hasta, Registros) |
+| Títulos de tarjeta pegados al formulario; pestañas de Reportes pegadas a la tarjeta | Con su separación |
+| Tablero: un hueco grande bajo el título hasta 1280 px y un indicador suelto en otra fila | Sin hueco; los cinco indicadores en una fila, con el número alineado |
+| Portal del comprador: botones de la cabecera sobre el sello decorativo; el pedido mostraba columnas internas (cámara, preparación) y textos para el personal | Sin el sello detrás de los botones; el comprador ve lo suyo |
+
+Resultado de la auditoría después de los cambios: ningún desborde horizontal en ningún ancho; lo que sigue marcado son falsos positivos revisados a mano (tablas ocultas dentro de «Ver importes», un enlace y un botón de distinta altura de línea).
+
+Capturas: `Evidencias_Sprint6/s6-47` (antes) a `s6-49`.
+
+## 14. QR del producto, trazabilidad y buscador (API v6.1.13, web v6.1.8)
+
+### 14.1 QR del producto
+
+Cada producto tiene su **QR desde que se crea**: al guardar un producto nuevo se abre su ficha con el QR listo. **Imprimir etiquetas** arma una hoja A4 de 3 × 7 etiquetas (63,5 × 38,1 mm, el formato de las hojas adhesivas comunes) con el QR, el nombre, la presentación, el código y, si el perfil ve precios, el precio. El QR lleva el enlace `/p/{id}` del producto: el identificador no cambia aunque se edite el código o el nombre, así que una etiqueta ya pegada sigue sirviendo.
+
+Lo que pasa al escanearlo depende de quién lo escanea:
+
+| Quién | Qué ve |
+|---|---|
+| Cualquiera, sin cuenta | El producto como en un catálogo: nombre, presentación, precio de venta y «Disponible hoy» o «A pedido». Sin costos ni cantidades exactas. **Pedir este producto** lleva a iniciar sesión o crear la cuenta |
+| Comprador con sesión | Lo mismo, y **Pedir este producto** abre la solicitud de cotización con el producto ya elegido |
+| Personal con acceso al catálogo | La ficha del producto, donde cada perfil ve su parte |
+
+En la ficha: el **propietario o administrador** ve todo y puede editar; **Ventas** ve el precio, Costos y precios y los pedidos recientes con ese producto; **Almacén** ve el stock (en cámara, reservado, disponible) y los lotes; **Producción** ve los lotes, las órdenes que lo produjeron y puede editar el catálogo. «Ver como el cliente» abre la vista pública. Un producto desactivado deja de mostrarse en la vista pública.
+
+### 14.2 Trazabilidad del lote
+
+Cada lote tiene su ficha (`/Almacen/Lote/{código}`), que responde dos preguntas:
+
+- **De dónde vino:** la orden de producción y el animal (con su último control sanitario), los lotes que se usaron como insumo (por ejemplo, la carne con que se hizo el chorizo), o la procedencia y la guía si el lote se recibió de fuera; el pesaje y la entrada a cámara.
+- **A dónde fue:** en qué cámara está y cuánto queda reservado; a qué pedidos se reservó o entregó, de qué clientes, si la entrega se hizo y con qué nota de venta; en qué órdenes se usó y qué lotes salieron de ellas.
+
+Si un cliente reclama por un producto, desde su pedido se llega al lote (en la ficha del pedido, cada línea dice de qué lote sale, para quien consulta inventario), y desde el lote a todos los demás clientes que recibieron ese mismo lote. El código de un lote es un enlace en Existencias, Pesajes, Entradas, Movimientos, Pedidos por preparar, Cámaras, Producción y en la alerta «Lote por vencer» del tablero. Almacén ve a qué pedido fue un lote pero no el cliente ni la nota (no consulta clientes ni saldos).
+
+### 14.3 Buscador y enlaces entre referencias
+
+En la barra superior hay un **buscador**: un código exacto (PED-005, DEMO-L1, NV-000010, COT-003 o el código de seguimiento que dicta el cliente) abre su ficha directo; un nombre lista lo que coincide. Busca productos, lotes, pedidos, cotizaciones, clientes, notas de venta, órdenes y animales, solo entre lo que el perfil puede consultar; el comprador solo encuentra sus pedidos, cotizaciones y notas. Además, en la ficha del pedido el cliente y cada producto son enlaces.
+
+Se comprobó con un lector de códigos que el QR de la ficha y el de las etiquetas abren `…/p/{id}` del producto.
+
+Capturas: `Evidencias_Sprint6/s6-50` a `s6-56`.
