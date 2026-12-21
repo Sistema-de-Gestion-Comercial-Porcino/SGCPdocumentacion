@@ -45,7 +45,23 @@ Capturas del recorrido en el navegador del 17 de diciembre de 2026: web v6.1.0 c
 | `s6-39-menu-almacen.png` | Menú de Almacén: catálogo, producción, almacén y preparación |
 | `s6-40-menu-comprador.png` | Menú del comprador: Catálogo, Mis compras, Pagos y Consultas |
 | `s6-41-menu-conserva-posicion.png` | Tras elegir «Recordatorios de cobro» al fondo del menú, el menú sigue donde estaba |
+| `s6-42-avisar-cliente-preparada.png` | Entrega preparada: el mensaje trae «Avisar a Pensión La Casera por WhatsApp» |
+| `s6-43-avisar-cliente-despachada.png` | Entrega despachada, con el mismo botón y el mensaje del nuevo paso |
+| `s6-44-avisar-cliente-entregado.png` | Recepción conforme: el aviso dice que el pedido ya fue entregado |
+| `s6-45-nota-venta-qr.png` | Nota de venta para imprimir con el QR «Sigue tu pedido» entre las firmas |
+| `s6-46-nota-venta-pdf-qr.png` | La misma nota en PDF, con el QR y el código de seguimiento |
+| `s6-47-antes-pedido-botones.png` | Antes (web v6.1.6, 1280 px): los botones del pedido en filas mezcladas con avisos |
+| `s6-48-despues-pedido-acciones.png` | Después: «Qué hacer con este pedido» agrupa Cobro, Preparación y entrega, y Cambios al pedido, con un botón principal por grupo |
+| `s6-49-tablero-1100px.png` | Tablero a 1100 px: los cinco indicadores en una fila, con el número alineado |
+| `s6-50-producto-qr-administrador.png` | Ficha del producto (administrador): QR, stock y lotes, pedidos recientes |
+| `s6-51-etiquetas-qr.png` | Hoja de etiquetas para imprimir (A4, 3 × 7) con QR, nombre, presentación y precio |
+| `s6-52-producto-publico-celular.png` | Lo que ve el cliente al escanear el QR en el celular: precio, disponibilidad y «Pedir este producto» |
+| `s6-53-trazabilidad-lote.png` | Trazabilidad del lote DEMO-L1: de dónde vino, dónde está y a qué pedidos, clientes y notas fue |
+| `s6-54-buscador.png` | Buscador de la barra superior: productos y lotes que coinciden con «DEMO» |
+| `s6-55-producto-vista-almacen.png` | La misma ficha vista por Almacén: stock y lotes, sin precio ni edición |
+| `s6-56-producto-vista-ventas.png` | La misma ficha vista por Ventas: precio, costos y precios, pedidos recientes, sin lotes |
+| `s6-57-pedido-lotes-por-linea.png` | Detalle del pedido: cada línea muestra el lote reservado y lleva a su trazabilidad |
 
-Las capturas 15 a 19 son de la web v6.1.1 contra la API v6.1.7, con una base de prueba de 300 clientes y 1.200 pedidos. Las 20 a 30 son de la web v6.1.3 contra la API v6.1.9, con el escenario de demostración. Las 31 a 41, de la web v6.1.5 contra la API v6.1.11.
+Las capturas 15 a 19 son de la web v6.1.1 contra la API v6.1.7, con una base de prueba de 300 clientes y 1.200 pedidos. Las 20 a 30 son de la web v6.1.3 contra la API v6.1.9, con el escenario de demostración. Las 31 a 41, de la web v6.1.5 contra la API v6.1.11. Las 42 a 46, de la web v6.1.6 contra la API v6.1.12. La 47 es de la web v6.1.6 (antes de ordenar) y las 48 a 56, de la web v6.1.8 contra la API v6.1.13 (1440 × 900 a doble densidad; la 49 a 1100 px y la 52 en un iPhone 13).
 
 Explicación de cada cambio: `../Observaciones_defensa_Sprint6.md`.
