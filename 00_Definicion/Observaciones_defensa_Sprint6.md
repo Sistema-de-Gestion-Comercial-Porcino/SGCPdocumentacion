@@ -658,3 +658,57 @@ Después se revisaron las capturas a ojo.
 - **Robot:** al repetir el barrido, sin errores 500, sin enlaces sin acceso y sin desborde en las páginas corregidas.
 
 Capturas: `Evidencias_Sprint6/s6-85` a `s6-88`.
+
+## 20. Filtros y paginación en todas las listas (API v6.1.21, web v6.1.18)
+
+**Observación.** Varias tarjetas con listas no tenían filtros ni paginación: auditoría y productos sí, pero pesajes, entregas, rutas, control de frío, avisos, promociones, recordatorios y casi todas las listas dentro de una ficha no. Con meses de uso esas listas crecen y cuesta encontrar un registro.
+
+**Qué se hizo.** Toda lista de la web tiene ahora la misma barra arriba y la misma paginación abajo.
+- **Barra común:**
+  - búsqueda, que no distingue tildes ni mayúsculas;
+  - los desplegables que tienen sentido en esa lista (estado, modalidad, tipo, evaluación…);
+  - fechas «Desde» y «Hasta» cuando el registro tiene fecha;
+  - registros por página (10, 20, 50 o 100);
+  - «Limpiar», que vuelve a la lista completa.
+- **Búsqueda sin resultados:** dice «Nada coincide con los filtros», para no confundirla con una lista vacía.
+- **Listas que crecen sin límite** (transportes, rutas, entregas, conflictos de recepción, control de frío, órdenes de producción, pesajes, entradas y movimientos de stock): filtran en la API, que solo devuelve la página pedida. Un rango de fechas al revés se rechaza con un mensaje claro.
+- **Listas cortas** (avisos, atención, promociones, por producir, clientes fidelizados, recordatorios, «Por avisar», plantillas, tipos de cliente, stock bajo): la API las entrega completas y la web las filtra y pagina.
+- **Listas dentro de una ficha.** Se filtran y paginan cada una por su lado, sin mover las demás. Al buscar, la página vuelve a esa misma lista. Son:
+
+| Ficha | Listas |
+|---|---|
+| Producto | lotes, pedidos, órdenes de producción |
+| Lote | dónde está, a dónde fue, usado en producción, incidencias |
+| Cliente | pedidos; en cobranza, cargos y pagos |
+| Pedido | señas, historial de condición, garantías |
+| Cámara | lotes |
+| Orden de producción | resultados, consumos, previsiones |
+| Animal | controles |
+| Producto (precios) | vigencias de precio |
+| Estado de cuenta | movimientos, pedidos con saldo |
+| Mi cuenta | sesiones |
+| Cómo va tu negocio | «Sin movimiento» |
+
+- **Otras pantallas:** los resultados de un reporte y los de «Buscar» también se paginan.
+- **Celular e impresión:** en celular la barra ocupa el ancho de la pantalla; al imprimir no aparece.
+
+**Qué no lleva barra, a propósito:**
+- las líneas de un documento (pedido, cotización, nota de venta, recibo): se leen completas;
+- los formularios;
+- los resúmenes de 6 a 10 filas del inicio y de «Cómo va tu negocio», que ya enlazan a su lista completa.
+
+**Verificación.**
+- **API:** 7 comprobaciones nuevas.
+  - Buscar un transporte por placa trae solo ese vehículo, y el filtro de estado separa los inactivos.
+  - Los 9 listados aceptan búsqueda y cuentan solo lo que coincide.
+  - Un rango de fechas al revés se rechaza; uno válido se acepta.
+  - Cada fila devuelta cumple el estado o la modalidad pedidos.
+- **Web:** 6 comprobaciones nuevas.
+  - Los filtros se leen de la dirección y conservan los demás datos (el cliente elegido, el tipo de reporte).
+  - Un tamaño de página raro vuelve a 20.
+  - Pedir una página que no existe muestra la última.
+  - Las listas de una ficha no se mezclan entre sí.
+  - Las fechas se comparan en días de Bolivia.
+- **Robot en el navegador:** abre cada lista (también las de las fichas y las del comprador) y comprueba que tiene barra y paginación. Busca un texto que no existe y comprueba que aparecen «Nada coincide» y «Limpiar». Pasa a la página 2 y comprueba que conserva el tamaño elegido. Comprueba que filtrar los lotes de un producto no vacía sus pedidos.
+
+Capturas: `Evidencias_Sprint6/s6-89` (entregas con su barra), `s6-90` (las tres listas de la ficha de un producto), `s6-91` (lote) y `s6-92` (celular).
