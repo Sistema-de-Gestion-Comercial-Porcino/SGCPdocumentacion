@@ -163,6 +163,16 @@ Cómo leerlo: «Registrar venta» **siempre** reserva el stock, aplica el descue
 | RF41 | Funcional | Un buscador encuentra productos, lotes, pedidos (también por código de seguimiento), cotizaciones, clientes, notas, órdenes y animales; un código exacto abre su ficha | S6 112–114; web 91 |
 | RNF15 | Usabilidad | Ninguna sección muestra botones encimados, códigos o importes cortados, ni desborde horizontal entre 768 y 1920 px de ancho, con los perfiles administrador, ventas, reparto y comprador | Auditoría automática del 20 dic (sección 13) |
 | RNF16 | Seguridad | La página pública del producto no muestra costos ni existencias exactas; la trazabilidad y el buscador solo devuelven lo que cada perfil puede consultar | S6 105, 110, 113–114 |
+| RF42 | Funcional | Cada producto tiene un stock mínimo; el sistema avisa cuando lo disponible baja de ese mínimo | S6 115–118 |
+| RF43 | Funcional | La página de inicio muestra el catálogo sin sesión, con fotos (hasta 6 por producto), precio base y disponibilidad; el visitante arma «Mi selección» y la convierte en solicitud de cotización al entrar | S6 119–124; web 96–100 |
+| RF44 | Funcional | Ofertas por producto entre dos fechas y cupones con tope de usos; un pedido lleva un solo descuento, el mayor entre fidelización, oferta y cupón | S6 125–131 |
+| RF45 | Funcional | El comprador pide «Avísame cuando vuelva» y escribe consultas, pedidos grandes o reclamos; el personal los ve en «Lo que esperan» y «Atención a clientes» y responde | S6 132–137 |
+| RF46 | Funcional | «Por avisar» junta a quién le falta un mensaje (cobro por vencer, pedido listo o en camino, producto que volvió, fidelización, ofertas) con el texto de la plantilla del negocio, editable, y registra lo enviado u omitido | S6 138–142 |
+| RF47 | Funcional | «Cómo va tu negocio»: vendido y cobrado de 12 meses, por cobrar y vencido, lo más vendido, mejores clientes, productos sin movimiento y el resumen del mes para WhatsApp | S6 143–144 |
+| RF48 | Funcional | «Mi cuenta»: sesiones abiertas con su dispositivo, cerrar una o las demás y cambiar la contraseña; el comprador activa o quita las ofertas, cancela una solicitud que todavía no es pedido y elimina su cuenta | S6 145–147; web 108–114 |
+| RF49 | Funcional | Una sola app Android para todos los perfiles: cada cuenta ve las pestañas y secciones que le dan sus permisos, con inicio de lo urgente, buscador y el reparto sin señal | App: 11 pruebas de `PerfilesTest` y 6 recorridos de pantalla |
+| RNF17 | Privacidad | El comprador elige si recibe ofertas (se guarda la fecha del consentimiento); al eliminar su cuenta, sin compras se borran sus datos y con compras solo queda la ficha como registro de venta | S6 146–147 |
+| RNF18 | Usabilidad | En la app, cada pestaña guarda su historial, lo urgente está a un toque desde el inicio y todo número de pedido, cliente o producto lleva a su ficha | Recorrido de la app del 21 dic (sección 15.6) |
 
 ## 6. Despliegue
 
@@ -450,3 +460,110 @@ En la barra superior hay un **buscador**: un código exacto (PED-005, DEMO-L1, N
 Se comprobó con un lector de códigos que el QR de la ficha y el de las etiquetas abren `…/p/{id}` del producto.
 
 Capturas: `Evidencias_Sprint6/s6-50` a `s6-56`.
+
+## 15. Tienda, promociones, WhatsApp, cómo va tu negocio, mi cuenta y la app (API v6.1.14–v6.1.17, web v6.1.9–v6.1.12, app v6.1.0)
+
+### 15.1 Stock mínimo y fotos del producto
+
+Cada producto tiene su **stock mínimo**. Cuando lo disponible baja de ese número, el producto aparece en **Stock bajo**, en el tablero y en el inicio de la app. Lo cambia quien maneja el catálogo o el inventario.
+
+Cada producto admite **hasta 6 fotos**, con estas reglas:
+- formatos JPG, PNG o WebP, de 3 MB como máximo;
+- una de ellas es la portada, y se puede ordenar el resto;
+- la API las sirve en `fotos/{id}`, sin sesión, porque son públicas.
+
+Las fotos de las capturas son ilustraciones generadas para la prueba, no fotos reales del negocio.
+
+### 15.2 Tienda en la página de inicio
+
+La página de inicio pasó a ser **la tienda**. Muestra el catálogo con:
+- buscador y filtros por familia, «En oferta» y «Disponible hoy»;
+- fotos;
+- el **precio base**: el precio final llega en la cotización, según el tipo de cliente y la cantidad;
+- «Disponible hoy» o «A pedido».
+
+Sin cuenta se puede mirar y armar **Mi selección**. Para pedir hay que entrar o crear la cuenta, y entonces la selección se convierte en solicitud de cotización con los productos ya elegidos. El comprador puede escribir un cupón al pedir.
+
+### 15.3 Ofertas, cupones, avísame y atención
+
+- **Ofertas y cupones**, para quien maneja costos:
+  - una *oferta* baja el precio de un producto entre dos fechas;
+  - un *cupón* es un código para todo el pedido, con tope de usos.
+- **Un solo descuento por pedido: el mayor** entre fidelización, oferta y cupón. Sumarlos dejaría vender por debajo del costo.
+- **Avísame cuando vuelva**: el comprador lo pide desde un producto agotado. Cuando vuelve a haber stock, el personal lo ve en «Lo que esperan» y en «Por avisar».
+- **Atención**: el comprador escribe una consulta, un pedido grande o un reclamo. Ventas lo ve en «Atención a clientes», con un contador en el menú, y responde. La respuesta le aparece al comprador en «Mi atención».
+
+### 15.4 Mensajes de WhatsApp y «Por avisar»
+
+Se mantuvo el envío con enlaces `wa.me`: el mensaje sale desde el WhatsApp del celular o de la computadora de quien atiende. Iniciar la sesión de WhatsApp dentro del sistema exige la API oficial de WhatsApp Business, una cuenta verificada y un costo por mensaje. Queda como mejora futura.
+
+- **Plantillas de mensajes**: cada mensaje del sistema tiene un texto editable con variables (`{cliente}`, `{pedido}`, `{saldo}`…) y «Volver al texto original». Si falta una variable obligatoria, el cambio no se guarda. Todos los botones de WhatsApp usan la plantilla del negocio.
+- **Por avisar**: junta a quién le falta un mensaje, con el texto ya escrito:
+  - cobros por vencer;
+  - pedidos listos o en camino;
+  - productos que volvieron;
+  - descuento de cliente fidelizado;
+  - ofertas y cupones vigentes, solo para quien aceptó recibirlos.
+
+  «Mandar por WhatsApp» abre el mensaje y lo registra como enviado; «Omitir» lo saca de la lista.
+
+### 15.5 Cómo va tu negocio y Mi cuenta
+
+**Cómo va tu negocio** responde, para el dueño y para Finanzas, «¿cómo me fue?». Muestra:
+- vendido, cobrado y por cobrar del mes, con lo vencido;
+- un gráfico de los últimos 12 meses, con su tabla;
+- lo más vendido y los mejores clientes de los últimos 30 días;
+- los productos sin movimiento;
+- un resumen del mes listo para mandar por WhatsApp.
+
+**Mi cuenta**, para todos los perfiles:
+- las sesiones abiertas, con el dispositivo de cada una;
+- cerrar una sesión, las demás o todas;
+- cambiar la contraseña.
+
+El comprador, además, puede:
+- activar o quitar las ofertas por WhatsApp. Se guarda la fecha del consentimiento, y la ficha del cliente lo muestra;
+- **cancelar una solicitud o cotización que todavía no es pedido**. Si se cancela y se confirma al mismo tiempo, solo una de las dos queda;
+- **eliminar su cuenta**, con su contraseña y una página que explica qué se borra:
+  - sin compras, se borran sus datos;
+  - con compras, la ficha de cliente se conserva como registro de la venta, pero ya sin acceso.
+
+### 15.6 Una sola app para todos los perfiles
+
+La app Android dejó de ser solo del repartidor. Se rehízo en **Jetpack Compose** con los colores de la web, y cada cuenta ve lo que le dan sus permisos:
+
+| Perfil | Pestañas |
+|---|---|
+| Comprador | Tienda, Mi selección, Mis pedidos, Cuenta |
+| Personal (ventas, finanzas, almacén, producción, administración) | Inicio, Buscar, Secciones, Cuenta |
+| Repartidor | Reparto, Buscar, Cuenta |
+| Sin cuenta | Tienda, Mi selección, Cuenta |
+
+Por qué se recorre más fácil que la web en el celular:
+- **Barra inferior fija.** Cada pestaña guarda su historial.
+- **Inicio con lo urgente.** Cifras del día y «Necesita tu atención», con cuántos casos hay de cada cosa.
+- **Un buscador.**
+- **Todo enlazado.** Del pedido se va al cliente y a la cotización. Del cliente se puede llamar, escribir por WhatsApp o ver el mapa.
+- **Deslizar para actualizar.**
+
+El reparto sin señal del Sprint 3 sigue igual: captura en Room, fotos privadas, envío al volver la red.
+
+**Cómo se verificó:**
+- **Pruebas de la app:** 57.
+  - 40 anteriores;
+  - 11 de qué ve cada perfil, de la selección y de la validación de la recepción;
+  - 6 recorridos que dibujan las pantallas reales con Robolectric contra la API local con el escenario de demostración, y guardan las capturas de `Evidencias_Sprint6/app/`.
+- **Errores encontrados:** dos, corregidos antes de subir. El tamaño de página que la API no acepta y las existencias paginadas.
+- **Pendiente:** la prueba en un teléfono físico.
+
+### 15.7 Qué no se hizo y por qué
+
+No se agregaron estas funciones:
+- la carga de productos desde la tienda, porque se hace en el catálogo del personal;
+- precios en dólares;
+- la tienda en inglés;
+- sucursales.
+
+Se dejaron fuera por alcance: el negocio vende en bolivianos, en un solo local y a clientes de la zona.
+
+Capturas: `Evidencias_Sprint6/s6-58` a `s6-78` (web) y `Evidencias_Sprint6/app/app-01` a `app-21` (app).
