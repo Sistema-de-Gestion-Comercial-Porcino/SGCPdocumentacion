@@ -173,6 +173,8 @@ Cómo leerlo: «Registrar venta» **siempre** reserva el stock, aplica el descue
 | RF49 | Funcional | Una sola app Android para todos los perfiles: cada cuenta ve las pestañas y secciones que le dan sus permisos, con inicio de lo urgente, buscador y el reparto sin señal | App: 11 pruebas de `PerfilesTest` y 6 recorridos de pantalla |
 | RNF17 | Privacidad | El comprador elige si recibe ofertas (se guarda la fecha del consentimiento); al eliminar su cuenta, sin compras se borran sus datos y con compras solo queda la ficha como registro de venta | S6 146–147 |
 | RNF18 | Usabilidad | En la app, cada pestaña guarda su historial, lo urgente está a un toque desde el inicio y todo número de pedido, cliente o producto lleva a su ficha | Recorrido de la app del 21 dic (sección 15.6) |
+| RF50 | Funcional | La dueña crea productos y cambia datos, precio y fotos en la app sin señal; se suben solos al volver la red y un precio rige desde que llega al servidor | API: SIN SEÑAL 1–17; app: `CatalogoSinSenalTest` y emulador (sección 17) |
+| RNF19 | Confiabilidad | Un cambio hecho sin señal nunca pisa el de otra persona ni se aplica dos veces: un choque se muestra con los tres valores y decide la dueña; lo que esperó más de 12 horas se confirma | API: SIN SEÑAL 1–17; app: `CatalogoSinSenalTest` |
 
 ## 6. Despliegue
 
@@ -567,3 +569,92 @@ No se agregaron estas funciones:
 Se dejaron fuera por alcance: el negocio vende en bolivianos, en un solo local y a clientes de la zona.
 
 Capturas: `Evidencias_Sprint6/s6-58` a `s6-78` (web) y `Evidencias_Sprint6/app/app-01` a `app-21` (app).
+
+## 16. Prueba completa desde el navegador y la app contra la API real (web v6.1.13, app v6.1.1)
+
+Con la base vacía, se recorrió toda la web con cada perfil, en escritorio y en celular, y la app contra la API real. Lo que se encontró y se corrigió:
+- **Pedido al contado sin condición.** Cobranza lo mostraba «sin condición acordada» y no se podía despachar aunque estuviera pagado. Desde la API v6.1.19 la condición la registra la misma confirmación (sección 18).
+- **Ficha del pedido:** muestra arriba los descuentos y el «Total a pagar». La cotización muestra el cupón que pidió el cliente.
+- **Crear cuenta desde «Mi selección»:** la sesión queda abierta y vuelve a la solicitud.
+- **Celular:** «Stock bajo» y el inicio del comprador ya no se desplazan de lado.
+- **Textos:** estados en palabras («Pendiente de acuerdo», «Fabricación · confirmada») y «unidades» en plural.
+- **Producción y almacén:** planificar una orden ya no ofrece animales rechazados, y control de frío propone la cámara del lote.
+- **App:** el repartidor registra la recepción en la pantalla de captura y la cola la envía (la nota de venta sale sola y el seguimiento marca «Entregado»). El comprador pide la cotización con el botón. Una cotización en revisión muestra el precio de referencia en vez de Bs 0,00.
+
+## 17. Catálogo sin señal para la dueña (API v6.1.18, web v6.1.14, app v6.1.2)
+
+En la app, la dueña crea productos y cambia datos, precio y fotos sin conexión. Los cambios se guardan en el teléfono y se suben solos al volver la señal.
+
+Reglas para que nada se pise:
+
+| Caso | Qué hace el sistema |
+|---|---|
+| Precio escrito sin señal | Rige desde que llega al servidor, **nunca hacia atrás**: lo ya cotizado o vendido no cambia. También desde la web, una hora pasada rige desde que se guarda |
+| El mismo envío llega dos veces | Cada cambio lleva una clave única: se aplica una sola vez |
+| Otra persona cambió lo mismo mientras tanto | No se pisa. La app muestra «lo que pusiste», «cómo está ahora» y «cómo estaba», y la dueña elige cuál queda. Los campos que solo cambió uno se juntan solos |
+| El cambio esperó más de 12 horas | Se pide confirmar antes de aplicarlo |
+| Producto nuevo con foto | La foto nunca sube antes que su producto |
+| La web edita un producto que cambió la app | Avisa quién lo cambió y a qué hora, y muestra cómo está ahora |
+| Ventas cotiza una solicitud vieja | Ve «Cambió el precio desde que el cliente pidió», con el precio de antes y el de ahora |
+
+En la web, el historial de precios marca los que llegaron desde la app: «Sin señal · escrito en la app · subido por Lucía Méndez». «Corregir» solo aparece en un precio que todavía no empezó; uno que ya rige se reemplaza con otro.
+
+**Cómo se verificó:**
+- **API:** 17 comprobaciones nuevas (SIN SEÑAL 1–17).
+- **Web:** 3 comprobaciones nuevas (WEB 119–121) y un recorrido con el navegador, 14 de 14.
+- **App:** 13 pruebas en `CatalogoSinSenalTest` y el recorrido `duenaCatalogoSinSenal`.
+- **Emulador Android:**
+  - cambiar el chorizo y tomarle una foto sin señal; al volver la señal se subieron solos;
+  - el chicharrón se cambió en el teléfono y en la web a la vez; la app pidió decidir y quedó el de la dueña.
+
+Capturas: `Evidencias_Sprint6/s6-79` a `s6-81` (web) y `Evidencias_Sprint6/app/app-25` a `app-29` (app).
+
+## 18. Correcciones del recorrido completo (API v6.1.19, web v6.1.15–v6.1.16, app v6.1.3)
+
+| Lo que se vio | Qué hace ahora |
+|---|---|
+| Un pedido al contado quedaba «sin condición acordada» si no se confirmaba desde la web | La confirmación registra la condición de contado en la misma operación |
+| En Cobranza, el descuento de Bs 12,60 quedaba como un cargo aparte: «Por productos 12,60» y un pago de 107,40 repartido 84 + 23,40 | El descuento se resta del producto que lo tuvo. Un cupón o la fidelización se reparten según lo que debe cada producto. La tabla tiene la columna «Descuento» y el pago se reparte sobre lo que de verdad se debe |
+| El margen estimado del pedido no restaba la oferta | Lo resta («Menos descuentos del pedido: − Bs 12,60»); el reporte también |
+| Mensajes técnicos o en inglés («The Detalles field is required», «Vigencia del producto seleccionado: …») | Mensajes en castellano con el nombre del campo («Agrega al menos un producto.», «El nombre admite hasta 100 caracteres.») |
+| Se podía crear un cupón del 90 % sin aviso | Si el descuento deja algún producto en su costo o por debajo, el sistema los nombra y pide confirmarlo con una casilla |
+| La tienda no mostraba los botones de WhatsApp en el servidor | El despliegue recibe `NEGOCIO_WHATSAPP` y los demás datos del negocio |
+| La web en producción fuera de Docker daba error 500 al primer formulario | Si `/datos` no se puede escribir, guarda las llaves de sesión junto a la aplicación |
+| El teléfono conservaba para siempre una entrega ya confirmada | Al volver a descargar, sale de la lista; la captura sigue en el historial |
+| Las pruebas de pantalla de la app necesitaban dos cuentas creadas a mano | Solo necesitan la cuenta `admin` y el escenario de demostración: crean su dueña y su compradora y preparan la entrega del repartidor |
+
+**Cómo se verificó:**
+- **API:** 804 comprobaciones (12 nuevas, CORRECCIONES 1–12).
+- **Web:** 124 comprobaciones (WEB 122–124) y un recorrido con el navegador, 10 de 10.
+- **App:** 74 pruebas, 0 omitidas. Las pruebas de pantalla pasaron dos veces seguidas, con una base vacía y solo el escenario de demostración.
+
+Capturas: `Evidencias_Sprint6/s6-82` a `s6-84`.
+
+## 19. Barrido completo de la web fusionada (API v6.1.20, web v6.1.17, app v6.1.4)
+
+Con todo fusionado, un robot recorrió la web con los 9 perfiles y una persona sin cuenta. Siguió cada enlace y revisó cada página en escritorio (1440 px) y en celular (390 px): 1.178 visitas. Buscaba:
+- errores 500 y de JavaScript;
+- desborde a lo ancho y botones encimados;
+- textos en inglés o códigos técnicos;
+- páginas lentas.
+
+Después se revisaron las capturas a ojo.
+
+| Lo que se encontró | Qué hace ahora |
+|---|---|
+| El comprador abría su pedido desde el inicio y veía un error 500: la página leía las plantillas de WhatsApp, que son del personal | Usa el texto original del mensaje; el comprador comparte su seguimiento sin error |
+| El inicio decía «Confirmado» a un pedido ya entregado o despachado | Muestra el estado real: «Despachado», «Entregado» |
+| El comprador veía en su pedido el total sin el descuento (Bs 67,50), aunque pagó Bs 57,37; la app tampoco mostraba la oferta | La web y la app muestran «Total de productos», «Descuentos» y «Total a pagar», igual que el personal |
+| Producción y Almacén veían el pedido de una reserva como enlace, y Finanzas el «Origen COT-…» del pedido; al tocarlo, «No tienes acceso» | Quien no puede abrir la ficha ve el código como texto |
+| Los reportes mostraban «PENDIENTE PESAJE», «PREPARADA», «CONTADO» | Estados y modalidades en palabras, en el filtro y en la tabla |
+| En el celular, el QR del producto, los botones del seguimiento y los enlaces largos de los mensajes se salían de la pantalla | Se acomodan al ancho del celular |
+| La papelera mostraba la cuenta que borró su titular como `eliminada-9b4e…` y ofrecía restaurarla | Dice «Cuenta eliminada por su titular» y no se restaura, porque sus datos personales ya se borraron (RNF17) |
+
+**Cómo se verificó:**
+- **API:** 1 comprobación nueva en «Mi cuenta» y CORRECCIONES 13.
+- **Web:** WEB 125–127.
+- **App:** una prueba nueva del total a pagar.
+- **Navegador:** recorrido de cada corrección, 13 de 13, y el mismo total para el comprador y para Ventas.
+- **Robot:** al repetir el barrido, sin errores 500, sin enlaces sin acceso y sin desborde en las páginas corregidas.
+
+Capturas: `Evidencias_Sprint6/s6-85` a `s6-88`.
